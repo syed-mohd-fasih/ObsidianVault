@@ -11,10 +11,14 @@
             "id": "177d65a557f7c9c7",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "The Mobile OS Project/00 - Home.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "00 - Home"
             }
           }
         ]
@@ -79,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 220.26171875
+    "width": 337.421875
   },
   "right": {
     "id": "d3c3d6b177d2df1a",
@@ -175,6 +179,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "obsidian-git:Open Git source control": false,
       "switcher:Open quick switcher": false,
       "graph:Open graph view": false,
       "canvas:Create new canvas": false,
@@ -186,9 +191,17 @@
   },
   "active": "177d65a557f7c9c7",
   "lastOpenFiles": [
-    "Welcome.md",
+    "The Mobile OS Project/09 - Glossary.md",
+    "The Mobile OS Project/13 - README - How to Use This Vault.md",
+    "The Mobile OS Project/00 - Home.md",
+    "The Mobile OS Project/02 - Architecture/06 - Vendor Conformance.md",
+    "The Mobile OS Project/02 - Architecture/05 - Modular Platform.md",
+    "The Mobile OS Project/02 - Architecture/04 - Android Positioning.md",
+    "The Mobile OS Project/02 - Architecture/02 - Convergence Engine.md",
+    "The Mobile OS Project/02 - Architecture/01 - Software Stack.md",
     "The Mobile OS Project/01 - Vision/02 - Convergence Model.md",
     "The Mobile OS Project/01 - Vision/01 - Original Vision.md",
+    "Welcome.md",
     "The Mobile OS Project/04 - OS Research/04 - Phone Choices and Testing Strategy.md",
     "The Mobile OS Project/04 - OS Research/03 - Modular Phone History.md",
     "The Mobile OS Project/04 - OS Research/02 - Android and DeX Research.md",
@@ -204,14 +217,6 @@
     "The Mobile OS Project/07 - History/02 - Existing Project References.md",
     "The Mobile OS Project/07 - History/01 - Project Evolution.md",
     "The Mobile OS Project/06 - Research Questions/02 - Research Principles.md",
-    "The Mobile OS Project/06 - Research Questions/01 - Open Questions.md",
-    "The Mobile OS Project/05 - Development Plan/04 - Learning Map.md",
-    "The Mobile OS Project/05 - Development Plan/03 - Development Environment.md",
-    "The Mobile OS Project/05 - Development Plan/02 - First 30 Experiments.md",
-    "The Mobile OS Project/05 - Development Plan/01 - Five Year Roadmap.md",
-    "The Mobile OS Project/03 - Hardware/03 - Reference Platform vs Standard.md",
-    "The Mobile OS Project/03 - Hardware/02 - Modular Architecture.md",
-    "The Mobile OS Project/03 - Hardware/01 - Standards Landscape.md",
     "The Mobile OS Project/12 - Architecture Diagrams",
     "The Mobile OS Project/11 - Sources",
     "The Mobile OS Project/10 - Scratch",

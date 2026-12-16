@@ -46,3 +46,8 @@ Start at the software layer:
 - Do not let the existence of DeX or Android desktop mode define the project.
 - Treat this as a multi-year systems project, not a race to market.
 - Keep architectural notes and experiments in this vault.
+
+## The Motivation
+1. Why can't I run desktop Linux on a mobile device?
+2. Why don't existing mobile ports of any ROM/OS (Linux *or* Android) compatible with any device I would want it to run on?
+3. Why don't existing ports provide a proper-enough ecosystem to use a mobile device *like* a desktop if I want to? (Including running desktop software, while acknowledging that some devices may not be able to provide enough performance to compete with an actual desktop machine)
