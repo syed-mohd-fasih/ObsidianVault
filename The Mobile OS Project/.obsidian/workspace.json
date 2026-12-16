@@ -1,0 +1,225 @@
+{
+  "main": {
+    "id": "22897c72bc3b9db7",
+    "type": "split",
+    "children": [
+      {
+        "id": "5a5a583f6b57f94a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a153ccd111d438eb",
+            "type": "leaf",
+            "state": {
+              "type": "safi-site-audit-view",
+              "state": {},
+              "icon": "gauge",
+              "title": "Site Audit"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "cbeaf5001d5217d6",
+    "type": "split",
+    "children": [
+      {
+        "id": "557be4f942128c2d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "94e0c436483d73f7",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "904396fb1dae759e",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "40a2639d6d7cf14a",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          },
+          {
+            "id": "3820d5a2a384f564",
+            "type": "leaf",
+            "state": {
+              "type": "safi-site-audit-list",
+              "state": {},
+              "icon": "gauge",
+              "title": "Site audits"
+            }
+          }
+        ],
+        "currentTab": 3
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "b5239bd0353f6779",
+    "type": "split",
+    "children": [
+      {
+        "id": "f5bd8bb4604b5c2b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ac80e22655319347",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "01 - Vision/01 - Original Vision.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "3d71bafc5fc14a01",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "01 - Vision/01 - Original Vision.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "17af4d71fc6d42ef",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "c9118af5ef4f4458",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "7575518364488a2e",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "01 - Vision/01 - Original Vision.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "safi-site-audit:Open Safi Site Audit": false
+    }
+  },
+  "active": "a153ccd111d438eb",
+  "lastOpenFiles": [
+    "Site Audits/rifai-aluminium.test/2026-10-28-14-14-2.html",
+    "Site Audits/rifai-aluminium.test/2026-10-28-14-14-2.json",
+    "Site Audits/rifai-aluminium.test/2026-10-28-14-14-2.md",
+    "Site Audits/rifai-aluminium.test/2026-10-28-14-14.html",
+    "Site Audits/rifai-aluminium.test/2026-10-28-14-14.json",
+    "Site Audits/rifai-aluminium.test/2026-10-28-14-14.md",
+    "Site Audits/rifai-aluminium.test",
+    "Site Audits/rifaialuminium.dsrpt.tech/2026-10-28-14-05.html",
+    "Site Audits/rifaialuminium.dsrpt.tech/2026-10-28-14-05.json",
+    "Site Audits/rifaialuminium.dsrpt.tech/2026-10-28-14-05.md",
+    "Site Audits/rifaialuminium.dsrpt.tech",
+    "Site Audits/dsrpt.com.au/2026-10-22-13-31.html",
+    "Site Audits/dsrpt.com.au/2026-10-22-13-31.json",
+    "Site Audits/dsrpt.com.au/2026-10-22-13-31.md",
+    "Site Audits/dsrpt.com.au",
+    "Site Audits/new-dsrpt-website.test/2026-10-20-10-31.md",
+    "Site Audits/new-dsrpt-website.test/2026-10-20-10-26.md",
+    "Site Audits/new-dsrpt-website.test/2026-10-20-10-23.md",
+    "Site Audits/new.dsrpt.cloud/2026-09-23-14-25.md",
+    "Site Audits/new-dsrpt-website.test/2026-10-20-09-57.md",
+    "Site Audits/new-dsrpt-website.test/2026-10-20-08-12.md",
+    "01 - Vision/01 - Original Vision.md",
+    "00 - Home.md"
+  ]
+}
