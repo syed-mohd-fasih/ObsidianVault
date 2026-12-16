@@ -1,0 +1,1034 @@
+/*
+ * Safi Site Audit styles.
+ *
+ * Everything is scoped under .safi-site-audit and built from Obsidian's own theme
+ * variables, so the dashboard inherits whatever theme, accent and font the user has
+ * installed. No colour literals, no bundled fonts, no drop shadows: depth comes from
+ * surface tone and hairline borders, the way Obsidian's own panes do it.
+ */
+
+.safi-site-audit,
+.safi-site-audit-list {
+	height: 100%;
+	padding: 0;
+	color: var(--text-normal);
+	font-size: var(--font-ui-medium);
+}
+
+.safi-site-audit *,
+.safi-site-audit *::before,
+.safi-site-audit *::after,
+.safi-site-audit-list *,
+.safi-site-audit-list *::before,
+.safi-site-audit-list *::after {
+	box-sizing: border-box;
+}
+
+.safi-site-audit :focus-visible,
+.safi-site-audit-list :focus-visible {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 2px;
+	border-radius: var(--radius-s);
+}
+
+/* ---------- tones ----------
+   One place decides what "good", "warning" and "failed" look like. Scoped to the
+   plugin's two view roots so the class names never leak into the rest of the app. */
+.safi-site-audit :is(.is-good, .is-pass),
+.safi-site-audit-list :is(.is-good, .is-pass) {
+	color: var(--color-green);
+}
+.safi-site-audit :is(.is-mid, .is-warn),
+.safi-site-audit-list :is(.is-mid, .is-warn) {
+	color: var(--color-yellow);
+}
+.safi-site-audit :is(.is-bad, .is-fail),
+.safi-site-audit-list :is(.is-bad, .is-fail) {
+	color: var(--color-red);
+}
+.safi-site-audit .is-info {
+	color: var(--color-blue);
+}
+.safi-site-audit .is-missing {
+	color: var(--text-faint);
+}
+
+/* ---------- the report tab ---------- */
+.ssa-view {
+	height: 100%;
+	overflow-y: auto;
+	padding: 1.5rem 1.75rem 3rem;
+	container-type: inline-size;
+}
+
+/* ---------- the sidebar list ---------- */
+.ssa-rail {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+}
+.ssa-rail-head {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.5rem 0.25rem 0.6rem;
+}
+.ssa-rail-actions {
+	padding: 0 0.25rem 0.7rem;
+}
+.ssa-rail-mark {
+	display: flex;
+	color: var(--text-muted);
+}
+.ssa-rail-mark .svg-icon {
+	width: 1.05em;
+	height: 1.05em;
+}
+.ssa-rail-name {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	letter-spacing: -0.005em;
+}
+.ssa-rail-filter {
+	padding: 0 0.25rem 0.6rem;
+}
+.ssa-rail-list {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 0 0 0.75rem;
+}
+.ssa-rail-note {
+	margin: 0;
+	padding: 0.5rem 0.25rem;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+/* a site and its runs */
+.ssa-site + .ssa-site {
+	margin-top: 1rem;
+}
+.ssa-site-host {
+	margin: 0 0 0.25rem;
+	padding: 0 0.5rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+	color: var(--text-muted);
+}
+/* Explicit areas: the date and the page count each own a row, the score spans
+   both and sits centred against them. Nothing is left to auto-placement. */
+.safi-site-audit-list .ssa-run-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas:
+		"date  score"
+		"pages score";
+	align-items: center;
+	column-gap: 0.6rem;
+	row-gap: 0.1rem;
+	width: 100%;
+	height: auto;
+	margin: 0;
+	padding: 0.4rem 0.5rem;
+	border: none;
+	border-radius: var(--radius-s);
+	box-shadow: none;
+	background: transparent;
+	color: var(--text-normal);
+	font-size: var(--font-ui-small);
+	text-align: left;
+	cursor: pointer;
+}
+.safi-site-audit-list .ssa-run-row:hover {
+	background: var(--background-modifier-hover);
+}
+.safi-site-audit-list .ssa-run-row.is-on {
+	background: var(--background-modifier-active-hover, var(--background-modifier-hover));
+}
+.safi-site-audit-list .ssa-run-row.is-on .ssa-run-date {
+	font-weight: var(--font-semibold);
+}
+.ssa-run-date,
+.ssa-run-pages {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	line-height: 1.3;
+}
+.ssa-run-date {
+	grid-area: date;
+	font-size: var(--font-ui-small);
+}
+.ssa-run-pages {
+	grid-area: pages;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+}
+.ssa-run-score {
+	grid-area: score;
+	align-self: center;
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------- blank state ---------- */
+.ssa-blank {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.75rem;
+	max-width: 26rem;
+	margin: 4rem auto 0;
+}
+.ssa-blank-title {
+	margin: 0;
+	font-size: 1.35rem;
+	font-weight: var(--font-bold);
+	letter-spacing: -0.01em;
+}
+.ssa-blank-text {
+	margin: 0;
+	font-size: var(--font-ui-small);
+	line-height: 1.55;
+	color: var(--text-muted);
+}
+
+/* ---------- controls ----------
+ *
+ * Obsidian styles bare <button> and <select> elements through selectors like
+ * `button:not(.clickable-icon)`, which is specificity (0,1,1) and therefore beats
+ * any single class of ours. Two consequences shape this whole section:
+ *
+ *  1. Real buttons keep Obsidian's own chrome, and carry its own `mod-cta` /
+ *     `mod-warning` classes, so they look exactly like every other button in the
+ *     app under whatever theme is installed. We only add layout on top.
+ *  2. Controls that must NOT look like a default button (tabs, filter segments,
+ *     sidebar rows) are written as `:is(root) .class`, which is (0,2,0) and wins
+ *     cleanly, rather than fighting the cascade with !important.
+ */
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	min-height: var(--input-height);
+	padding: 0.4rem 0.85rem;
+	font-size: var(--font-ui-small);
+	line-height: 1.2;
+	white-space: nowrap;
+	cursor: pointer;
+}
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-btn .svg-icon {
+	width: 1.05em;
+	height: 1.05em;
+	flex-shrink: 0;
+}
+/* Full-width, unmistakable primary action at the top of the sidebar. */
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-btn-block {
+	width: 100%;
+	min-height: calc(var(--input-height) + 4px);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+}
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-link-btn {
+	padding: 0;
+	border: none;
+	box-shadow: none;
+	background: transparent;
+	color: var(--text-accent);
+	font-size: var(--font-ui-smaller);
+	cursor: pointer;
+}
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-link-btn:hover {
+	background: transparent;
+	color: var(--text-accent-hover);
+	text-decoration: underline;
+}
+
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-input {
+	width: 100%;
+	min-height: var(--input-height);
+	padding: 0.35rem 0.6rem;
+	font-size: var(--font-ui-small);
+	font-family: inherit;
+}
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-input::placeholder {
+	color: var(--text-faint);
+}
+/* These modifiers have to match the base rule's specificity to win. */
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-input-lg {
+	min-height: calc(var(--input-height) + 6px);
+	padding: 0.5rem 0.7rem;
+	font-size: var(--font-ui-medium);
+}
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-input-num {
+	width: 7rem;
+}
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-input-search {
+	width: 12rem;
+	margin-left: auto;
+}
+/* Selects carry Obsidian's own `dropdown` class, which supplies the arrow, so a
+   dropdown always reads as a dropdown and not as a plain box. */
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-select {
+	max-width: 100%;
+	cursor: pointer;
+}
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-select-wide {
+	min-width: 16rem;
+}
+
+.ssa-field-group {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+.ssa-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+.ssa-field-label {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+}
+.ssa-field-desc {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+/* Segmented control: one track holding flat segments, not a row of loose chips.
+   Every rule here has to outrank Obsidian's default button chrome. */
+.ssa-segmented {
+	display: inline-flex;
+	align-items: stretch;
+	padding: 2px;
+	border-radius: var(--radius-m);
+	background: var(--background-modifier-border);
+}
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-seg {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem;
+	min-height: calc(var(--input-height) - 4px);
+	margin: 0;
+	padding: 0 0.7rem;
+	border: none;
+	border-radius: calc(var(--radius-m) - 2px);
+	box-shadow: none;
+	background: transparent;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-medium);
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color 120ms ease, background-color 120ms ease;
+}
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-seg:hover {
+	background: transparent;
+	color: var(--text-normal);
+}
+:is(.safi-site-audit, .safi-site-audit-list) .ssa-seg.is-on {
+	background: var(--background-primary);
+	color: var(--text-normal);
+}
+.ssa-seg-count {
+	font-variant-numeric: tabular-nums;
+	font-weight: var(--font-semibold);
+}
+
+/* ---------- new run ---------- */
+.ssa-newrun {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	max-width: 32rem;
+	margin: 3rem auto 0;
+}
+.ssa-newrun-intro {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+.ssa-newrun-title {
+	margin: 0;
+	font-size: 1.5rem;
+	line-height: 1.15;
+	font-weight: var(--font-bold);
+	letter-spacing: -0.015em;
+}
+.ssa-newrun-lede {
+	margin: 0;
+	font-size: var(--font-ui-small);
+	line-height: 1.55;
+	color: var(--text-muted);
+}
+.ssa-newrun-folder {
+	color: var(--text-normal);
+	font-weight: var(--font-medium);
+}
+.ssa-newrun-actions {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.ssa-progress {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--background-modifier-border);
+}
+.ssa-progress-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+.ssa-progress-phase {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+}
+.ssa-progress-pct {
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+}
+.ssa-progress-track {
+	height: 0.35rem;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--background-modifier-border);
+}
+.ssa-progress-fill {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--interactive-accent);
+	transition: width 240ms ease-out;
+}
+.ssa-progress-sub,
+.ssa-progress-url {
+	font-size: var(--font-ui-smaller);
+	font-variant-numeric: tabular-nums;
+	color: var(--text-muted);
+}
+.ssa-progress-url {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--text-faint);
+}
+
+.ssa-spinner {
+	width: 1em;
+	height: 1em;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: ssa-spin 0.6s linear infinite;
+}
+@keyframes ssa-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ---------- report header ---------- */
+.ssa-report {
+	display: flex;
+	flex-direction: column;
+	gap: 1.75rem;
+	max-width: 90rem;
+}
+.ssa-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 1rem;
+}
+.ssa-head-id {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+}
+.ssa-head-host {
+	margin: 0;
+	font-size: 1.5rem;
+	line-height: 1.15;
+	font-weight: var(--font-bold);
+	letter-spacing: -0.015em;
+	overflow-wrap: anywhere;
+}
+.ssa-head-url {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+	text-decoration: none;
+}
+.ssa-head-url:hover {
+	color: var(--text-accent);
+	text-decoration: underline;
+}
+.ssa-head-meta {
+	margin: 0.15rem 0 0;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+}
+.ssa-sep {
+	padding: 0 0.15rem;
+}
+.ssa-head-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-left: auto;
+	padding-top: 0.35rem;
+}
+
+/* ---------- score ---------- */
+.ssa-score {
+	display: flex;
+	align-items: center;
+	gap: 1.75rem;
+	padding: 1.25rem;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-l);
+	background: var(--background-secondary);
+}
+.ssa-score-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+.ssa-split {
+	display: flex;
+	height: 0.5rem;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--background-modifier-border);
+}
+.ssa-split-seg {
+	display: block;
+	height: 100%;
+	min-width: 2px;
+	transition: flex-grow 400ms ease-out;
+}
+.ssa-split-seg.is-pass {
+	background: var(--color-green);
+}
+.ssa-split-seg.is-warn {
+	background: var(--color-yellow);
+}
+.ssa-split-seg.is-fail {
+	background: var(--color-red);
+}
+.ssa-split-seg.is-info {
+	background: var(--color-blue);
+}
+.ssa-tallies {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+	gap: 0.75rem;
+	margin: 0;
+}
+.ssa-tally {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 0.1rem;
+	min-width: 0;
+}
+.ssa-tally dt {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+.ssa-tally dd {
+	margin: 0;
+	font-size: 1.25rem;
+	font-weight: var(--font-bold);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+}
+
+.ssa-gauge {
+	position: relative;
+	flex-shrink: 0;
+}
+.ssa-gauge svg {
+	display: block;
+	transform: rotate(-90deg);
+}
+.ssa-gauge-track {
+	stroke: var(--background-modifier-border);
+}
+.ssa-gauge-arc {
+	transition: stroke-dashoffset 600ms ease-out;
+	stroke: var(--color-green);
+}
+.ssa-gauge-arc.is-mid {
+	stroke: var(--color-yellow);
+}
+.ssa-gauge-arc.is-bad {
+	stroke: var(--color-red);
+}
+.ssa-gauge-center {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.1rem;
+	pointer-events: none;
+}
+.ssa-gauge-value {
+	font-size: 1.6rem;
+	font-weight: var(--font-bold);
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+.ssa-gauge-grade {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	line-height: 1;
+}
+
+/* ---------- category scores ---------- */
+.ssa-block-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin-bottom: 0.85rem;
+}
+.ssa-block-title {
+	margin: 0;
+	font-size: var(--font-ui-medium);
+	font-weight: var(--font-semibold);
+}
+.ssa-block-head .ssa-segmented {
+	margin-left: auto;
+}
+.ssa-cats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 0.55rem 2rem;
+}
+/* Name, bar and score sit on the same three tracks in every row and every column,
+   so nothing goes ragged when a category name is longer than its neighbour's. */
+.ssa-cat {
+	display: grid;
+	grid-template-columns: minmax(0, 7.5rem) 1fr 2.25rem;
+	align-items: center;
+	gap: 0.75rem;
+}
+.ssa-cat-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var(--font-ui-small);
+}
+.ssa-cat-track {
+	height: 0.35rem;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--background-modifier-border);
+}
+.ssa-cat-fill {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--color-green);
+	transition: width 400ms ease-out;
+}
+.ssa-cat-fill.is-mid {
+	background: var(--color-yellow);
+}
+.ssa-cat-fill.is-bad {
+	background: var(--color-red);
+}
+.ssa-cat-score {
+	text-align: right;
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------- tabs ---------- */
+.ssa-tabs {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	gap: 1.25rem;
+	margin: 0 -1.75rem;
+	padding: 0.5rem 1.75rem 0;
+	border-bottom: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+}
+/* Tabs are type with an underline, never boxes. Obsidian's default button
+   background would otherwise make each one read as a separate button. */
+.safi-site-audit .ssa-tab {
+	position: relative;
+	margin: 0;
+	padding: 0.4rem 0 0.55rem;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	background: transparent;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+	line-height: 1.3;
+	cursor: pointer;
+	transition: color 120ms ease;
+}
+.safi-site-audit .ssa-tab:hover {
+	background: transparent;
+	color: var(--text-normal);
+}
+.safi-site-audit .ssa-tab.is-on {
+	background: transparent;
+	color: var(--text-normal);
+	font-weight: var(--font-semibold);
+}
+.safi-site-audit .ssa-tab.is-on::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 2px;
+	border-radius: 2px 2px 0 0;
+	background: var(--interactive-accent);
+}
+
+/* ---------- panels ---------- */
+.ssa-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+.ssa-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.6rem;
+}
+.ssa-filters-note {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+.ssa-empty-line {
+	margin: 0;
+	padding: 2rem 0;
+	text-align: center;
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+}
+
+/* ---------- expandable rows ---------- */
+.ssa-list {
+	display: flex;
+	flex-direction: column;
+}
+.ssa-row {
+	border-top: 1px solid var(--background-modifier-border);
+}
+.ssa-row:last-child {
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+.ssa-row-head {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.6rem 0.25rem;
+	cursor: pointer;
+	list-style: none;
+}
+.ssa-row-head::-webkit-details-marker {
+	display: none;
+}
+.ssa-row-head:hover {
+	background: var(--background-modifier-hover);
+}
+.ssa-row-head::after {
+	content: "";
+	flex-shrink: 0;
+	width: 0.45rem;
+	height: 0.45rem;
+	margin-right: 0.15rem;
+	border-right: 1.5px solid var(--text-faint);
+	border-bottom: 1.5px solid var(--text-faint);
+	transform: rotate(-45deg);
+	transition: transform 160ms ease;
+}
+.ssa-row[open] > .ssa-row-head::after {
+	transform: rotate(45deg);
+}
+.ssa-row-main {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1rem;
+	min-width: 0;
+	flex: 1;
+}
+.ssa-row-title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+}
+.ssa-row-sub {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+}
+.ssa-row-count {
+	flex-shrink: 0;
+	font-size: var(--font-ui-small);
+	font-variant-numeric: tabular-nums;
+	color: var(--text-muted);
+}
+.ssa-row-count-unit {
+	color: var(--text-faint);
+}
+.ssa-mark {
+	flex-shrink: 0;
+	width: 0.45rem;
+	height: 0.45rem;
+	border-radius: 50%;
+	background: currentColor;
+}
+.ssa-score-chip {
+	flex-shrink: 0;
+	width: 2.1rem;
+	text-align: right;
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	font-variant-numeric: tabular-nums;
+}
+.ssa-status-word {
+	font-weight: var(--font-medium);
+}
+.ssa-row-body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+	padding: 0.25rem 0 1rem 1.1rem;
+}
+.ssa-row-msg {
+	margin: 0;
+	font-size: var(--font-ui-small);
+	line-height: 1.5;
+	color: var(--text-muted);
+}
+.ssa-fix {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	padding: 0.6rem 0.75rem;
+	border-radius: var(--radius-m);
+	background: var(--background-secondary);
+}
+.ssa-fix-label {
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+	color: var(--text-muted);
+}
+.ssa-fix-text {
+	margin: 0;
+	font-size: var(--font-ui-small);
+	line-height: 1.5;
+}
+.ssa-affected {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	align-items: flex-start;
+}
+.ssa-affected-label {
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+	color: var(--text-muted);
+}
+.ssa-affected-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+	gap: 0.1rem 1rem;
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	list-style: none;
+}
+.ssa-affected-list li {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+/* ---------- tables ---------- */
+.ssa-scroll-x {
+	max-width: 100%;
+	overflow-x: auto;
+}
+.ssa-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--font-ui-small);
+}
+.ssa-table th,
+.ssa-table td {
+	padding: 0.35rem 0.6rem 0.35rem 0;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+.ssa-table th {
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-medium);
+	color: var(--text-faint);
+}
+.ssa-table tr:last-child td {
+	border-bottom: none;
+}
+.ssa-col-status {
+	width: 5.5rem;
+}
+.ssa-cell-strong {
+	display: block;
+	font-weight: var(--font-medium);
+}
+.ssa-cell-faint {
+	display: block;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+}
+.ssa-cell-muted {
+	color: var(--text-muted);
+}
+
+/* ---------- measurements ---------- */
+.ssa-metric-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+/* Grouped by weight and space, not by a rule drawn under the label. */
+.ssa-metric-cat {
+	margin: 0;
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	color: var(--text-muted);
+}
+.ssa-metric-group + .ssa-metric-group {
+	margin-top: 0.75rem;
+}
+.ssa-metric-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+	gap: 0.85rem 1.25rem;
+}
+.ssa-metric {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1rem;
+	min-width: 0;
+}
+.ssa-metric-label {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+.ssa-metric-value {
+	font-size: var(--font-ui-medium);
+	font-weight: var(--font-semibold);
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+.ssa-metric-note {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+}
+.ssa-metric-table {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+.ssa-metric-table-head {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+}
+.ssa-metric-table-label {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+}
+.ssa-metric-table-note {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+}
+
+/* ---------- narrow panes ---------- */
+@container (max-width: 46rem) {
+	.ssa-view {
+		padding: 1rem 1rem 2.5rem;
+	}
+	.ssa-tabs {
+		margin: 0 -1rem;
+		padding: 0.5rem 1rem 0;
+	}
+	.ssa-score {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 1.25rem;
+	}
+	.ssa-gauge {
+		align-self: center;
+	}
+	.ssa-input-search {
+		width: 100%;
+		margin-left: 0;
+	}
+}
+
+/* Everything in this file that moves, listed so the reduced-motion override can
+   match the base rules' specificity instead of reaching for !important. */
+@media (prefers-reduced-motion: reduce) {
+	:is(.safi-site-audit, .safi-site-audit-list)
+		:is(
+			.ssa-btn,
+			.ssa-seg,
+			.ssa-tab,
+			.ssa-spinner,
+			.ssa-progress-fill,
+			.ssa-split-seg,
+			.ssa-gauge-arc,
+			.ssa-cat-fill
+		),
+	:is(.safi-site-audit, .safi-site-audit-list) .ssa-row-head::after {
+		transition-duration: 0.01ms;
+		animation-duration: 0.01ms;
+	}
+}

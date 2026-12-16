@@ -1,0 +1,11 @@
+{
+	"id": "safi-site-audit",
+	"name": "Safi Site Audit",
+	"version": "0.6.1",
+	"minAppVersion": "1.7.2",
+	"description": "Run website audits (SEO, content, links, images, security, crawlability and more) and save each one as a Markdown note.",
+	"author": "Abdulkader Safi",
+	"authorUrl": "https://abdulkadersafi.com",
+	"fundingUrl": "https://ko-fi.com/abdulkadersafi",
+	"isDesktopOnly": true
+}

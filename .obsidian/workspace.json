@@ -1,0 +1,226 @@
+{
+  "main": {
+    "id": "381e43dfc11fc0cf",
+    "type": "split",
+    "children": [
+      {
+        "id": "7270763dca7d1b25",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "177d65a557f7c9c7",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "de7a5df25ead87af",
+    "type": "split",
+    "children": [
+      {
+        "id": "84b8f5fa138f53f7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4edb994f5d510ab3",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "2c3b29c0c593a955",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "8ed5171bc0e56777",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 220.26171875
+  },
+  "right": {
+    "id": "d3c3d6b177d2df1a",
+    "type": "split",
+    "children": [
+      {
+        "id": "2f712ed5e16fbe3a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3ac9fb9fa77efa0a",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Welcome.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "8fba4f82cacbf8b0",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Welcome.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "06a1b3bf3a97c89a",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "3f80a2a9bc79dc32",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "6f35259786accbc1",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Welcome.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "177d65a557f7c9c7",
+  "lastOpenFiles": [
+    "Welcome.md",
+    "The Mobile OS Project/01 - Vision/02 - Convergence Model.md",
+    "The Mobile OS Project/01 - Vision/01 - Original Vision.md",
+    "The Mobile OS Project/04 - OS Research/04 - Phone Choices and Testing Strategy.md",
+    "The Mobile OS Project/04 - OS Research/03 - Modular Phone History.md",
+    "The Mobile OS Project/04 - OS Research/02 - Android and DeX Research.md",
+    "The Mobile OS Project/04 - OS Research/01 - Linux Mobile Landscape.md",
+    "The Mobile OS Project/12 - Architecture Diagrams/03 - Vendor Boundary.md",
+    "The Mobile OS Project/12 - Architecture Diagrams/02 - Android vs Project.md",
+    "The Mobile OS Project/12 - Architecture Diagrams/01 - Whole Project.md",
+    "The Mobile OS Project/11 - Sources/Research Index.md",
+    "The Mobile OS Project/10 - Scratch/README.md",
+    "The Mobile OS Project/10 - Scratch/Project Log.md",
+    "The Mobile OS Project/08 - Decisions/02 - Non-Goals.md",
+    "The Mobile OS Project/08 - Decisions/01 - Current Decisions.md",
+    "The Mobile OS Project/07 - History/02 - Existing Project References.md",
+    "The Mobile OS Project/07 - History/01 - Project Evolution.md",
+    "The Mobile OS Project/06 - Research Questions/02 - Research Principles.md",
+    "The Mobile OS Project/06 - Research Questions/01 - Open Questions.md",
+    "The Mobile OS Project/05 - Development Plan/04 - Learning Map.md",
+    "The Mobile OS Project/05 - Development Plan/03 - Development Environment.md",
+    "The Mobile OS Project/05 - Development Plan/02 - First 30 Experiments.md",
+    "The Mobile OS Project/05 - Development Plan/01 - Five Year Roadmap.md",
+    "The Mobile OS Project/03 - Hardware/03 - Reference Platform vs Standard.md",
+    "The Mobile OS Project/03 - Hardware/02 - Modular Architecture.md",
+    "The Mobile OS Project/03 - Hardware/01 - Standards Landscape.md",
+    "The Mobile OS Project/12 - Architecture Diagrams",
+    "The Mobile OS Project/11 - Sources",
+    "The Mobile OS Project/10 - Scratch",
+    "The Mobile OS Project/08 - Decisions",
+    "The Mobile OS Project/07 - History",
+    "The Mobile OS Project/06 - Research Questions",
+    "The Mobile OS Project/05 - Development Plan",
+    "The Mobile OS Project/04 - OS Research",
+    "The Mobile OS Project/03 - Hardware",
+    "The Mobile OS Project/02 - Architecture"
+  ]
+}

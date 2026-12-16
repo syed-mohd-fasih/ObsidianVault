@@ -1,0 +1,93 @@
+# Project Evolution
+
+## Phase 1 — Phone as desktop computer
+
+Initial idea:
+
+> A phone should become a genuine desktop computer when connected to a monitor.
+
+Not a fake desktop skin.
+
+The system should retain mobile practicality while gaining desktop capabilities.
+
+## Phase 2 — Learn from existing systems
+
+Investigated:
+
+- Huawei projection / desktop behavior
+- Samsung DeX
+- Android desktop direction
+- Linux phones
+- postmarketOS
+- custom ROMs
+- desktop operating systems on phones
+
+Conclusion:
+
+Existing systems demonstrate parts of the idea, but none fully represent the desired long-term architecture.
+
+## Phase 3 — Explore custom OS architecture
+
+The idea became:
+
+> Build a convergent OS where the same computing environment adapts to available capabilities.
+
+This led toward:
+
+- Linux
+- Wayland
+- compositor work
+- capability-driven policies
+- adaptive applications
+
+## Phase 4 — Explore modular hardware
+
+A separate question emerged:
+
+> Why can't the physical phone itself become as interoperable and upgradeable as a PC?
+
+This led to research into:
+
+- Phonebloks
+- Project Ara
+- Fairphone
+- Framework
+
+## Phase 5 — Platform realization
+
+The modular-phone question became broader:
+
+> What exactly would have to be standardized so that different companies could build interoperable mobile-computing modules?
+
+This led to the idea of a:
+
+**standardized modular mobile-computing hardware and software platform specification**
+
+## Phase 6 — Vendor-conformance framing
+
+The deeper problem became clearer.
+
+The goal is not to stop vendors from innovating.
+
+The goal is to prevent the interoperability boundary from being reinvented for every device.
+
+The project would define:
+
+- module contracts
+- capabilities
+- discovery
+- power
+- firmware
+- security
+- compatibility
+- conformance tests
+
+## Phase 7 — Current strategy
+
+Start with software.
+
+Do not buy special hardware.
+
+Build the convergence concept on the existing laptop.
+
+Then progressively move downward until the project eventually owns more of the OS and, potentially, the hardware platform.
