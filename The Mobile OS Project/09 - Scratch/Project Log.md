@@ -45,3 +45,15 @@ Audit ChatGPT-era notes against the new CLAUDE.md brief, mark superseded content
 
 ### Next
 Roadmap step 1: paper spec, starting with the compute module and its power budget.
+
+## 2026-12-20: Compute and stack research
+
+### What happened
+- Found **MNT Quasar (QCS6490)**: a mobile-class Qualcomm chip on an MNT module, with open GPU drivers and native DP for USB-C Alt Mode. €749, scarce. Now the leading candidate (D12).
+- Decided: Arch-based (D13), mainline kernel + own patches with Cachy-style tuning (D14).
+- Power estimate from MNT's claims: browsing OK, **suspend ~15 h on a phone battery**, which makes mainline power management the big battery problem.
+- Prior art: Phosh docked mode (global), Lomiri (mode-based), **SHIFT** (same vision, Plasma Mobile/KWin, docked behaviour unclear).
+- Method: test each piece individually, then integrate on the virtual device (D15). D6 under test (D16). Wi-Fi on carrier (D17).
+
+### Next
+Set up a code repo for the individual tests.

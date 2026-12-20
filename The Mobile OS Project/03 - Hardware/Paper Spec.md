@@ -39,7 +39,7 @@ Everything below is a starting list, not a choice. Part names are examples to re
 - **Honest note:** phone-quality camera processing on mainline Linux is far behind Android. Expect "it works" long before "it's good."
 
 ## Wi-Fi and Bluetooth
-> [!question] Missing from the locked decisions
+> [!note] Decided: on the carrier (D17). Form factor still open.
 > Wi-Fi/BT isn't in the swappable-parts list. **Update 2026-12-20: Quasar has no Wi-Fi/BT on-module**, so it must live on the carrier (PCIe lane available). MNT uses an M.2 Intel AX210, which is a laptop card: big and power-hungry for a phone. Options: an M.2 card (swappable, thick) or a low-power chip-down/module part on the carrier. #verify candidates with mainline drivers
 
 ## Sensors and the rest

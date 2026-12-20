@@ -93,5 +93,5 @@ These questions should be answered through experiments and research, not assumpt
 - ModemManager vs oFono. See [[System Services]].
 - Input seats: one seat or one per output? See [[Per-Output Compositor]].
 - Live window migration: how do apps handle scale/DPI changes without restarting?
-- **KWin vs wlroots/phoc (new fact, 2026-12-20):** SHIFT shows convergence work on KWin + Plasma Mobile. Does that justify revisiting D6? See [[Reuse Map]].
+- **KWin vs wlroots/phoc (new fact, 2026-12-20):** SHIFT shows convergence work on KWin + Plasma Mobile. To be settled by individual tests (D16). See [[Reuse Map]].
 - Suspend power on mainline QCS6490 (~1.25 W whole-system on Pocket Reform). What's needed to reach phone-class standby?

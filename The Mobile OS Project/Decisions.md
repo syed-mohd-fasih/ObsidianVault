@@ -13,6 +13,25 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 
 ---
 
+## 2026-12-20: Working method and pending calls
+
+### D15. Test each piece on its own, then integrate on the virtual device
+- **Decision:** Every component gets tested individually first, in its own repo (or folder of a code repo, separate from this vault): compositor options, Waydroid, modem stack (phonesim), Arch ARM image, kernel config, etc. Only then do they come together on the virtual device (QEMU → Renode, FreeCAD chassis), and finally on real hardware.
+- **Why:** When something breaks you know which piece did it. Each test also answers an open question on its own.
+- **Replaces:** Nothing. Defines how [[Roadmap]] steps 2–4 are worked.
+
+### D16. D6 stack stays, but goes under test (KWin/SHIFT vs wlroots/phoc)
+- **Decision:** D6 (wlroots, C, phoc fork) is **unchanged for now**. No fork of SHIFT yet. Phosh docked mode and SHIFT (Plasma Mobile on KWin) are each tested individually under D15. The stack is decided from those results.
+- **Why:** New fact: SHIFT shares the vision on a KWin/Plasma stack. KWin is the desktop already in daily use and QML suits a web background, but SHIFT's docked behaviour is undocumented and it may be stalled. See [[Reuse Map]].
+- **Replaces:** Nothing yet. Flags D6 as open to revision.
+
+### D17. Wi-Fi/Bluetooth live on the carrier board
+- **Decision:** Wi-Fi/BT goes on the carrier board. Whether it's an M.2 card or a low-power soldered part is still open ([[Paper Spec#Wi-Fi and Bluetooth]]).
+- **Why:** The Quasar module has no Wi-Fi, BT or modem.
+- **Replaces:** The open question of where Wi-Fi/BT lives.
+
+---
+
 ## 2026-12-20: Kernel
 
 ### D14. Mainline-based kernel with our own patch set (clarifies D5)
