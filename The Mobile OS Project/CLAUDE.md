@@ -25,18 +25,20 @@ A phone whose core is a **desktop-class Linux machine**. The mobile UI is just a
    - USB-C port: its own daughterboard (it's the docking/desktop link and a wear part)
 3. **Compute modules on an existing standard.** Don't invent a module standard. Primary reference: MNT Research's open processor-module ecosystem (MNT Reform / Pocket Reform). My original contribution is the **phone-shaped carrier board + case**, ideally adapted from MNT's open design files.
 4. **Physical envelope.** Huawei Nova 11i footprint as reference: **164.6 × 75.6 mm**, corners rounded as needed. Thickness target **~10–11 mm**, accepted as the cost of a swappable compute module (8.6 mm original is too thin for a module stack). Battery sits beside the board stack, not under it.
-5. **Software.** Mainline desktop Linux, no Android underneath. Telephony, Wi-Fi, cameras via standard daemons (ModemManager/oFono, NetworkManager, libcamera), independent of the UI.
-6. **Compositor.** One Wayland compositor (wlroots, C) with **per-output policy**: mobile shell rules on the built-in panel (reuse Phosh components), full desktop window management on external displays, both running concurrently. Hard problems: moving a live window between outputs, input-seat routing. Display chooser: new external output asks "Desktop or Mobile?", remembers per EDID; built-in panel defaults to mobile.
+5. **Software.** Mainline desktop Linux, no Android underneath. Telephony, Wi-Fi, cameras via standard daemons (ModemManager/oFono, NetworkManager, libcamera), independent of the UI. Android apps run only as a guest in a container (see 8).
+6. **Compositor.** One Wayland compositor (wlroots, C) with **per-output policy**: mobile shell rules on the built-in panel (reuse Phosh components), full desktop window management on external displays, both running concurrently. Hard problems: moving a live window between outputs, input-seat routing. Display chooser: new external output asks "Desktop or Mobile?", remembers per EDID; built-in panel defaults to mobile. Capability detection (screen size, keyboard, pointer, power) only *suggests* the chooser's default; the user's per-EDID choice wins.
 7. **Emulate before spending.**
    - Software: QEMU (aarch64 `virt`, multi-head virtio-gpu, oFono `phonesim` for a fake modem) → Renode with a board description matching my spec.
    - Hardware: virtual chassis in FreeCAD using real STEP models of parts; KiCad later for boards.
    - Then real hardware in this order: one compute module on a dev setup → custom carrier board.
+8. **Android apps supported, in a container.** Waydroid as the starting point, on our own kernel (binder enabled); Android is never the base system. First versions crude. Requires a GPU with a mainline Mesa driver for hardware rendering.
 
 ## Honest limits to keep in view
 
 - Emulation proves software, not physics: power, thermals, RF/antennas, carrier certification and SoC vendor access can't be emulated.
 - Phone SoC = phone-class performance. "Full desktop" means real desktop software and UX, not laptop-class speed.
 - Modularity costs thickness and some efficiency. That's an accepted trade.
+- Android apps that check Play Integrity (banking, Google Wallet, some games) mostly won't work; Google services need microG/GApps.
 
 ## Superseded ideas (keep, mark as superseded, never delete)
 
@@ -46,6 +48,8 @@ A phone whose core is a **desktop-class Linux machine**. The mobile UI is just a
 - Hot-swapping between mobile and desktop compositors on dock: replaced by one compositor with per-output policy.
 - WSL2 + external SSD dev environment: obsolete, laptop now runs EndeavourOS (Arch-based, KDE).
 - Starting with postmarketOS/Plasma Mobile contributions: still useful for learning and credibility, no longer the main path.
+- Software-first, modular hardware as a later layer: replaced by the roadmap below (hardware and software in parallel).
+- One global mobile/desktop mode decided by capabilities: replaced by per-output policy; capabilities now only suggest the chooser default.
 
 When a note describes one of these as current, add a callout at the top:
 `> [!warning] Superseded (2026-12-20) — see [[Decisions]]` and a one-line reason. Don't rewrite the body.
@@ -53,8 +57,8 @@ When a note describes one of these as current, add a callout at the top:
 ## Roadmap (rough, no dates)
 
 0. **Vault takeover:** audit existing ChatGPT-era notes, mark superseded content, restructure.
-1. **Paper spec:** compute module choice, modem, display + display-out path (USB-C DP Alt Mode), battery, cameras, sensors. Prefer parts with mainline Linux support.
-2. **Software on QEMU:** base distro (Arch ARM, Debian arm64 like MNT, or Alpine), tinywl nested → per-output compositor (fork of phoc).
+1. **Paper spec:** compute module choice, modem, display + display-out path (USB-C DP Alt Mode), battery, cameras, sensors. Prefer parts with mainline Linux support; the GPU must have a mainline Mesa driver.
+2. **Software on QEMU:** base distro (Arch ARM, Debian arm64 like MNT, or Alpine), tinywl nested → per-output compositor (fork of phoc) → Waydroid.
 3. **Virtual chassis:** FreeCAD layout inside the envelope.
 4. **Renode board model** matching the spec.
 5. **First purchase:** one compute module + dev setup.
@@ -70,7 +74,8 @@ When a note describes one of these as current, add a callout at the top:
 
 - Use Obsidian `[[wikilinks]]` for internal links; keep links valid when renaming or moving notes.
 - One topic per note. Prefer updating an existing note over creating a near-duplicate.
-- Keep a `Decisions` note as a dated log: decision, date, reasoning, what it replaced.
+- Keep a `Decisions` note as a dated log: decision, date, reasoning, what it replaced. It lives at the vault root (`Decisions.md`).
+- Folders are numbered; note filenames are not (so `[[Note Name]]` links resolve). Fully superseded notes move to `99 - Archive/` with the warning callout; partly superseded notes get a `> [!note] Partly superseded` callout naming the affected sections.
 - Mark uncertain or unverified facts (part availability, prices, specs) with `#verify` and a source link when known. Don't present guesses as specs.
 - Never delete notes or content without asking me first. Superseded ≠ deleted.
 - Before any large restructure, summarise the plan and wait for my go-ahead. The vault is under git; small, reviewable commits.
