@@ -82,11 +82,11 @@ These questions should be answered through experiments and research, not assumpt
 ## Added 2026-12-20
 
 ### Hardware
-- i.MX8M Plus vs RK3588 (vs others): battery and mainline maturity vs desktop performance. See [[Compute Module]].
+- ~~i.MX8M Plus vs RK3588 (vs others)~~ Leading candidate is now MNT Quasar QCS6490 (D12). The others are fallbacks. See [[Compute Module]].
 - Does an MNT module physically fit a 75.6 mm wide, 10–11 mm phone? See [[Compute Module#Fit risk]].
-- DP Alt Mode on a SoC without native DP: is a bridge chip acceptable?
+- ~~DP Alt Mode on a SoC without native DP: is a bridge chip acceptable?~~ Moot for Quasar: native DP for USB-C Alt Mode. Only relevant if we fall back to i.MX8M Plus.
 - Modem: daughterboard vs M.2, 4G vs 5G.
-- Where Wi-Fi/BT lives: module, carrier, or its own swappable part. See [[Paper Spec]].
+- ~~Where Wi-Fi/BT lives~~ On the carrier (D17). Still open: M.2 card vs low-power soldered part. See [[Paper Spec]].
 
 ### Software
 - ~~Base distro: Arch Linux ARM, Debian arm64, or Alpine?~~ Answered: Arch-based (D13).
