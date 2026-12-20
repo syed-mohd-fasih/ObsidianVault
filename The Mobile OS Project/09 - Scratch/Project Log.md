@@ -57,3 +57,16 @@ Roadmap step 1: paper spec, starting with the compute module and its power budge
 
 ### Next
 Set up a code repo for the individual tests.
+
+## 2026-12-20: Lab repo started
+
+### What happened
+- Created `~/Projects/mobile-os-lab` (local git, separate from the vault): README with the experiment list, a template, and **experiment 01: Phosh docked mode, nested** (`run.sh`, `phoc.ini`, guide).
+- Read phosh/phoc source (0.59) to write it. Findings to confirm by running:
+  - Phosh decides it's a phone from systemd's chassis type (`handset`).
+  - Docking triggers on external display + pointer.
+  - Docked mode flips **global** settings (auto-maximize, OSK, `is-phone`), which supports [[Per-Output Compositor]]'s premise.
+- Undock behaviour can't be tested nested. It needs QEMU or hardware.
+
+### Next
+Run experiment 01 and record the results in [[Per-Output Compositor]] and [[Reuse Map]]. Then 02: SHIFT on KWin.

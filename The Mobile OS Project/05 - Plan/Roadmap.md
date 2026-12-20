@@ -19,7 +19,7 @@ Rough order, no dates (D10). Hardware and software run in parallel where they do
 | 6 | **Carrier board** | KiCad, adapted from MNT's open files | |
 | 7 | **Prototype** | Iterate, document everything | |
 
-**Method (D15):** test each component on its own first, in a separate code repo, then integrate on the virtual device (steps 3–4), then on real hardware.
+**Method (D15):** test each component on its own first, in a separate code repo (`~/Projects/mobile-os-lab`, local git, one folder per experiment), then integrate on the virtual device (steps 3–4), then on real hardware.
 
 Individual tests planned so far:
 - Phosh docked mode (nested/QEMU)
