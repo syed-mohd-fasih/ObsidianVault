@@ -1,3 +1,6 @@
+> [!warning] Superseded (2026-12-20) — see [[Decisions]]
+> Module contracts and conformance testing belonged to our own standard, which was dropped for MNT's (D3).
+
 # Vendor Interoperability and Conformance
 
 This is one of the most important refinements of the project.

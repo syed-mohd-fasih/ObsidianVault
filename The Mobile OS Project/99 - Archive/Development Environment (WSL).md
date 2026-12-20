@@ -1,3 +1,6 @@
+> [!warning] Superseded (2026-12-20) — see [[Decisions]]
+> The laptop now runs EndeavourOS, and the WSL + external SSD plan is obsolete (D11). See [[Development Environment]].
+
 # Development Environment
 
 ## Current machine

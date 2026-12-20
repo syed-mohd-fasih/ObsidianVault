@@ -1,3 +1,6 @@
+> [!warning] Superseded (2026-12-20) — see [[Decisions]]
+> Frozen record of ChatGPT-era decisions. Each one is marked carried over or superseded in [[Decisions]].
+
 # Current Decisions
 
 ## Decision: Start software-first

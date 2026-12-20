@@ -1,3 +1,6 @@
+> [!warning] Superseded (2026-12-20) — see [[Decisions]]
+> Describes the contract layer of our own module standard. Dropped for MNT (D3).
+
 # Vendor Boundary
 
 Current mobile pattern:

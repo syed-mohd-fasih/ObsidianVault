@@ -1,3 +1,6 @@
+> [!warning] Superseded (2026-12-20) — see [[Decisions]]
+> Assumes our own modular hardware abstraction under multiple OSes. Dropped (D3, D5).
+
 # Android vs Project
 
 ```text

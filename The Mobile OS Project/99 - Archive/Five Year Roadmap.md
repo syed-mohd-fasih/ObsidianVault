@@ -1,3 +1,6 @@
+> [!warning] Superseded (2026-12-20) — see [[Decisions]]
+> Replaced by [[Roadmap]] (D10). The WSL/SSD stages are obsolete (D11). Stages 3–5 survive as backlog in [[Per-Output Compositor]].
+
 # Five-Year Roadmap
 
 This is deliberately a long-term "monster" project.

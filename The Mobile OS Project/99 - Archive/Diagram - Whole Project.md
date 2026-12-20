@@ -1,3 +1,6 @@
+> [!warning] Superseded (2026-12-20) — see [[Decisions]]
+> The hardware track drew our own module standard, dropped for MNT (D3). The current picture is in [[00 - Home]].
+
 # Whole Project Architecture
 
 ```text

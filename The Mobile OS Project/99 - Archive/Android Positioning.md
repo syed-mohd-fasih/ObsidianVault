@@ -1,3 +1,6 @@
+> [!warning] Superseded (2026-12-20) — see [[Decisions]]
+> Assumes a modular standard under "Android / Linux / other OS". Now mainline Linux only, with Android apps as a container guest (D5, D8).
+
 # Where This Fits Relative to Android
 
 Android's software architecture is broadly:

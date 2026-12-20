@@ -1,0 +1,96 @@
+---
+title: Decisions
+type: log
+status: active
+---
+
+# Decisions
+
+Dated log of project decisions. Newest dates first. Each entry says what was decided, why, and what it replaced.
+Superseded decisions are never deleted: they are marked and point to what replaced them.
+
+Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]]. Each one is accounted for in [[#Carried over from Early Decisions]] below.
+
+---
+
+## 2026-12-20: Vault takeover
+
+### D1. My own device, not ports
+- **Decision:** Build one device with one hardware definition: one kernel config, one device tree. No porting to existing phones.
+- **Why:** Porting to many phones means fighting vendor kernels, closed bootloaders and undocumented hardware forever. One definition is the only scope one person can maintain.
+- **Replaces:** "OS running on virtually any mobile device"; [[Phone Choices and Testing Strategy]]. Partly returns as "any device built on the module spec."
+
+### D2. Service-swappable, not hot-swappable
+- **Decision:** Power off, remove a few screws and connectors, swap the part. Swappable: compute module, modem, battery, display, cameras, USB-C port. See [[Device Spec]].
+- **Why:** Hot-swap (Project Ara) costs thickness, signal integrity and a custom backplane, and it had no ecosystem behind it.
+- **Replaces:** Ara-style hot-swap (web chats, never in the vault); the "stable chassis" list in [[Modular Architecture]], which treated display, battery and USB-C as fixed.
+
+### D3. Compute modules on an existing standard (MNT)
+- **Decision:** Don't invent a module standard. Use MNT Research's open processor-module ecosystem. My contribution is the phone-shaped carrier board and case. See [[Compute Module]].
+- **Why:** A standard needs an ecosystem, governance and conformance testing, which is a project of its own. MNT's design is open, documented and shipping.
+- **Replaces:** The open cross-vendor modular platform standard: [[Modular Platform]], [[Vendor Conformance]], [[Reference Platform vs Standard]].
+
+### D4. Physical envelope
+- **Decision:** 164.6 × 75.6 mm (Huawei Nova 11i footprint), corners rounded as needed, **~10–11 mm** thick. Battery sits beside the board stack. See [[Device Spec]].
+- **Why:** A familiar, hand-tested size. The extra thickness is the accepted cost of a swappable module stack.
+- **Replaces:** Nothing. This is new.
+
+### D5. Software base: mainline desktop Linux
+- **Decision:** Mainline desktop Linux with no Android underneath. Telephony, Wi-Fi and cameras go through standard daemons (ModemManager/oFono, NetworkManager, libcamera), independent of the UI. See [[System Services]].
+- **Why:** Real desktop apps and a kernel I can actually maintain.
+- **Replaces:** The "Android / Linux / other OS" framing in [[Android Positioning]].
+
+### D6. One compositor, per-output policy
+- **Decision:** One wlroots compositor (C) with mobile rules on the built-in panel (reusing Phosh components) and full desktop window management on external outputs, both running at once. A new external output asks "Desktop or Mobile?", and the answer is remembered per EDID. See [[Per-Output Compositor]].
+- **Why:** Restarting into a second compositor on dock kills the session. A single global mode can't handle "phone screen *and* monitor" at the same time.
+- **Replaces:** Swapping between mobile and desktop compositors on dock (web chats); the single global MOBILE/DESKTOP state in [[Convergence Model]] and [[Convergence Engine]].
+
+### D7. Emulate before spending
+- **Decision:** QEMU → Renode for software. FreeCAD (with real STEP models) then KiCad for hardware. Then real hardware: one compute module on a dev setup → custom carrier board. See [[Emulation Plan]].
+- **Why:** Mistakes are free in emulation and expensive in hardware. Also keeps the old principle "don't buy hardware to prove what can be proven without it."
+- **Replaces:** Supersedes the older "don't buy a PinePhone yet" (moot: no PinePhone in the plan).
+
+### D8. Android apps are supported, in a container
+- **Decision:** Android apps run as a guest in a container on our Linux kernel. Waydroid is the starting point. Android is never the base system. First versions will be crude. See [[Android Apps]].
+- **Why:** Real-world usability needs some Android-only apps. A container keeps D5 intact.
+- **Consequences:**
+  - The kernel config needs binder (binderfs).
+  - A GPU with a mainline **Mesa** driver becomes a compute-module selection criterion.
+  - The compositor must treat Android windows like any other window.
+- **Honest limit:** Apps that check Play Integrity (banking, Google Wallet, some games) mostly won't work. Google services need microG or GApps.
+- **Replaces:** Open questions "Android application compatibility?" and "Waydroid or another approach?" in [[Open Questions]].
+
+### D9. Capability detection refines the display chooser
+- **Decision:** The original "capability communication" idea stays as a **refinement** of D6. The compositor reads capabilities (display size, keyboard, pointer, external power) to **suggest** the default answer for the "Desktop or Mobile?" chooser. The user's choice per EDID always wins.
+- **Why:** Keeps the best idea from the earlier vision (no hardcoded "monitor = desktop"), and the per-output model keeps it from becoming a global mode switch.
+- **Replaces:** Refines "desktop mode as a purely emergent state" in [[Original Vision]] and [[Convergence Engine]].
+
+### D10. Roadmap order: the new roadmap wins
+- **Decision:** Follow the [[Roadmap]]: vault takeover → paper spec → software on QEMU → virtual chassis → Renode → first purchase → carrier board → prototype. Hardware and software work run in parallel.
+- **Why:** The device is now the project, and its spec constrains the software (SoC, GPU driver, display path).
+- **Replaces:** "Start software-first" and "keep modular hardware as a later layer" in [[Early Decisions]]; [[Five Year Roadmap]].
+
+### D11. Dev environment: EndeavourOS
+- **Decision:** The laptop runs EndeavourOS (Arch, KDE). Compositor code is developed natively on x86 where possible, with ARM emulation for integration testing. See [[Development Environment]].
+- **Why:** Real Linux with real DRM/KMS and hotplug, with no WSL layer in between.
+- **Replaces:** "WSL first, real Linux second" and the external-SSD plan: [[Development Environment (WSL)]].
+
+---
+
+## Carried over from Early Decisions
+
+These were made in earlier chats, undated, and are **reaffirmed 2026-12-20**:
+
+| Early decision | Status |
+|---|---|
+| Start software-first | **Superseded** by D10 |
+| Use existing laptop first | **Carried over.** Still the dev machine (D11) |
+| WSL first, real Linux second | **Superseded** by D11 |
+| C-first | **Carried over.** The compositor is C/wlroots (D6) |
+| wlroots-first investigation | **Carried over.** Resolved into a phoc fork (D6) |
+| Primitive UI first | **Carried over.** Crude first versions are fine, Android apps included (D8) |
+| Do not start with kernel development | **Carried over.** Mainline kernel; we write config and a device tree, not a kernel |
+| Do not buy a PinePhone yet | **Moot.** Replaced by D1 + D7 |
+| Five-year horizon is acceptable | **Carried over.** Public release 4–5+ years away |
+| Don't let commercial desktop modes define the goal | **Carried over.** DeX is a reference, not the target |
+| Keep modular hardware as a later layer | **Superseded** by D3 + D10 |

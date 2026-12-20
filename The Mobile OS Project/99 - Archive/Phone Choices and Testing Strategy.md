@@ -1,3 +1,6 @@
+> [!warning] Superseded (2026-12-20) — see [[Decisions]]
+> Targeting existing phones was dropped for one device of my own (D1). The selection criteria live on in [[Compute Module]].
+
 # Phone Testing Strategy
 
 ## Initial position

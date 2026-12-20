@@ -1,3 +1,6 @@
+> [!warning] Superseded (2026-12-20) — see [[Decisions]]
+> Inverted: the device itself is now the goal, not a demo for a standard (D1, D3).
+
 # Reference Device vs Platform Standard
 
 A crucial distinction:

@@ -1,3 +1,6 @@
+> [!warning] Superseded (2026-12-20) — see [[Decisions]]
+> Inventing an open cross-vendor module standard was dropped in favour of MNT's existing one (D3). The compute-module section lives on in [[Compute Module]].
+
 # Long-Term Modular Mobile-Computing Platform
 
 This is the second major project hidden inside the larger vision.
