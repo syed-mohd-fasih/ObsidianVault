@@ -91,7 +91,7 @@ potential full OS distribution
 | System services: ModemManager/oFono, NetworkManager,    |
 | libcamera, PipeWire, udev, logind, UPower, iio-sensors  |
 +---------------------------------------------------------+
-| Base distro: Arch ARM / Debian arm64 / Alpine (open)    |
+| Base distro: Arch Linux ARM + own device repo (D13)     |
 +---------------------------------------------------------+
 | Mainline Linux kernel: one config, one device tree      |
 +---------------------------------------------------------+

@@ -21,6 +21,6 @@ Rough order, no dates (D10). Hardware and software run in parallel where they do
 
 Steps 1 and 2 can overlap: the compositor work on x86 doesn't depend on the SoC choice. Step 2's distro choice and step 4 do.
 
-**Base distro (step 2, open):** Arch Linux ARM, Debian arm64 (like MNT), or Alpine.
+**Base distro:** Arch-based, Arch Linux ARM + own device repo (D13).
 
 **Horizon:** a public release is 4–5+ years away. Built for me first.

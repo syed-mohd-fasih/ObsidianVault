@@ -13,6 +13,20 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 
 ---
 
+## 2026-12-20: Base distro
+
+### D13. Arch-based
+- **Decision:** The base distro is **Arch-based**: Arch Linux ARM as the starting point, with our own repo on top for device packages (kernel, firmware, compositor).
+- **Why:** It matches the laptop (EndeavourOS), and the Omarchy-style "how *I* want it" approach. Rolling releases get new mainline kernel and Mesa work quickly, which matters while QCS6490 support is still landing.
+- **Costs, accepted:**
+  - Arch Linux ARM is a separate, smaller community project from Arch itself.
+  - MNT ships Debian, so their device enablement has to be ported to PKGBUILDs.
+  - postmarketOS (Alpine) has the most phone-specific packaging to learn from.
+- **Precedent:** DanctNIX Mobile (Arch Linux ARM + Phosh for PinePhone). #verify current status
+- **Replaces:** Open question "Arch ARM / Debian arm64 / Alpine" in [[Open Questions]].
+
+---
+
 ## 2026-12-20: Compute clarification
 
 ### D12. MNT is the socket; the chip is chosen separately (clarifies D3)

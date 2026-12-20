@@ -55,6 +55,21 @@ In priority order:
 > - Quasar's power draw and thermals in a phone enclosure (it was designed for laptops). #verify
 > - Next batch timing and price.
 
+## Performance: what to expect
+
+Rough comparisons, not benchmarks. #verify with real numbers before choosing.
+
+| Module | Roughly equivalent phone chip | Class |
+|---|---|---|
+| Quasar QCS6490 | Snapdragon 778G (2021) | Upper mid-range |
+| Quasar QCS8550 | Snapdragon 8 Gen 2 (2023) | Former flagship |
+| Quasar QCS8750 | Snapdragon 8 Elite (2024) | Recent flagship |
+
+- **CPU:** open-source software costs nothing here. Same silicon, same speed. QCS6490 is roughly in the league of the MateBook's i3-10110U, probably faster multi-core. #verify
+- **GPU:** freedreno/turnip are competitive with Qualcomm's own driver in many workloads.
+- **Where we'll trail flagships:** battery life (mainline power management tuning), cameras (closed image processing on Android, libcamera far behind), and UI smoothness at first. Compiler flags don't fix these. Driver and tuning work does.
+- **The upgrade path closes the CPU/GPU gap over time** through pin-compatible modules, without replacing the phone.
+
 ## Fit risk
 
 **Pushback, flagged honestly:** MNT modules were designed for laptops, where thickness and width are generous. A SO-DIMM-format module is ~67.6 mm wide #verify, against a phone interior of roughly ≤70 mm (see [[Device Spec#Envelope (D4)]]). The connector's mating height also adds directly to the 10–11 mm stack.

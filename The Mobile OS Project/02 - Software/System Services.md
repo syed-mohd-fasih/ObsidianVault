@@ -23,5 +23,5 @@ D5: phone functions run through standard Linux daemons, **independent of the UI*
 > [!question] Open
 > ModemManager or oFono? Phosh's stack leans on ModemManager, but CLAUDE.md names oFono `phonesim` for emulation. Possibly use phonesim for early tests and ModemManager for real hardware. #verify what phosh-on-QEMU setups use.
 
-## Base distro (roadmap step 2, open)
-Candidates: **Arch Linux ARM** (matches the laptop), **Debian arm64** (what MNT ships), **Alpine** (what postmarketOS builds on).
+## Base distro
+**Arch-based** (D13): Arch Linux ARM + our own device repo. Debian arm64 (what MNT ships) and Alpine (postmarketOS) stay as references to borrow packaging from.

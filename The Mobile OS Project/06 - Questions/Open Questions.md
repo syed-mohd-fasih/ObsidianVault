@@ -89,7 +89,7 @@ These questions should be answered through experiments and research, not assumpt
 - Where Wi-Fi/BT lives: module, carrier, or its own swappable part. See [[Paper Spec]].
 
 ### Software
-- Base distro: Arch Linux ARM, Debian arm64, or Alpine?
+- ~~Base distro: Arch Linux ARM, Debian arm64, or Alpine?~~ Answered: Arch-based (D13).
 - ModemManager vs oFono. See [[System Services]].
 - Input seats: one seat or one per output? See [[Per-Output Compositor]].
 - Live window migration: how do apps handle scale/DPI changes without restarting?
