@@ -121,3 +121,30 @@ Learn:
 - system/vendor separation
 
 This is particularly important for understanding what Android already solved and where the project's own platform would need to differ.
+
+## Added 2026-12-20: hardware tracks
+
+There's no electronics background yet, so these start from zero. Learn each one just in time for the [[Roadmap]] step that needs it.
+
+### Electronics basics (before step 1)
+- voltage, current, power; why battery life is about **watts**, not GHz
+- what a regulator/PMIC does
+- digital buses: I2C, SPI, UART, USB, MIPI DSI/CSI-2, PCIe
+- why high-speed signals (RAM, USB 3, DP) need controlled impedance (the reason the SoC lives on a module)
+
+### Linux on ARM hardware (steps 1–2, 4)
+- **device trees**: how an ARM kernel learns what hardware exists
+- boot chain: ROM → U-Boot → kernel
+- mainline vs vendor kernels, and how to check upstream support for a part
+- kernel config (binderfs for [[Android Apps]])
+
+### CAD (step 3)
+- FreeCAD basics, importing STEP models, assemblies, clearances
+
+### PCB design (step 6)
+- KiCad: schematic → layout
+- reading MNT's open designs
+- stackups, B2B/FPC connectors
+
+### Emulation (steps 2, 4)
+- QEMU `virt`, virtio-gpu, Renode basics. See [[Emulation Plan]].

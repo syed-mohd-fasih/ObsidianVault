@@ -76,3 +76,20 @@ Useful conceptual reference for:
 - ecosystem thinking
 
 The long-term idea asks what happens if similar principles are applied to mobile computing at a standardized platform level.
+
+## Added 2026-12-20
+
+### MNT Research (Reform, Pocket Reform)
+**Primary reference** (D3). Open-hardware laptops with interchangeable processor modules and published KiCad sources. The module ecosystem is what the device builds on. See [[Compute Module]]. https://mntre.com #verify
+
+### Purism Librem 5
+Mainline-Linux phone that uses **M.2** cards for modem and Wi-Fi. A real-world data point for the modem daughterboard vs M.2 question, and the origin of **Phosh/phoc**, which the compositor reuses. Also a lesson in how thick a modular phone gets. #verify thickness
+
+### Phosh / phoc
+Mobile shell (GTK) and its wlroots compositor (phoc). The planned compositor is a phoc fork with desktop policy on external outputs. See [[Per-Output Compositor]].
+
+### PinePhone / PinePhone Pro (update)
+Useful for mainline driver history (modem EG25-G, cameras). Not a target device (D1).
+
+### Framework (update)
+Its swappable **mainboard** is the direct analogy for the compute module upgrade path.

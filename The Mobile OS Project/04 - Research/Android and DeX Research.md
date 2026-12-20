@@ -41,3 +41,6 @@ When studying existing systems, ask:
 - What remains invariant?
 - What is vendor-specific?
 - What could be made capability-driven instead?
+
+## Added 2026-12-20
+The Huawei Nova 11i is now also the **physical envelope reference** (164.6 × 75.6 mm) for the device. See [[Device Spec]]. The project still isn't Huawei-specific.

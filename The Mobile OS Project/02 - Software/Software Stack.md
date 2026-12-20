@@ -75,3 +75,28 @@ mobile hardware support
         |
 potential full OS distribution
 ```
+
+## Current stack (2026-12-20)
+
+```text
++---------------------------------------------------------+
+| Linux desktop apps        | Android apps (Waydroid)     |
++---------------------------------------------------------+
+| Mobile shell (Phosh parts)  |  Desktop shell / panel     |
++---------------------------------------------------------+
+| Per-Output Compositor (wlroots, C, phoc fork)           |
+|   per-output policy + display chooser (EDID memory)     |
+|   capability detection -> chooser default (D9)          |
++---------------------------------------------------------+
+| System services: ModemManager/oFono, NetworkManager,    |
+| libcamera, PipeWire, udev, logind, UPower, iio-sensors  |
++---------------------------------------------------------+
+| Base distro: Arch ARM / Debian arm64 / Alpine (open)    |
++---------------------------------------------------------+
+| Mainline Linux kernel: one config, one device tree      |
++---------------------------------------------------------+
+| Carrier board (mine) + MNT compute module               |
++---------------------------------------------------------+
+```
+
+See [[Per-Output Compositor]], [[System Services]], [[Android Apps]], [[Compute Module]].

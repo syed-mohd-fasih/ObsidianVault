@@ -94,3 +94,16 @@ Do not buy special hardware.
 Build the convergence concept on the existing laptop.
 
 Then progressively move downward until the project eventually owns more of the OS and, potentially, the hardware platform.
+
+## Phase 8: Desktop-first modular Linux phone (2026-12-20)
+
+After months of discussion across different AIs, the project narrowed into a concrete device:
+
+- **My own device**, not ports (D1). One kernel config, one device tree.
+- The modular platform question resolved into **using MNT's existing module ecosystem**, with my contribution being the carrier board and case (D3). Inventing a standard was dropped.
+- **Service-swappable** parts, not Ara-style hot-swap (D2).
+- Convergence became **per-output policy** in one compositor (D6). The capability idea survives as the chooser's default (D9).
+- **Android apps** supported in a container (D8).
+- **Emulate before spending** (D7). Software and hardware proceed in parallel (D10).
+
+The CLAUDE.md brief became the source of truth, and the vault was restructured around it. See [[Decisions]] and [[Superseded Ideas]].

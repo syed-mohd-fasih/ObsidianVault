@@ -78,3 +78,18 @@ These are deliberately unanswered.
 - Certification laboratory?
 
 These questions should be answered through experiments and research, not assumptions.
+
+## Added 2026-12-20
+
+### Hardware
+- i.MX8M Plus vs RK3588 (vs others): battery and mainline maturity vs desktop performance. See [[Compute Module]].
+- Does an MNT module physically fit a 75.6 mm wide, 10–11 mm phone? See [[Compute Module#Fit risk]].
+- DP Alt Mode on a SoC without native DP: is a bridge chip acceptable?
+- Modem: daughterboard vs M.2, 4G vs 5G.
+- Where Wi-Fi/BT lives: module, carrier, or its own swappable part. See [[Paper Spec]].
+
+### Software
+- Base distro: Arch Linux ARM, Debian arm64, or Alpine?
+- ModemManager vs oFono. See [[System Services]].
+- Input seats: one seat or one per output? See [[Per-Output Compositor]].
+- Live window migration: how do apps handle scale/DPI changes without restarting?

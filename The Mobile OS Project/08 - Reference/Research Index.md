@@ -57,3 +57,30 @@ This vault deliberately records concepts from earlier discussions. Verify curren
 ## Note
 
 Links are starting points, not immutable truth. The project should prefer current primary technical documentation when making implementation decisions.
+
+## Added 2026-12-20 (starting points; #verify links)
+
+### Hardware
+- MNT Research: https://mntre.com, sources: https://source.mnt.re
+- Framework: https://frame.work/
+- Purism Librem 5: https://puri.sm/products/librem-5/
+- PINE64 PinePhone: https://wiki.pine64.org/
+
+### Compositor / shell
+- wlroots (incl. tinywl): https://gitlab.freedesktop.org/wlroots/wlroots
+- Phosh / phoc: https://gitlab.gnome.org/World/Phosh
+
+### Services
+- ModemManager: https://modemmanager.org/
+- oFono (incl. phonesim): https://git.kernel.org/pub/scm/network/ofono/
+- libcamera: https://libcamera.org/
+- Waydroid: https://waydro.id/
+
+### Emulation and design
+- QEMU arm `virt`: https://www.qemu.org/docs/master/system/arm/virt.html
+- Renode: https://renode.io/
+- FreeCAD: https://www.freecad.org/
+- KiCad: https://www.kicad.org/
+
+### Fix
+- Project Ara: still no link. Wikipedia is a starting point: https://en.wikipedia.org/wiki/Project_Ara

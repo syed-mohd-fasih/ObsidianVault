@@ -19,3 +19,13 @@ At the current stage, the project is NOT:
 - a race against Google or Samsung
 
 These may become relevant later, but they are not the starting problem.
+
+## Added 2026-12-20
+
+Also not goals (see [[Superseded Ideas]]):
+
+- porting to existing phones (D1)
+- hot-swappable modules (D2)
+- inventing a module standard (D3)
+- Android as the base OS. Android **apps** in a container are supported (D8)
+- laptop-class performance. Phone SoC means phone-class speed, so "full desktop" means real desktop software and UX
