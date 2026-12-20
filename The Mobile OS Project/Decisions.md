@@ -13,6 +13,15 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 
 ---
 
+## 2026-12-20: Kernel
+
+### D14. Mainline-based kernel with our own patch set (clarifies D5)
+- **Decision:** The kernel is upstream Linux plus a small patch set of our own (device tree, defconfig, Cachy-style tuning, phone fixes borrowed from MNT/postmarketOS). The vendor BSP kernel is rejected. See [[Kernel Strategy]].
+- **Why:** "Mainline" means where the source comes from, not "untuned". CachyOS is mainline plus patches. The vendor kernel would bring Qualcomm's tuned battery and camera drivers sooner, but at the cost of a frozen version and a closed GPU stack, which breaks the desktop, Wayland and Waydroid all at once.
+- **Replaces:** Nothing. Clarifies D5.
+
+---
+
 ## 2026-12-20: Base distro
 
 ### D13. Arch-based

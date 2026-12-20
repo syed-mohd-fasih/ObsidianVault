@@ -28,7 +28,7 @@ A phone whose core is a **desktop-class Linux machine**, with the mobile UI as a
 - **[[Decisions]]**: what's locked, why, and what it replaced
 - **[[Roadmap]]**: where we are (step 0 done → step 1 paper spec)
 - Hardware: [[Device Spec]] · [[Compute Module]] · [[Paper Spec]]
-- Software: [[Software Stack]] · [[Per-Output Compositor]] · [[System Services]] · [[Android Apps]]
+- Software: [[Software Stack]] · [[Kernel Strategy]] · [[Per-Output Compositor]] · [[System Services]] · [[Android Apps]]
 - Plan: [[Emulation Plan]] · [[Development Environment]] · [[Learning Map]] · [[First Experiments]]
 - Questions: [[Open Questions]] · [[Research Principles]]
 - History: [[Project Evolution]] · [[Superseded Ideas]] · `99 - Archive/`
