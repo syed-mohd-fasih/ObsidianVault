@@ -27,11 +27,12 @@ Everything below is a starting list, not a choice. Part names are examples to re
 ## USB-C daughterboard
 - Carries Alt Mode, USB data **and** charging power, which makes it the busiest connector on the device. That's why it's its own swappable board (D2).
 - The PD controller decides power direction (charging the phone vs powering a dock's peripherals).
+- **Reference design:** Pocket Reform **Mainboard 2.0** implements USB-C DP Alt Mode for Quasar's DP-on-FPC output. It's open, so reuse its circuit.
 
 ## Battery and power
 - **Battery:** sized to whatever area is left beside the board stack (D4).
 - **Charger and fuel gauge ICs** with mainline drivers. #verify parts
-- **Power budget:** needed before choosing between i.MX8M Plus and RK3588. Estimate SoC + display + modem in idle, typical and docked states.
+- **Power budget:** first estimates are in [[Compute Module#Power (estimates from MNT's claims, not measurements)]]. Browsing ~3–5 h on a phone-size battery. **Suspend ~15 h is the blocker** (a mainline power-management problem). The modem must also stay reachable during suspend for incoming calls.
 
 ## Cameras
 - Small FPC modules (D2). Sensors must be supported by **libcamera** and have mainline sensor drivers. The SoC also needs a supported ISP path. #verify per SoC
@@ -39,7 +40,7 @@ Everything below is a starting list, not a choice. Part names are examples to re
 
 ## Wi-Fi and Bluetooth
 > [!question] Missing from the locked decisions
-> Wi-Fi/BT isn't in the swappable-parts list. Some compute modules include it on-module and some don't. Should it be on the module, on the carrier, or its own swappable part? Decide during this step.
+> Wi-Fi/BT isn't in the swappable-parts list. **Update 2026-12-20: Quasar has no Wi-Fi/BT on-module**, so it must live on the carrier (PCIe lane available). MNT uses an M.2 Intel AX210, which is a laptop card: big and power-hungry for a phone. Options: an M.2 card (swappable, thick) or a low-power chip-down/module part on the carrier. #verify candidates with mainline drivers
 
 ## Sensors and the rest
 Accelerometer/gyro (screen rotation), proximity and ambient light (in-call screen off), magnetometer, GNSS (often in the modem), audio codec + speakers + mics, vibration motor, buttons, SIM/eSIM. All via IIO/ALSA mainline drivers where possible. #verify

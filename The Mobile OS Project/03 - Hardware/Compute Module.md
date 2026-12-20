@@ -22,13 +22,34 @@ MNT is the **socket**, not the chip (D12). Modules share a 200-pin SO-DIMM edge 
 
 ## Leading candidate: MNT Quasar (QCS6490), checked 2026-12-20
 
-- **What:** an open-hardware module family with Qualcomm Dragonwing chips. **QCS6490, QCS8550 and QCS8750 versions are pin-compatible** ([source repo](https://source.mnt.re/reform/reform-qcs6490)). That's an upgrade path inside the same socket, like a newer CPU on the same motherboard. #verify the 8550/8750 status
-- **Chip class:** QCS6490 is the IoT sibling of the Fairphone 5's QCM6490, so it's a real phone-class chip. #verify whether QCS lacks the integrated modem (fine either way, we use a separate modem per D2)
-- **GPU:** Adreno 643 on open Mesa **freedreno** (OpenGL) and **turnip** (Vulkan) ([sbcwiki](https://sbcwiki.pages.dev/docs/soc-manufacturers/qualcomm/dragonwing-6490)).
-- **Mainline:** Linaro/Qualcomm upstreaming. Other QCS6490 boards (Radxa Dragon Q6A) are being upstreamed ([DTS patch](https://lkml.iu.edu/2509.3/00870.html)). MNT reports daily-driver use in Reform Next and a postmarketOS arm64 userspace running ([Feb 2026](https://mntre.com/media/reform_md/2026-02-28-feb-update.html), [Mar 2026](https://mntre.com/media/reform_md/2026-03-31-march-update.html)).
-- **Availability:** beta in Feb 2026. The first batch of 50 was ordered from Thundercomm in July 2026 and was selling out. The next batch is "probably months" away ([July 2026](https://mntre.com/media/reform_md/2026-07-31-july-update.html), [shop](https://shop.mntre.com/products/mnt-quasar-6490-processor-module)). #verify price and stock before roadmap step 5
-- **Firmware:** needs Qualcomm's signed closed firmware (GPU, DSP, Wi-Fi), like any phone chip. Accepted in D12.
-- **Display out:** on Reform, external HDMI/DP needs adapters still in development. #verify how the QCS6490 exposes DisplayPort on the module pins (needed for USB-C DP Alt Mode)
+Sources: [shop page](https://shop.mntre.com/products/mnt-quasar-6490-processor-module), [modularity table](https://mntre.com/modularity.html), MNT updates [Feb](https://mntre.com/media/reform_md/2026-02-28-feb-update.html) / [Mar](https://mntre.com/media/reform_md/2026-03-31-march-update.html) / [Jul 2026](https://mntre.com/media/reform_md/2026-07-31-july-update.html). The source repo (https://source.mnt.re/reform/reform-qcs6490) couldn't be fetched, so KiCad details are unread.
+
+- **What's inside:** a Thundercomm **TurboX C6490P** SoM on an MNT adapter board to the 200-pin SO-DIMM connector. Open KiCad sources "except insides of TurboX C6490P". Schematics partial.
+- **Specs:** Kryo 670 (8 cores). Adreno 643 (OpenGL 4.6, Vulkan 1.4). **8 GB LPDDR4x + 128 GB UFS 2.2**, the only config offered.
+- **Display:**
+  - **1× MIPI-DSI** (internal panel)
+  - **1× DisplayPort on FPC for USB-C Alt Mode** (needs Pocket Reform Mainboard 2.0)
+  - dual display: yes
+  - no HDMI, no eDP
+
+  So the USB-C dock path exists natively, and MB 2.0 is an open reference for the Alt Mode circuit.
+- **Wireless:** **no Wi-Fi, Bluetooth or modem on the module.** MNT uses an M.2 Intel AX210 on the carrier. Exposes PCIe 2.0 (Pocket Reform uses one lane for NVMe, one for Wi-Fi).
+- **Price/stock:** **€749.** Beta in Feb 2026. The first batch of 50 went into production on 2026-07-23 and was "running out quickly", with the next batch "probably months" away. #verify stock as of now
+- **Upgrade path:** a **QCS8550** Quasar was tested in Reform Next (Mar 2026), still in development. QCS8750 isn't mentioned by MNT, only by the repo description. #verify
+- **Firmware:** Qualcomm signed blobs (accepted, D12).
+
+## Power (estimates from MNT's claims, not measurements)
+
+MNT says the Pocket Reform with Quasar gets "up to 5h of browsing on Wi-Fi" and "up to 24h of sleep". The Pocket Reform battery is 2 × 3.7 V 4000 mAh ≈ **30 Wh** ([handbook](https://mntre.com/documentation/pocket-reform-handbook.pdf), [Hackster](https://hackster.io/news/mnt-s-pocket-reform-highly-open-netbook-edges-closer-to-launch-receives-finalized-specifications-04d76538512b)). So:
+
+| State | Pocket Reform whole system | Same draw on a ~19 Wh phone battery (Nova 11i: 5000 mAh) |
+|---|---|---|
+| Browsing | ~6 W | ~3 h |
+| Suspend | **~1.25 W** | **~15 h** |
+
+- The browsing figure includes a 7" screen, a keyboard, a laptop Wi-Fi card and MNT's system controller. A phone would draw less, so ~3–5 h of screen-on time is a plausible guess. #verify
+- **Suspend is the real red flag.** Phones idle at a small fraction of a watt, so a phone that's dead overnight is unusable. The same chip family lasts days on standby in the Fairphone 5 under Android, which means the **silicon can do it and mainline power management can't yet**. This is the predicted battery gap, now with a number. It's also where our kernel patches matter most ([[Kernel Strategy]]).
+- No TDP, idle-draw or thermal figures are published. MNT says it "doesn't get too hot".
 
 ## Selection criteria
 
@@ -46,7 +67,7 @@ In priority order:
 
 | Module | GPU / Mesa | Native DP? | Power class | Role |
 |---|---|---|---|---|
-| **MNT Quasar QCS6490** | Adreno 643 / freedreno, turnip | Yes, via module pins #verify | Phone-class | **Leading** |
+| **MNT Quasar QCS6490** | Adreno 643 / freedreno, turnip | **Yes**, DP on FPC for USB-C Alt Mode | Phone-class (suspend immature on mainline) | **Leading**. €749 |
 | i.MX8M Plus | GC7000UL / etnaviv | No (HDMI, DSI, LVDS) | Low | Mature fallback. Weak GPU, DP needs a bridge |
 | RCORE RK3588 | Mali-G610 / panthor | Yes | Higher (tablet/SBC) | Desktop-power option. Power and thermals questionable in a phone |
 | A311D (via RCM4) | Mali-G52 / panfrost | No | Medium | Unlikely. Adapter adds thickness |
@@ -76,6 +97,7 @@ Rough comparisons, not benchmarks. #verify with real numbers before choosing.
 
 This doesn't break D3, but it's the first thing the FreeCAD virtual chassis (roadmap step 3) must prove or disprove. If a laptop module can't fit, the options are:
 - a smaller module from the same ecosystem
+- **put the Thundercomm TurboX C6490P SoM (the chip inside Quasar) directly on our carrier, skipping MNT's adapter.** Thinner, but it gives up the MNT socket (would revisit D3/D12) #verify SoM size
 - rotating the module along the phone's length
 - raising the thickness target
 

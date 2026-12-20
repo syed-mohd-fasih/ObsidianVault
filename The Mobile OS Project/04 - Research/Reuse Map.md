@@ -20,7 +20,7 @@ What already exists as open source and what is genuinely ours. Rule: **reuse fir
 | Desktop apps | Any normal Linux desktop app | |
 | Android apps | Waydroid | [[Android Apps]] |
 | Compute | MNT Quasar QCS6490 module | [[Compute Module]] |
-| Board design | MNT's open KiCad sources, incl. **Pocket Reform Mainboard 2.0** (already built for Quasar) | Starting point for the carrier board |
+| Board design | MNT's open KiCad sources, incl. **Pocket Reform Mainboard 2.0** (already built for Quasar, incl. USB-C DP Alt Mode) | Starting point for the carrier board and USB-C daughterboard |
 | Emulation, CAD | QEMU, Renode, FreeCAD, KiCad | [[Emulation Plan]] |
 
 ## Genuinely ours
@@ -39,6 +39,6 @@ What already exists as open source and what is genuinely ours. Rule: **reuse fir
 | **Phosh docked mode** (Librem 5, PinePhone) | Detects keyboard + mouse + display, extends to the external screen, stops auto-maximizing windows, shortcuts to move windows between screens ([Purism](https://puri.sm/posts/my-first-week-of-librem-5-convergence/), [Purism, 1 year](https://puri.sm/posts/my-first-year-of-librem-5-convergence/)) | It's a **global** docked/undocked state, not per-output. Reported rough edges: no obvious launcher on the external screen, "undock" getting stuck ([forum](https://forums.puri.sm/t/questions-about-using-phosh-in-docked-mode-with-an-external-monitor/15831), undated) |
 | **Lomiri** (Ubuntu Touch) | Convergence when a monitor + keyboard + mouse are attached ([UBports](https://ubports.com/lomiri), [FOSDEM 2023](https://archive.fosdem.org/2023/schedule/event/lomiri/)) | Mode-based. One external display. No touch on external screens. Shell crash on unplug listed as open work. Mir/Qt, not wlroots |
 | **Plasma Mobile** | Full desktop mode on an external display is still a feature request ([KDE bug 506285](https://bugs.kde.org/show_bug.cgi?id=506285)) | Not there yet |
-| **SHIFT** (2026) | A docked/desktop behaviour layer over Phosh and other shells, with its first convergence commit in April 2026 ([dev.to](https://dev.to/marcoallegretti/shift-the-third-time-i-tried-convergence-3gpn)) | **Watch closely.** #verify scope and status |
+| **SHIFT** (2026) | **A fork of Plasma Mobile (KDE Plasma 6) on KWin**, in QML/C++. Not a compositor, a shell layer. Convergence mode is toggled in `plasmamobilerc`. Started 2026-04-08 (~3 weeks of evenings when written up). Last visible commit 2026-06-01. Has a Fairphone 5 config. SHIFT code is EUPL-1.2 ([article](https://dev.to/marcoallegretti/shift-the-third-time-i-tried-convergence-3gpn), [repo](https://code.marcoallegretti.me/marcoallegretti/shift-shell), mirror of invent.kde.org/marcoa/shift-shell) | Same vision, different stack (KWin, not wlroots). Docs suggest a **global** switch. "Multi-monitor behaviour" is listed as unfinished. Whether the phone screen stays mobile while docked is **unanswered**. #verify in HACKING.md / envmanager source, or ask the author |
 
 **Conclusion:** D6 stands. Nobody found so far runs a mobile UI on the phone panel **and** a full desktop on the monitor **at the same time**. Phosh's docked mode means phoc already handles multiple outputs and a desktop-ish policy, so our fork changes "docked: global" into "docked: per output". That's a smaller change than writing the policy from scratch.
