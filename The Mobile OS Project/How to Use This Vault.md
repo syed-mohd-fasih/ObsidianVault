@@ -6,27 +6,23 @@ This is a **living engineering notebook**, not a final specification.
 
 When something is learned:
 
-1. Put the raw discovery in `10 - Scratch/`.
-2. If it changes the architecture, update `02 - Architecture/`.
-3. If it changes a decision, update `08 - Decisions/`.
-4. If it creates a technical question, add it to `06 - Research Questions/`.
-5. If it becomes a real implementation task, create a development note under `05 - Development Plan/`.
-6. Record experiments chronologically in `10 - Scratch/Project Log.md`.
+1. Put the raw discovery in `09 - Scratch/`.
+2. If it changes the design, update `02 - Software/` or `03 - Hardware/`.
+3. If it changes a decision, add a dated entry to [[Decisions]]. If it supersedes a note, add the warning callout (see [[CLAUDE]]) and consider moving the note to `99 - Archive/`.
+4. If it creates a technical question, add it to [[Open Questions]].
+5. If it becomes a real implementation task, create a note under `05 - Plan/` and link it from [[Roadmap]].
+6. Record experiments chronologically in [[Project Log]].
 
-## Suggested Obsidian graph links
+## Key notes
 
-Useful future links:
+Start at [[00 - Home]]. Core links:
 
-```text
-[[Convergence Model]]
-[[Convergence Engine]]
-[[Compositor and Wayland]]
-[[Modular Platform]]
-[[Vendor Interoperability and Conformance]]
-[[Linux Mobile Landscape]]
-[[Five-Year Roadmap]]
-[[Open Questions]]
-```
+- [[Decisions]] · [[Roadmap]] · [[Device Spec]] · [[Compute Module]] · [[Per-Output Compositor]]
+- [[Convergence Model]] · [[Convergence Engine]] · [[Compositor and Wayland]] (earlier thinking, partly superseded)
+- [[Modular Platform]] · [[Vendor Conformance]] · [[Five Year Roadmap]] (archived)
+- [[Linux Mobile Landscape]] · [[Open Questions]]
+
+Conventions (wikilinks, `#verify`, never delete) are in [[CLAUDE]].
 
 ## Do not erase history
 
