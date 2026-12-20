@@ -85,13 +85,13 @@ These questions should be answered through experiments and research, not assumpt
 - ~~i.MX8M Plus vs RK3588 (vs others)~~ Leading candidate is now MNT Quasar QCS6490 (D12). The others are fallbacks. See [[Compute Module]].
 - Does an MNT module physically fit a 75.6 mm wide, 10–11 mm phone? See [[Compute Module#Fit risk]].
 - ~~DP Alt Mode on a SoC without native DP: is a bridge chip acceptable?~~ Moot for Quasar: native DP for USB-C Alt Mode. Only relevant if we fall back to i.MX8M Plus.
-- Modem: daughterboard vs M.2, 4G vs 5G.
+- Modem: daughterboard vs M.2, 4G vs 5G. **Rule set:** best mainline support wins (D22). Exact part chosen just-in-time (D23).
 - ~~Where Wi-Fi/BT lives~~ On the carrier (D17). Still open: M.2 card vs low-power soldered part. See [[Paper Spec]].
 
 ### Software
 - ~~Base distro: Arch Linux ARM, Debian arm64, or Alpine?~~ Answered: Arch-based (D13).
-- ModemManager vs oFono. See [[System Services]].
-- Input seats: one seat or one per output? See [[Per-Output Compositor]].
-- Live window migration: how do apps handle scale/DPI changes without restarting?
-- **KWin vs wlroots/phoc (new fact, 2026-12-20):** SHIFT shows convergence work on KWin + Plasma Mobile. To be settled by individual tests (D16). See [[Reuse Map]].
-- Suspend power on mainline QCS6490 (~1.25 W whole-system on Pocket Reform). What's needed to reach phone-class standby?
+- ~~ModemManager vs oFono~~ Whichever is best supported for our stack (D19).
+- ~~Input seats: one seat or one per output?~~ One shared seat (D20). Details during implementation.
+- Live window migration: how do apps handle scale/DPI changes without restarting? Direction: explicit "move to other screen" action, phone-suitable apps only on the phone screen (D21). See [[Device Modes]].
+- **KWin vs wlroots/phoc (new fact, 2026-12-20):** SHIFT shows convergence work on KWin + Plasma Mobile. To be settled by individual tests (D16). If SHIFT helps: fork, build, upstream PR (D18). See [[Reuse Map]].
+- Suspend power on mainline QCS6490 (~1.25 W whole-system on Pocket Reform). What's needed to reach phone-class standby? Target set: Android-like aggressive power by default (D25).

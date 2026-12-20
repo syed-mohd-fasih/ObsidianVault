@@ -99,6 +99,6 @@ This doesn't break D3, but it's the first thing the FreeCAD virtual chassis (roa
 - a smaller module from the same ecosystem
 - **put the Thundercomm TurboX C6490P SoM (the chip inside Quasar) directly on our carrier, skipping MNT's adapter.** Thinner, but it gives up the MNT socket (would revisit D3/D12) #verify SoM size
 - rotating the module along the phone's length
-- raising the thickness target
+- raising the thickness target, or relaxing the footprint (allowed case by case, D24)
 
 Any of these would come back to you as a decision, not be made silently.

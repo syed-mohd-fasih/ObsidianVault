@@ -35,7 +35,9 @@ The difference from the old model: the old model had one global state, *the syst
 
 ## Hard problems (named in CLAUDE.md)
 - **Moving a live window between outputs.** A window on a mobile output is fullscreen and touch-sized. Moving it to a desktop output means a new size, a new scale and possibly a different DPI, with no app restart. Same in reverse on **unplug**: windows on the external display must land somewhere sensible on the phone (the old [[Convergence Engine]] unplug flow is still the right checklist).
+  - **Direction:** moving is an explicit "Move to other screen" action. The phone screen runs phone-suitable apps only (D21, [[Device Modes]]).
 - **Input-seat routing.** In Wayland a *seat* is a group of input devices (keyboard, pointer, touch) with one focus. Touch on the phone screen and a mouse on the monitor at the same time raises the question: one seat or two? Which output gets keyboard focus?
+  - **Decided: one shared seat** (D20), like desktops. Focus rules come at implementation.
 
 ## Prior art (checked 2026-12-20)
 Phosh already has a **global docked mode** (extends to the external screen, stops auto-maximizing). Lomiri does mode-based convergence on one external display. Neither runs both UIs at once. Our change is "docked: global" → "docked: per output". Details and sources: [[Reuse Map#Prior art for convergence (checked 2026-12-20)]]. Watch **SHIFT** (2026).

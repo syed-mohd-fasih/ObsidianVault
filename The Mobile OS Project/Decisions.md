@@ -13,6 +13,51 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 
 ---
 
+## 2026-12-20: Open-decision sweep
+
+### D18. Compositor stack: test SHIFT, then fork-and-upstream or keep the original (refines D16)
+- **Decision:** If testing shows SHIFT helps, fork its repo, build per-output behaviour on it, and **send it back upstream as a PR** when ready. If it doesn't help, keep D6 (wlroots/C/phoc fork).
+- **Why:** Reuse a shared vision instead of competing with it. Upstreaming keeps us off a lonely fork.
+- **Note:** contacting SHIFT's author is planned, but not yet. You'll email him yourself.
+
+### D19. Modem daemon: whichever is best supported for our hardware and stack
+- **Decision:** ModemManager vs oFono is chosen by **support for our modem and compositor stack**, not preference.
+- **Why:** Pragmatism. Note: both Phosh and Plasma Mobile build on ModemManager, so it's the likely winner either way #verify. oFono `phonesim` may still be used for emulated tests.
+
+### D20. One shared set of inputs
+- **Decision:** One shared input set (one Wayland seat) across all screens, like desktops today. An attached keyboard/mouse is *the* keyboard/mouse. No separate input sets per screen. Details settled during implementation.
+- **Why:** Simple, familiar, matches every desktop OS.
+
+### D21. Phone mode runs phone-suitable apps; moving apps is an explicit action
+- **Decision (direction):**
+  - The phone screen runs apps that make sense on a phone: simple apps, APKs, games. No terminal, IDEs or large desktop apps by default.
+  - Moving an app between screens is an **explicit action** ("Move this app to the other screen"), not drag and drop.
+  - Details later. See [[Device Modes]].
+- **Why:** Desktop apps on a 6" touch screen are often unusable. An explicit move is predictable.
+- **Note:** this revives the earlier idea of "application filtering by environment" ([[Five Year Roadmap]] stage 4).
+
+### D22. Modem, Wi-Fi and Bluetooth must be properly supported, no compromises
+- **Decision:** Cellular, Wi-Fi and Bluetooth are **must-haves with solid mainline support**. Bluetooth audio is first-class (primary audio use). Part support outranks form factor (M.2 vs daughterboard vs soldered) when choosing.
+- **Why:** A machine without good wireless is useless today, and Bluetooth is the main audio path.
+- **Replaces:** Narrows the open "Wi-Fi form factor" question in D17. Support decides it.
+
+### D23. Exact part models are chosen just-in-time, after the software runs
+- **Decision:** The display panel, cameras, battery/charger ICs, sensors and USB-C chips stay **interface-level** ("a MIPI-DSI panel", "a libcamera-supported sensor") until the software runs properly and a part can no longer be left unnamed. Every spec is theoretical and virtual until purchase, and may change with budget and market availability (including the compute module).
+- **Why:** Parts and prices change. Choosing early locks in guesses.
+- **Replaces:** Changes roadmap step 1 from "choose parts" to "interface-level spec". See [[Roadmap]].
+
+### D24. Envelope: Nova 11i size is preferred, not locked (relaxes D4)
+- **Decision:** 164.6 × 75.6 mm and ~10–11 mm remain the **preferred** target. Where it becomes too costly (module fit, battery, thermals), trade-offs are judged case by case.
+- **Why:** The fit risk is real. Better to know which corners can be cut than to break the design on a number.
+- **Replaces:** "Locked" status of D4's dimensions.
+
+### D25. Phone-first power: aggressive by default, full power only when docked or toggled
+- **Decision:** The device behaves primarily as a smartphone, with power management as aggressive as Android's. Full performance only when **docked** or **explicitly toggled**. See [[Device Modes]].
+- **Why:** It's a phone first. This also targets the mainline standby gap (~15 h estimate) directly.
+- **Honest note:** matching Android's standby on mainline is probably the single hardest software problem in the project.
+
+---
+
 ## 2026-12-20: Working method and pending calls
 
 ### D15. Test each piece on its own, then integrate on the virtual device

@@ -11,7 +11,7 @@ Rough order, no dates (D10). Hardware and software run in parallel where they do
 | # | Step | Output | Notes |
 |---|---|---|---|
 | 0 | **Vault takeover** | Audit, mark superseded, restructure | Done 2026-12-20. See [[Project Log]] |
-| 1 | **Paper spec** | Compute module, modem, display + DP Alt Mode path, battery, cameras, sensors | [[Compute Module]], [[Paper Spec]], [[Device Spec]]. Prefer mainline-supported parts |
+| 1 | **Paper spec (interface-level, D23)** | Compute module + the *kinds* of modem, display + DP Alt Mode path, battery, cameras, sensors. Exact models just-in-time, after software runs | [[Compute Module]], [[Paper Spec]], [[Device Spec]]. Prefer mainline-supported parts |
 | 2 | **Software on QEMU** | Study Phosh docked mode / Lomiri / SHIFT → base distro, tinywl nested → per-output compositor (phoc fork). Later Waydroid | [[Emulation Plan]], [[Per-Output Compositor]], [[Android Apps]] |
 | 3 | **Virtual chassis** | FreeCAD layout inside the envelope | First real test of [[Compute Module#Fit risk]] |
 | 4 | **Renode board model** | Board description matching the spec | [[Emulation Plan]] |

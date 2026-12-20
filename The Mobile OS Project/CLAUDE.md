@@ -24,7 +24,7 @@ A phone whose core is a **desktop-class Linux machine**. The mobile UI is just a
    - Cameras: small FPC modules
    - USB-C port: its own daughterboard (it's the docking/desktop link and a wear part)
 3. **Compute modules on an existing standard.** Don't invent a module standard. Primary reference: MNT Research's open processor-module ecosystem (MNT Reform / Pocket Reform). My original contribution is the **phone-shaped carrier board + case**, ideally adapted from MNT's open design files.
-4. **Physical envelope.** Huawei Nova 11i footprint as reference: **164.6 × 75.6 mm**, corners rounded as needed. Thickness target **~10–11 mm**, accepted as the cost of a swappable compute module (8.6 mm original is too thin for a module stack). Battery sits beside the board stack, not under it.
+4. **Physical envelope.** Huawei Nova 11i footprint as the *preferred* reference (not locked; trade-offs judged case by case): **164.6 × 75.6 mm**, corners rounded as needed. Thickness target **~10–11 mm**, accepted as the cost of a swappable compute module (8.6 mm original is too thin for a module stack). Battery sits beside the board stack, not under it.
 5. **Software.** Mainline desktop Linux, no Android underneath. Telephony, Wi-Fi, cameras via standard daemons (ModemManager/oFono, NetworkManager, libcamera), independent of the UI. Android apps run only as a guest in a container (see 8).
 6. **Compositor.** One Wayland compositor (wlroots, C) with **per-output policy**: mobile shell rules on the built-in panel (reuse Phosh components), full desktop window management on external displays, both running concurrently. Hard problems: moving a live window between outputs, input-seat routing. Display chooser: new external output asks "Desktop or Mobile?", remembers per EDID; built-in panel defaults to mobile. Capability detection (screen size, keyboard, pointer, power) only *suggests* the chooser's default; the user's per-EDID choice wins.
 7. **Emulate before spending.**
@@ -32,6 +32,8 @@ A phone whose core is a **desktop-class Linux machine**. The mobile UI is just a
    - Hardware: virtual chassis in FreeCAD using real STEP models of parts; KiCad later for boards.
    - Then real hardware in this order: one compute module on a dev setup → custom carrier board.
 8. **Android apps supported, in a container.** Waydroid as the starting point, on our own kernel (binder enabled); Android is never the base system. First versions crude. Requires a GPU with a mainline Mesa driver for hardware rendering.
+9. **Phone first.** Android-like aggressive power management by default; full performance only when docked or explicitly toggled. The phone screen runs phone-suitable apps; moving an app between screens is an explicit action. One shared input seat.
+10. **Wireless is non-negotiable.** Modem, Wi-Fi and Bluetooth (main audio path) must have solid mainline support.
 
 ## Honest limits to keep in view
 
@@ -57,7 +59,7 @@ When a note describes one of these as current, add a callout at the top:
 ## Roadmap (rough, no dates)
 
 0. **Vault takeover:** audit existing ChatGPT-era notes, mark superseded content, restructure.
-1. **Paper spec:** compute module choice, modem, display + display-out path (USB-C DP Alt Mode), battery, cameras, sensors. Prefer parts with mainline Linux support; the GPU must have a mainline Mesa driver.
+1. **Paper spec (interface-level):** compute module choice, plus the *kinds* of modem, display + display-out path (USB-C DP Alt Mode), battery, cameras, sensors. Exact part models are chosen just-in-time, after the software runs; all specs stay theoretical until purchase. Prefer parts with mainline Linux support; the GPU must have a mainline Mesa driver.
 2. **Software on QEMU:** Arch-based distro (Arch Linux ARM + own device repo), tinywl nested → per-output compositor (fork of phoc) → Waydroid.
 3. **Virtual chassis:** FreeCAD layout inside the envelope.
 4. **Renode board model** matching the spec.

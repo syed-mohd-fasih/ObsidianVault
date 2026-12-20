@@ -12,7 +12,7 @@ The top-level physical definition of the device. Locked parts come from [[Decisi
 
 | | Value | Notes |
 |---|---|---|
-| Footprint | **164.6 × 75.6 mm** | Huawei Nova 11i as reference. Corners rounded as needed |
+| Footprint | **164.6 × 75.6 mm** | Huawei Nova 11i as **preferred** reference, not locked (D24). Corners rounded as needed |
 | Thickness | **~10–11 mm** target | The Nova 11i is 8.6 mm, too thin for a module stack |
 | Layout | Battery **beside** the board stack, not under it | Stacking adds thickness. Side-by-side costs area instead |
 

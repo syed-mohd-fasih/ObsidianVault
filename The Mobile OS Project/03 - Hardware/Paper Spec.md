@@ -6,6 +6,9 @@ status: draft
 
 # Paper Spec
 
+> [!note] Interface-level until the software runs (D23)
+> Exact part models are picked just-in-time. Until then this note says *what kind* of part is needed (e.g. "MIPI-DSI panel with an upstream driver"). Names below are research leads, not choices. Modem, Wi-Fi and Bluetooth must have solid mainline support whatever the form factor (D22).
+
 Roadmap step 1. For every part, the question is **"does it have mainline Linux support?"** before "is it good?" The compute module has its own note: [[Compute Module]]. Physical limits are in [[Device Spec]].
 
 Everything below is a starting list, not a choice. Part names are examples to research. #verify every one.

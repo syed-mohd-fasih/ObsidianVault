@@ -13,7 +13,7 @@ D5: phone functions run through standard Linux daemons, **independent of the UI*
 | Calls, SMS, mobile data | **ModemManager** or **oFono** | Phosh uses ModemManager. `phonesim` is oFono's fake modem, used in QEMU ([[Emulation Plan]]). Pick one early. #verify phonesim with ModemManager |
 | Wi-Fi, networking | **NetworkManager** | Desktop standard |
 | Cameras | **libcamera** | Also see [[Paper Spec#Cameras]] |
-| Audio, call audio routing | **PipeWire** + WirePlumber | Call audio routing on phones is notoriously fiddly #verify |
+| Audio, call audio, **Bluetooth audio (first-class, D22)** | **PipeWire** + WirePlumber, BlueZ | Call audio routing on phones is notoriously fiddly #verify |
 | Devices, hotplug | **udev** | Monitor and dock hotplug feed [[Per-Output Compositor]] |
 | Sessions, seats, power keys | **systemd-logind** | |
 | Battery, power state | **UPower** | |
@@ -21,6 +21,7 @@ D5: phone functions run through standard Linux daemons, **independent of the UI*
 | Android apps | **Waydroid** container | [[Android Apps]] |
 
 > [!question] Open
+> **Decided (D19):** whichever is best supported for our modem and stack.
 > ModemManager or oFono? Phosh's stack leans on ModemManager, but CLAUDE.md names oFono `phonesim` for emulation. Possibly use phonesim for early tests and ModemManager for real hardware. #verify what phosh-on-QEMU setups use.
 
 ## Base distro
