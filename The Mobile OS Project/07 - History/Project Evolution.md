@@ -1,3 +1,6 @@
+> [!note] Partly superseded (2026-12-20) — see [[Decisions]]
+> - Phase 7 is no longer "current strategy". See Phase 8 at the bottom.
+
 # Project Evolution
 
 ## Phase 1 — Phone as desktop computer

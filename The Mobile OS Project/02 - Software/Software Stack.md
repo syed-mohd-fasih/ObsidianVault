@@ -1,3 +1,7 @@
+> [!note] Partly superseded (2026-12-20) — see [[Decisions]]
+> - The separate "Capability / Context Engine" layer: policy now lives **inside the compositor**, per output (D6, D9).
+> - "Potential full OS distribution": the base is an existing distro (Arch ARM, Debian arm64 or Alpine; open in [[Roadmap]]). See the current stack at the bottom.
+
 # Software Stack
 
 The conceptual stack currently looks like this:

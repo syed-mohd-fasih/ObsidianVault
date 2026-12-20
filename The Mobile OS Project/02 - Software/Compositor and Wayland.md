@@ -1,3 +1,8 @@
+> [!note] Partly superseded (2026-12-20) — see [[Decisions]]
+> - "Modify or extend an existing compositor where practical": **decided**. Start from tinywl (nested), then fork **phoc** (D6). See [[Per-Output Compositor]].
+> - Smithay/Rust: no longer an implementation option for the compositor. Rust stays on the learning list.
+> - The "target proof" (no external display → mobile, external → desktop) is a global switch. The new proof is both at once.
+
 # Compositor and Wayland
 
 ## Why the compositor matters

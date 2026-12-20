@@ -1,3 +1,10 @@
+> [!note] Partly superseded (2026-12-20) — see [[Decisions]]
+> - **Compositor** section: answered by D6 (wlroots, phoc fork, policy inside the compositor).
+> - **Mobile hardware** "which phone": superseded by D1. Other questions there now apply to the compute module.
+> - **Modular platform** and **Governance** sections: superseded by D3 (MNT's standard, not ours).
+> - **OS** "Android application compatibility / Waydroid": answered by D8. "Existing distro?": yes, candidates in [[Roadmap]].
+> - New questions are added at the bottom.
+
 # Open Questions
 
 These are deliberately unanswered.

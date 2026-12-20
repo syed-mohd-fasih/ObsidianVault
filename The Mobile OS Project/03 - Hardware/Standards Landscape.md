@@ -1,3 +1,7 @@
+> [!note] Partly superseded (2026-12-20) — see [[Decisions]]
+> - MIPI DSI/CSI-2 and USB-C/DisplayPort: **directly relevant** to the carrier board and the display-out path. See [[Paper Spec]].
+> - "Key distinction" (what *our* modular platform would additionally need): **superseded**, since we use MNT's module standard (D3).
+
 # Existing Standards and Why They Matter
 
 The project should build on existing standards rather than reinventing every interface.

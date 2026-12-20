@@ -1,3 +1,7 @@
+> [!note] Partly superseded (2026-12-20) — see [[Decisions]]
+> - Undocked/docked/transition experience: **still the vision.**
+> - "Capability communication": kept as a **refinement**. Capabilities now *suggest* the per-display Desktop/Mobile choice instead of flipping a global mode (D9).
+
 # Original Vision
 
 ## The original problem

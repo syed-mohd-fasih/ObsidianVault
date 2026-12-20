@@ -1,3 +1,7 @@
+> [!note] Partly superseded (2026-12-20) — see [[Decisions]]
+> - "A replacement for Android": still not a goal as an OS base, but Android *apps* are now supported in a container (D8).
+> - "A PC-style socketed phone immediately": now a service-swappable device on MNT modules (D2, D3). See the 2026-12-20 additions at the bottom.
+
 # Non-Goals
 
 At the current stage, the project is NOT:

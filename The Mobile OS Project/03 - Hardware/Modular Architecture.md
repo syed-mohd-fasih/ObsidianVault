@@ -1,3 +1,8 @@
+> [!note] Partly superseded (2026-12-20) — see [[Decisions]]
+> - Replaceable compute module, "why not socket everything", backward compatibility: **still holds** and now uses MNT modules (D3).
+> - The "stable chassis" list: display, battery and USB-C are now **swappable** too, along with modem and cameras (D2). See [[Device Spec]].
+> - "Mechanical, electrical, thermal, firmware and capability contracts": these come from MNT's module spec, not ours.
+
 # Modular Hardware Architecture
 
 ## Stable chassis

@@ -1,3 +1,7 @@
+> [!note] Partly superseded (2026-12-20) — see [[Decisions]]
+> - #1, #3, #5 and #6: **still hold.** #1 (existing standards first) is now D3.
+> - #2 and #4 (vendor implementation freedom, independent implementations of *our* spec): belonged to the dropped standard (D3).
+
 # Research Principles
 
 ## 1. Existing standards first

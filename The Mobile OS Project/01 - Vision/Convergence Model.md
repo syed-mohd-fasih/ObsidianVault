@@ -1,3 +1,8 @@
+> [!note] Partly superseded (2026-12-20) — see [[Decisions]]
+> - "One compositor, mobile policy + desktop policy": **still holds.**
+> - One global MOBILE *or* DESKTOP state: **replaced** by per-output policy, where both run at once on different displays (D6). See [[Per-Output Compositor]].
+> - "Desktop mode is not the goal, adaptive computing is": now **desktop-first** in architecture and compute, with each display getting the UI that suits it.
+
 # Convergence Model
 
 ## Core model

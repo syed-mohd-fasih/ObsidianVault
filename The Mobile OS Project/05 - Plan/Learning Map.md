@@ -1,3 +1,8 @@
+> [!note] Partly superseded (2026-12-20) — see [[Decisions]]
+> - C, Linux, graphics, Wayland, wlroots: **unchanged.**
+> - Android section: lower priority. Binder is still relevant because Waydroid needs it (D8).
+> - **Missing tracks added at the bottom:** electronics basics, PCB/KiCad, CAD/FreeCAD, emulation, mobile hardware buses.
+
 # Learning Map
 
 ## C
