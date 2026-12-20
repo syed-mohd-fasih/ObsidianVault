@@ -16,37 +16,44 @@ A normal phone solders the SoC directly onto one main board. Splitting it means:
 
 So I never have to design the hardest part of the board, and upgrading means swapping the module, not the phone. The laptop equivalent is Framework's swappable mainboard. MNT does it for their Reform laptops.
 
-## MNT ecosystem (starting reference)
+## MNT ecosystem
 
-All of this is from memory and needs checking against MNT's docs before any decision. #verify, source: https://mntre.com and https://source.mnt.re
+MNT is the **socket**, not the chip (D12). Modules share a 200-pin SO-DIMM edge connector and pinout, also used by MNT Reform Next ([cnx-software](https://www.cnx-software.com/2024/12/31/mnt-reform-next-open-source-rk3588-modular-12-5-inch-laptop/)). The full module list is on [MNT's modularity page](https://mntre.com/modularity.html): i.MX8MQ, i.MX8M Plus, RCM4 (A311D / Raspberry Pi CM4), LS1028A, RKX7, RCORE RK3588, **Quasar QCS6490**.
 
-- MNT Reform and Pocket Reform take interchangeable processor modules. Known modules include NXP i.MX8M Plus, NXP i.MX8MQ, NXP LS1028A, Rockchip RK3588 (MNT RCORE), and Amlogic A311D / Raspberry Pi CM4 via adapters. #verify
-- The module connector is a SO-DIMM-style edge connector. #verify the exact connector, pinout and mating height
-- MNT's hardware is open (KiCad sources), which is what makes "adapt MNT's carrier designs" possible (roadmap step 6). #verify licence
+## Leading candidate: MNT Quasar (QCS6490), checked 2026-12-20
+
+- **What:** an open-hardware module family with Qualcomm Dragonwing chips. **QCS6490, QCS8550 and QCS8750 versions are pin-compatible** ([source repo](https://source.mnt.re/reform/reform-qcs6490)). That's an upgrade path inside the same socket, like a newer CPU on the same motherboard. #verify the 8550/8750 status
+- **Chip class:** QCS6490 is the IoT sibling of the Fairphone 5's QCM6490, so it's a real phone-class chip. #verify whether QCS lacks the integrated modem (fine either way, we use a separate modem per D2)
+- **GPU:** Adreno 643 on open Mesa **freedreno** (OpenGL) and **turnip** (Vulkan) ([sbcwiki](https://sbcwiki.pages.dev/docs/soc-manufacturers/qualcomm/dragonwing-6490)).
+- **Mainline:** Linaro/Qualcomm upstreaming. Other QCS6490 boards (Radxa Dragon Q6A) are being upstreamed ([DTS patch](https://lkml.iu.edu/2509.3/00870.html)). MNT reports daily-driver use in Reform Next and a postmarketOS arm64 userspace running ([Feb 2026](https://mntre.com/media/reform_md/2026-02-28-feb-update.html), [Mar 2026](https://mntre.com/media/reform_md/2026-03-31-march-update.html)).
+- **Availability:** beta in Feb 2026. The first batch of 50 was ordered from Thundercomm in July 2026 and was selling out. The next batch is "probably months" away ([July 2026](https://mntre.com/media/reform_md/2026-07-31-july-update.html), [shop](https://shop.mntre.com/products/mnt-quasar-6490-processor-module)). #verify price and stock before roadmap step 5
+- **Firmware:** needs Qualcomm's signed closed firmware (GPU, DSP, Wi-Fi), like any phone chip. Accepted in D12.
+- **Display out:** on Reform, external HDMI/DP needs adapters still in development. #verify how the QCS6490 exposes DisplayPort on the module pins (needed for USB-C DP Alt Mode)
 
 ## Selection criteria
 
 In priority order:
 
-1. **Mainline Linux support.** It boots an upstream kernel with an upstream device tree, not a vendor BSP kernel.
-2. **GPU with a mainline Mesa driver.** Needed for a usable desktop *and* for hardware-rendered Android apps (D8).
-3. **Display-out path.** The SoC needs native DisplayPort for USB-C DP Alt Mode, or else a bridge chip (see below).
-4. **Internal display interface.** MIPI DSI for a phone panel.
-5. **Power envelope.** Phone-class sustained power (a few watts), since we're passively cooled inside 10–11 mm.
-6. **Physical fit.** It must fit the envelope (see [[#Fit risk]]).
-7. **Availability.** Can I actually buy one for the dev setup (roadmap step 5)?
+1. **Mainline Linux support** (upstream kernel + device tree, no vendor BSP kernel)
+2. **GPU with a mainline Mesa driver** (desktop + Android apps, D8)
+3. **Mobile-class power** (passively cooled in 10–11 mm)
+4. **Display-out path**: native DP for USB-C DP Alt Mode, or a bridge chip
+5. **MIPI DSI** for the internal panel
+6. **Physical fit** (see [[#Fit risk]])
+7. **Availability** for the dev setup (roadmap step 5)
 
-## Candidates (first pass, everything #verify)
+## Candidates
 
-| SoC | GPU / Mesa driver | Native DP out? | Power class | Notes |
+| Module | GPU / Mesa | Native DP? | Power class | Role |
 |---|---|---|---|---|
-| NXP i.MX8M Plus | Vivante GC7000UL / etnaviv | No (HDMI, DSI, LVDS) | Low | Excellent mainline support, weak GPU. DP Alt Mode needs an HDMI→DP bridge |
-| Rockchip RK3588 | Mali-G610 / panthor | Yes (USB-C/DP combo PHY) | Higher | Strongest "desktop" candidate. Mainline still maturing. Power and thermals are a real question in a phone |
-| Amlogic A311D | Mali-G52 / panfrost | No (HDMI, DSI) | Medium | Good Mesa support. Same DP bridge issue |
+| **MNT Quasar QCS6490** | Adreno 643 / freedreno, turnip | Yes, via module pins #verify | Phone-class | **Leading** |
+| i.MX8M Plus | GC7000UL / etnaviv | No (HDMI, DSI, LVDS) | Low | Mature fallback. Weak GPU, DP needs a bridge |
+| RCORE RK3588 | Mali-G610 / panthor | Yes | Higher (tablet/SBC) | Desktop-power option. Power and thermals questionable in a phone |
+| A311D (via RCM4) | Mali-G52 / panfrost | No | Medium | Unlikely. Adapter adds thickness |
 
 > [!question] Open
-> - i.MX8M Plus vs RK3588 is the classic trade: battery and mainline maturity vs desktop performance. Both should stay on the table until the paper spec has a power budget.
-> - Does a module with no native DP plus a bridge chip give usable DP Alt Mode? It adds a part, power use and board area.
+> - Quasar's power draw and thermals in a phone enclosure (it was designed for laptops). #verify
+> - Next batch timing and price.
 
 ## Fit risk
 

@@ -13,6 +13,17 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 
 ---
 
+## 2026-12-20: Compute clarification
+
+### D12. MNT is the socket; the chip is chosen separately (clarifies D3)
+- **Decision:** D3 picks MNT's **module interface** (200-pin SO-DIMM edge connector, MNT pinout). The SoC on the module is chosen on its own criteria: mobile-class power, mainline kernel, Mesa GPU. **Leading candidate: MNT Quasar (Qualcomm QCS6490).** Fallbacks: i.MX8M Plus (mature, low power, weak GPU, no DP), RK3588 (desktop power, phone-unfriendly power draw). See [[Compute Module]].
+- **Why:** Most MNT modules use SBC/industrial chips that make poor phones. Quasar is a mobile-class chip with open GPU drivers (freedreno/turnip), upstream work by Linaro/Qualcomm and postmarketOS, and open hardware. Its QCS8550/8750 variants are pin-compatible, which gives a real upgrade path in the same socket #verify.
+- **Accepted trade:** like every modern phone chip (and every PC), it needs **closed firmware blobs** (GPU, DSP, Wi-Fi). The kernel and drivers are open. A vendor-kernel BSP is **not** accepted.
+- **Rejected for now:** going through an ODM. They build on the vendor's Android BSP, need large minimum orders, and are a product-launch route, not a personal prototype. Revisit near a public release (4–5+ years).
+- **Replaces:** Nothing. Narrows D3.
+
+---
+
 ## 2026-12-20: Vault takeover
 
 ### D1. My own device, not ports
