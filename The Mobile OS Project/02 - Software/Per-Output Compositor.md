@@ -37,7 +37,11 @@ The difference from the old model: the old model had one global state, *the syst
 - **Moving a live window between outputs.** A window on a mobile output is fullscreen and touch-sized. Moving it to a desktop output means a new size, a new scale and possibly a different DPI, with no app restart. Same in reverse on **unplug**: windows on the external display must land somewhere sensible on the phone (the old [[Convergence Engine]] unplug flow is still the right checklist).
 - **Input-seat routing.** In Wayland a *seat* is a group of input devices (keyboard, pointer, touch) with one focus. Touch on the phone screen and a mouse on the monitor at the same time raises the question: one seat or two? Which output gets keyboard focus?
 
+## Prior art (checked 2026-12-20)
+Phosh already has a **global docked mode** (extends to the external screen, stops auto-maximizing). Lomiri does mode-based convergence on one external display. Neither runs both UIs at once. Our change is "docked: global" → "docked: per output". Details and sources: [[Reuse Map#Prior art for convergence (checked 2026-12-20)]]. Watch **SHIFT** (2026).
+
 ## Build path (roadmap step 2)
+0. **Study first:** run Phosh docked mode (nested/QEMU) and read how phoc decides docked vs undocked. Skim Lomiri's and SHIFT's approach.
 1. **tinywl**, wlroots' minimal example compositor, run **nested** (as a window inside KDE on the laptop). Learn the event flow.
 2. Add a second output (nested multi-output, or QEMU multi-head, see [[Emulation Plan]]) and a per-output policy flag.
 3. **Fork phoc**, the wlroots compositor under Phosh. It already has the mobile half. Add the desktop policy to external outputs.
