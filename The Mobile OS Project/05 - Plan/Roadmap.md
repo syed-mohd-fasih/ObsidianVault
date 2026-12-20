@@ -1,0 +1,26 @@
+---
+title: Roadmap
+type: plan
+status: active
+---
+
+# Roadmap
+
+Rough order, no dates (D10). Hardware and software run in parallel where they don't depend on each other. Replaces [[Five Year Roadmap]].
+
+| # | Step | Output | Notes |
+|---|---|---|---|
+| 0 | **Vault takeover** | Audit, mark superseded, restructure | Done 2026-12-20. See [[Project Log]] |
+| 1 | **Paper spec** | Compute module, modem, display + DP Alt Mode path, battery, cameras, sensors | [[Compute Module]], [[Paper Spec]], [[Device Spec]]. Prefer mainline-supported parts |
+| 2 | **Software on QEMU** | Base distro, tinywl nested → per-output compositor (phoc fork). Later Waydroid | [[Emulation Plan]], [[Per-Output Compositor]], [[Android Apps]] |
+| 3 | **Virtual chassis** | FreeCAD layout inside the envelope | First real test of [[Compute Module#Fit risk]] |
+| 4 | **Renode board model** | Board description matching the spec | [[Emulation Plan]] |
+| 5 | **First purchase** | One compute module + dev setup | Real hardware for the software from step 2 |
+| 6 | **Carrier board** | KiCad, adapted from MNT's open files | |
+| 7 | **Prototype** | Iterate, document everything | |
+
+Steps 1 and 2 can overlap: the compositor work on x86 doesn't depend on the SoC choice. Step 2's distro choice and step 4 do.
+
+**Base distro (step 2, open):** Arch Linux ARM, Debian arm64 (like MNT), or Alpine.
+
+**Horizon:** a public release is 4–5+ years away. Built for me first.

@@ -1,0 +1,27 @@
+---
+title: System Services
+type: design
+status: draft
+---
+
+# System Services
+
+D5: phone functions run through standard Linux daemons, **independent of the UI**. The compositor and shell are just clients of these services, so the desktop and mobile UIs see the same calls, Wi-Fi and cameras.
+
+| Function | Service | Notes |
+|---|---|---|
+| Calls, SMS, mobile data | **ModemManager** or **oFono** | Phosh uses ModemManager. `phonesim` is oFono's fake modem, used in QEMU ([[Emulation Plan]]). Pick one early. #verify phonesim with ModemManager |
+| Wi-Fi, networking | **NetworkManager** | Desktop standard |
+| Cameras | **libcamera** | Also see [[Paper Spec#Cameras]] |
+| Audio, call audio routing | **PipeWire** + WirePlumber | Call audio routing on phones is notoriously fiddly #verify |
+| Devices, hotplug | **udev** | Monitor and dock hotplug feed [[Per-Output Compositor]] |
+| Sessions, seats, power keys | **systemd-logind** | |
+| Battery, power state | **UPower** | |
+| Sensors (rotation, light) | **iio-sensor-proxy** | |
+| Android apps | **Waydroid** container | [[Android Apps]] |
+
+> [!question] Open
+> ModemManager or oFono? Phosh's stack leans on ModemManager, but CLAUDE.md names oFono `phonesim` for emulation. Possibly use phonesim for early tests and ModemManager for real hardware. #verify what phosh-on-QEMU setups use.
+
+## Base distro (roadmap step 2, open)
+Candidates: **Arch Linux ARM** (matches the laptop), **Debian arm64** (what MNT ships), **Alpine** (what postmarketOS builds on).

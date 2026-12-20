@@ -1,0 +1,38 @@
+---
+title: Android Apps
+type: design
+status: draft
+---
+
+# Android Apps
+
+D8: Android apps are **supported**, running as a **guest in a container** on our mainline kernel. Android is never the base system, so D5 stays intact. First versions will be crude.
+
+## How it works (Waydroid, the starting point)
+Waydroid runs a full Android userspace in an LXC container that shares our Linux kernel. Android apps think they're on a phone. Their windows are handed to our Wayland compositor.
+
+```text
+Android apps
+     |
+Android userspace (in container)  <- guest
+     |
+Waydroid bridge ---- Wayland ----> our Per-Output Compositor
+     |
+OUR mainline Linux kernel (binder enabled)
+```
+
+## What it requires from us
+- **Kernel:** binder support (binderfs) in our one kernel config. Binder is Android's IPC system, and Android can't run without it.
+- **GPU:** hardware rendering wants a **Mesa** driver. A closed GPU blob would leave Android apps in slow software rendering. That's why "Mesa driver" is a criterion in [[Compute Module]].
+- **Compositor:** Waydroid's multi-window mode gives one Wayland window per Android app. See [[Per-Output Compositor]].
+- **Architecture:** our device is arm64, so native ARM Android apps run without translation. That's an advantage over x86 laptops.
+
+## Honest limits
+- Apps that check **Play Integrity** (banking, Google Wallet, many streaming and some games) mostly **won't work**, whatever we do.
+- Google services need GApps or **microG**.
+- Phone-specific integrations (notifications, share sheet, file access between Android and Linux) will be crude for a long time.
+
+## When
+After the compositor works on QEMU (roadmap step 2, late). It's a good integration test for per-output window handling.
+
+#verify Waydroid's current support for arm64 + Mesa drivers on the candidate SoCs.

@@ -1,0 +1,50 @@
+---
+title: Per-Output Compositor
+type: design
+status: draft
+---
+
+# Per-Output Compositor
+
+The current design (D6, refined by D9). Earlier thinking lives in [[Compositor and Wayland]], [[Convergence Model]] and [[Convergence Engine]].
+
+## The idea
+
+**One** Wayland compositor (wlroots, C), with **one policy per output (display)**:
+
+```text
+                 ONE compositor, ONE session
+                            |
+          +-----------------+-----------------+
+          |                                   |
+   Built-in panel                      External display
+   policy = MOBILE (default)           policy = DESKTOP or MOBILE (chooser)
+   Phosh-style shell                   full desktop window management
+   fullscreen apps, gestures           overlapping windows, panel, workspaces
+          |                                   |
+          +---------- both live at once ------+
+```
+
+The difference from the old model: the old model had one global state, *the system* was in MOBILE or DESKTOP mode. Now each display has its own state, so the phone screen can stay a phone while the monitor is a desktop.
+
+## Display chooser (D6 + D9)
+1. A new external output appears. Read its **EDID**, the small data block every monitor sends describing itself (maker, model, serial, resolutions).
+2. If this EDID was seen before, apply the remembered policy.
+3. If not, ask **"Desktop or Mobile?"**. The default suggestion comes from capabilities (D9), for example "large display + keyboard + pointer attached → suggest Desktop."
+4. Remember the answer per EDID. The built-in panel defaults to Mobile.
+
+## Hard problems (named in CLAUDE.md)
+- **Moving a live window between outputs.** A window on a mobile output is fullscreen and touch-sized. Moving it to a desktop output means a new size, a new scale and possibly a different DPI, with no app restart. Same in reverse on **unplug**: windows on the external display must land somewhere sensible on the phone (the old [[Convergence Engine]] unplug flow is still the right checklist).
+- **Input-seat routing.** In Wayland a *seat* is a group of input devices (keyboard, pointer, touch) with one focus. Touch on the phone screen and a mouse on the monitor at the same time raises the question: one seat or two? Which output gets keyboard focus?
+
+## Build path (roadmap step 2)
+1. **tinywl**, wlroots' minimal example compositor, run **nested** (as a window inside KDE on the laptop). Learn the event flow.
+2. Add a second output (nested multi-output, or QEMU multi-head, see [[Emulation Plan]]) and a per-output policy flag.
+3. **Fork phoc**, the wlroots compositor under Phosh. It already has the mobile half. Add the desktop policy to external outputs.
+4. Reuse Phosh components (shell, on-screen keyboard squeekboard, notifications) for the mobile side.
+
+## Backlog carried from the old roadmap
+From [[Five Year Roadmap]] stages 3–5, still valid: workspace behaviour, app placement memory, graceful unplug, persistent app state, and system apps (settings, launcher, file manager, display/input settings, power controls).
+
+## Android windows
+Waydroid's multi-window mode gives each Android app its own Wayland window. The compositor treats it like any other window, crude at first. See [[Android Apps]].
