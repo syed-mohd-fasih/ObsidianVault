@@ -110,5 +110,17 @@ Experiment 04: per-output shell chrome (phone status bar + nav on the panel, SHI
 - SHIFT changes are on a local branch `lab/per-output-shell` (good material for the SHIFT email).
 
 ### Next
-Dock shows apps from both screens (filter per output?). Launch placement rule. App filtering on the phone (D21). Hotplug. Then experiment 05 (Arch ARM in QEMU).
+Dock shows apps from both screens (filter per output?). Launch placement rule. App filtering on the phone (D21). Then experiment 05 (Arch ARM in QEMU).
+
+## 2026-12-21: experiment 04, monitor hotplug
+
+### What happened
+- Tested unplugging the monitor and plugging one back in. The nested KWin can't "disable" its outputs, so I closed an output's window to unplug it, and wrote a small Wayland client (`hotplug/plug`) that asks KWin for a new virtual monitor to plug one in.
+- **First try failed:** the new monitor got wallpaper only, because the dock and top bar were made once for the old screen. **Fixed** by rebuilding them on every screen change.
+- After the fix: 3 plug/unplug cycles, 0 crashes. Apps on the monitor fall back to the phone (phone style) when it is unplugged. A different monitor (other name and size) gets the dock and top bar at its own size.
+- Caveat: virtual hotplug only. Real USB-C DP Alt-mode still needs testing on hardware.
+- The SHIFT email draft (outside the vault) now includes the 03/04 prototype results.
+
+### Next
+Decide the next experiment (see below), mindful of machine resources.
 
