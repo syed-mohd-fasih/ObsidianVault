@@ -44,6 +44,7 @@ Phosh already has a **global docked mode** (extends to the external screen, stop
 
 ## Build path (roadmap step 2)
 0. **Study first:** run Phosh docked mode (nested/QEMU) and read how phoc decides docked vs undocked. Skim Lomiri's and SHIFT's approach.
+   - **Phosh: done 2026-12-21** (lab experiment 01). Docked mode is one global switch; the shell moves wholesale to the monitor and the phone panel is left as empty desktop space. Detection = chassis `handset` + external display + pointer. The adaptive-app filter already does D21's job. Our gap is confirmed. See [[Reuse Map#Prior art for convergence (checked 2026-12-20)]].
 1. **tinywl**, wlroots' minimal example compositor, run **nested** (as a window inside KDE on the laptop). Learn the event flow.
 2. Add a second output (nested multi-output, or QEMU multi-head, see [[Emulation Plan]]) and a per-output policy flag.
 3. **Fork phoc**, the wlroots compositor under Phosh. It already has the mobile half. Add the desktop policy to external outputs.

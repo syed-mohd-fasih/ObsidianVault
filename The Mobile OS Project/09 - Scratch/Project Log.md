@@ -70,3 +70,13 @@ Set up a code repo for the individual tests.
 
 ### Next
 Run experiment 01 and record the results in [[Per-Output Compositor]] and [[Reuse Map]]. Then 02: SHIFT on KWin.
+
+## 2026-12-21: Experiment 01 run (Phosh docked)
+
+### What happened
+- Ran Phosh 0.59 nested in KDE Plasma (host is Plasma, not Hyprland). Phone mode and docked mode both worked; settings isolated in a separate dconf database.
+- **Result:** docked mode is global, and the shell moves entirely to the monitor, leaving the phone panel as dead desktop space. "Phone becomes a desktop," not "phone + desktop." The [[Per-Output Compositor]] gap is real. Details in [[Reuse Map]].
+- Reusable: docking detection logic, adaptive-app filter (fits D21).
+
+### Next
+Reset chassis (`sudo hostnamectl chassis ""`). Experiment 02: SHIFT on KWin.
