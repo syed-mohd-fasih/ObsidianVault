@@ -80,3 +80,13 @@ Run experiment 01 and record the results in [[Per-Output Compositor]] and [[Reus
 
 ### Next
 Reset chassis (`sudo hostnamectl chassis ""`). Experiment 02: SHIFT on KWin.
+
+## 2026-12-21: Experiment 02 run (Plasma Mobile + SHIFT)
+
+### What happened
+- Installed `plasma-mobile` (Arch, 6.8.4) and built SHIFT natively on Arch. Needed 4 small API fixes for Plasma 6.8 (branch `lab/plasma-6.8` in the lab's `shift-shell/` clone). Good first contact with a fork (D18).
+- **Result:** both use one global `convergenceModeEnabled` flag. Upstream keeps phone bars on the phone screen but floats its windows. SHIFT puts its desktop (dock, top bar) on the primary screen, so the phone screen *becomes* the desktop. Neither does phone + desktop at once. Details in [[Reuse Map]].
+- All three existing stacks (Phosh, Plasma Mobile, SHIFT) share the gap [[Per-Output Compositor]] targets.
+
+### Next
+Decide D16 base (phoc fork vs KWin + SHIFT pieces), then experiment 03. Reset chassis. Optional: email SHIFT's author with these findings.

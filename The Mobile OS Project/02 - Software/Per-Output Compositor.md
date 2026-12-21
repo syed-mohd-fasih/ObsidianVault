@@ -45,6 +45,8 @@ Phosh already has a **global docked mode** (extends to the external screen, stop
 ## Build path (roadmap step 2)
 0. **Study first:** run Phosh docked mode (nested/QEMU) and read how phoc decides docked vs undocked. Skim Lomiri's and SHIFT's approach.
    - **Phosh: done 2026-12-21** (lab experiment 01). Docked mode is one global switch; the shell moves wholesale to the monitor and the phone panel is left as empty desktop space. Detection = chassis `handset` + external display + pointer. The adaptive-app filter already does D21's job. Our gap is confirmed. See [[Reuse Map#Prior art for convergence (checked 2026-12-20)]].
+   - **Plasma Mobile + SHIFT: done 2026-12-21** (lab experiment 02). Both use one global flag that rewrites KWin's config. SHIFT adds a polished desktop (dock, drawer, tiling with per-screen layouts) on the primary screen only. Neither keeps a phone UI on the panel while the monitor runs a desktop. Reusable on the KWin path: SHIFT's dock/drawer QML, tiling script, envmanager pattern.
+   - **Open (D16):** all three studied stacks share the same gap, so the choice is now *which base is cheaper to make per-output*: a phoc fork (C, wlroots) or a KWin script/plugin under Plasma Mobile/SHIFT (QML/JS + C++).
 1. **tinywl**, wlroots' minimal example compositor, run **nested** (as a window inside KDE on the laptop). Learn the event flow.
 2. Add a second output (nested multi-output, or QEMU multi-head, see [[Emulation Plan]]) and a per-output policy flag.
 3. **Fork phoc**, the wlroots compositor under Phosh. It already has the mobile half. Add the desktop policy to external outputs.
