@@ -60,7 +60,7 @@ When a note describes one of these as current, add a callout at the top:
 
 0. **Vault takeover:** audit existing ChatGPT-era notes, mark superseded content, restructure.
 1. **Paper spec (interface-level):** compute module choice, plus the *kinds* of modem, display + display-out path (USB-C DP Alt Mode), battery, cameras, sensors. Exact part models are chosen just-in-time, after the software runs; all specs stay theoretical until purchase. Prefer parts with mainline Linux support; the GPU must have a mainline Mesa driver.
-2. **Software on QEMU:** Arch-based distro (Arch Linux ARM + own device repo), tinywl nested → per-output compositor (fork of phoc) → Waydroid.
+2. **Software on QEMU:** Arch-based distro (Arch Linux ARM + own device repo), per-output window policy on KWin + Plasma Mobile/SHIFT (D26; phoc fork as fallback) → Waydroid.
 3. **Virtual chassis:** FreeCAD layout inside the envelope.
 4. **Renode board model** matching the spec.
 5. **First purchase:** one compute module + dev setup.

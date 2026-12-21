@@ -13,6 +13,19 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 
 ---
 
+## 2026-12-21: First lab results
+
+### D26. Compositor base: KWin + Plasma Mobile/SHIFT (resolves D16, applies D18)
+- **Decision:** Build per-output convergence on **KWin**, with Plasma Mobile as the phone shell and SHIFT's pieces (dock, drawer, tiling, envmanager) for the desktop side. First step: a KWin script that picks phone or desktop window policy **per output** instead of from the global flag.
+- **Why:** Lab experiments 01–02 showed Phosh, Plasma Mobile and SHIFT all use one global docked switch, so none solves the problem and the question became which base is cheapest to make per-output.
+  - KWin's window policy is in JS/QML scripts (`convergentwindows`, about 200 lines), so the prototype is a script, not a C fork.
+  - Plasma already creates shell containments per screen.
+  - SHIFT supplies a finished desktop. The fork-and-upstream path (D18) is open: a draft email to SHIFT's author exists.
+- **Cost / risk:** KWin + Plasma are heavier than phoc + Phosh, which works against D25 (phone-first power). Re-check once power can be measured.
+- **Replaces:** D6's "wlroots/phoc fork" as the build path. D6's *goal* (one compositor, per-output policy) stands. **phoc fork = fallback** if KWin proves too heavy.
+
+---
+
 ## 2026-12-20: Open-decision sweep
 
 ### D18. Compositor stack: test SHIFT, then fork-and-upstream or keep the original (refines D16)
