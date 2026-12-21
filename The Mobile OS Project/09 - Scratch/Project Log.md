@@ -90,3 +90,13 @@ Reset chassis (`sudo hostnamectl chassis ""`). Experiment 02: SHIFT on KWin.
 
 ### Next
 Decide D16 base (phoc fork vs KWin + SHIFT pieces), then experiment 03. Reset chassis. Optional: email SHIFT's author with these findings.
+
+## 2026-12-21: D26 + experiment 03, first per-output prototype
+
+### What happened
+- **D26:** compositor base is KWin + Plasma Mobile/SHIFT; phoc fork is the fallback. Email draft to SHIFT's author saved outside the vault (`~/Documents/SHIFT email draft.md`).
+- **Experiment 03:** a KWin script replaces SHIFT's global window script with a **per-output** one. Phone screen: borderless and maximized. Monitor: normal desktop windows. Both at once. A "Move to other screen" shortcut (Meta+Shift+M) works both ways. Gotcha: SHIFT's tiling script fought the phone policy and had to be disabled.
+- This is the [[Per-Output Compositor]] idea running for the first time.
+
+### Next
+Experiment 04: per-output shell chrome (phone status bar + nav on the panel, SHIFT dock on the monitor). Then app filtering (D21).
