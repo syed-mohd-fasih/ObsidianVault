@@ -122,5 +122,17 @@ Dock shows apps from both screens (filter per output?). Launch placement rule. A
 - The SHIFT email draft (outside the vault) now includes the 03/04 prototype results.
 
 ### Next
-Decide the next experiment (see below), mindful of machine resources.
+Finish 04's loose ends (light), then pick the next light tests. Heavy work (QEMU) waits for an evening slot.
+
+## 2026-12-21: experiment 04, loose ends closed
+
+### What happened
+- **Dock per screen:** the monitor's dock now lists only apps on the monitor. The filter was already in SHIFT but never told which screen it was on.
+- **Launch placement:** no code needed. KWin opens new apps on the screen you last touched, clicked or focused, so tapping the phone's app drawer opens on the phone. Touch-only behaviour still #verify on hardware. Also fixed apps reopening on the monitor at their full phone size.
+- **D21 app filter:** the phone's app drawer hides terminals and developer tools; the monitor keeps everything. Apps that declare they're made for phones always show. Only 3 of 241 apps on this machine declare a form factor, so the rule is "hide known desktop-only", not "show known phone-ready".
+- **Needs a decision:** D21 says moving apps is an explicit action, but dragging a window across also re-styles it today. Keep or block?
+- Cleanup: scratchpad and about 5.4 GB of downloaded debug symbols removed.
+
+### Next
+Proposed light tests: see the chat on 2026-12-21. Waiting for a pick.
 
