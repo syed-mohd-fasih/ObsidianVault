@@ -100,3 +100,15 @@ Decide D16 base (phoc fork vs KWin + SHIFT pieces), then experiment 03. Reset ch
 
 ### Next
 Experiment 04: per-output shell chrome (phone status bar + nav on the panel, SHIFT dock on the monitor). Then app filtering (D21).
+
+## 2026-12-21: experiment 04, per-output shell chrome
+
+### What happened
+- Phone bars on the phone screen and SHIFT's desktop dock and top bar on the monitor, **at the same time**. Together with 03, this is the full [[Per-Output Compositor]] picture running in a nested session for the first time.
+- Moving apps between screens works both ways (shortcut and drag). Apps switch between phone style and desktop style as they cross.
+- Hard part: putting SHIFT's dock overlay on the second screen crashed plasmashell (null screen inside Qt Wayland). It was fixed by setting the window's screen from C++ before the window exists, the way Plasma's own panels do. Could be a Qt bug worth reporting #verify.
+- SHIFT changes are on a local branch `lab/per-output-shell` (good material for the SHIFT email).
+
+### Next
+Dock shows apps from both screens (filter per output?). Launch placement rule. App filtering on the phone (D21). Hotplug. Then experiment 05 (Arch ARM in QEMU).
+
