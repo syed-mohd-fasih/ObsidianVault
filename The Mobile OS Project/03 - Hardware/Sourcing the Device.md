@@ -87,6 +87,25 @@ An ODM sells finished phones that you can brand. Two were checked, from their ow
 5. Schematics or a pin list, under NDA if needed?
 6. Price for 1–2 samples?
 
+**Preference (mine, 2026-12-22):** TYGEEK first, with a ready-made phone, mainly the **TANYANG X1**. HiGS LAB is the backup. Message drafts for both are ready to send (kept outside the vault).
+
+### Support for the TANYANG's chip outside mainline
+The Dimensity 8300 (MT6897) is also in the POCO X6 Pro / Redmi K70E ("duchamp"), which helps:
+- **Kernel source:** Xiaomi published it for that phone ([branch `bsp-duchamp-u-oss`](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/bsp-duchamp-u-oss)).
+- **Community:** [mt6897-devs](https://github.com/mt6897-devs) works on an unofficial LineageOS port with a 6.1 kernel, active this week. Not on the official LineageOS wiki.
+- **Open graphics:** the mainline `panthor` driver recognises its Mali-G615 GPU. Not proven on this chip #verify
+- **Not found:** Halium, Ubuntu Touch, Droidian or postmarketOS ports.
+
+It's all for Xiaomi's phone. The X1 has its own screen, touch, cameras and wiring, so **TYGEEK's own kernel source is still required**.
+
+| Way to run our system on it | Keeps our KWin shell? | Effort |
+|---|---|---|
+| Linux in a container on top of Android | Yes, as an app-like session | Lowest. A demo, not our OS |
+| Maker's kernel + open graphics driver (panthor/Mesa) | Yes, if it works | High, experimental. Best fit |
+| Halium (Android drivers) | No, KWin dropped it in 2020 | High, plus a different shell |
+| Mainline | Yes | Highest, no support for this chip yet |
+
+All but the last use the maker's kernel, so choosing this phone means changing D5/D12. **Not decided.**
 D12's "no ODM for now" stands unless one passes.
 
 ## Projects to learn from
