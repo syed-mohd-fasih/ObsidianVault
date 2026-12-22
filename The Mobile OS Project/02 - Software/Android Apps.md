@@ -23,6 +23,7 @@ OUR mainline Linux kernel (binder enabled)
 
 ## What it requires from us
 - **Kernel:** binder support (binderfs) in our one kernel config. Binder is Android's IPC system, and Android can't run without it.
+  - **Checked 2026-12-22** (lab experiment 06): the laptop's stock Arch kernels already include binder (the new Rust version), so Waydroid tests need no custom kernel there. Waydroid itself on the Rust driver: #verify
 - **GPU:** hardware rendering wants a **Mesa** driver. A closed GPU blob would leave Android apps in slow software rendering. That's why "Mesa driver" is a criterion in [[Compute Module]].
 - **Compositor:** Waydroid's multi-window mode gives one Wayland window per Android app. See [[Per-Output Compositor]].
 - **Architecture:** our device is arm64, so native ARM Android apps run without translation. That's an advantage over x86 laptops.

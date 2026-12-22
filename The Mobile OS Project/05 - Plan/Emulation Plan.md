@@ -17,6 +17,7 @@ Develop compositor code **natively on the laptop**. wlroots compositors can run 
 - Machine: `qemu-system-aarch64 -M virt`, a generic ARM board that doesn't model any real chip but runs a normal arm64 distro.
 - **Multi-head GPU:** virtio-gpu with two outputs (e.g. `max_outputs=2`) #verify flags. This gives "phone panel" + "external monitor" to test per-output policy.
 - **Fake modem:** oFono `phonesim` simulates a modem so call/SMS UI can be tested without hardware.
+  - **Update 2026-12-22** (lab experiment 08): replaced by our own small fake modem driving the real **ModemManager**, which Plasma Mobile uses. Network, SMS and calls pass 27 of 27 checks. No oFono needed.
 - Purpose: prove the distro, services and compositor on arm64, not speed.
 
 ### Stage C: Renode (board-level)

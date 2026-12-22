@@ -62,6 +62,33 @@ The size answers part of [[Compute Module#Fit risk]]: the bare module fits a pho
 
 No reliable quote exists for the carrier until there is a design. A dense board can take several revisions, so budget for more than one.
 
+## The ODM route: buy ready-made phones (checked 2026-12-22)
+
+An ODM sells finished phones that you can brand. Two were checked, from their own websites only (**not independently verified**).
+
+| | [HiGS LAB](https://higslab.com/) (Shenzhen) | [TYGEEK](https://tygeek.com/) (Xi'an Tanyang) |
+|---|---|---|
+| Phones | HL Phone 6.7, HL Phone Rugged | TANYANG X1 |
+| Chip | Unisoc T606 / MediaTek Helio G85; rugged: Helio G99 | MediaTek Dimensity 8300, 8 GB |
+| Minimum order | Usually 500 per model, branded sample first | 50–99 trial order; **1–2 paid samples** for business buyers |
+| "Custom ROM" means | Android with your logo, launcher and apps | Not described in detail |
+
+**Why neither fits our OS today:**
+- None of these chips has a device file in the mainline kernel (checked the MediaTek and Unisoc folders). We would have to build chip support ourselves, or use the vendor's Android kernel, which D5 and D12 reject.
+- Neither site mentions kernel source, bootloader unlocking or video output over USB-C.
+
+**When an ODM would fit:** one with a **QCM6490/QCS6490** phone or handheld that agrees in writing to the questions below. That chip is common in industrial handhelds #verify.
+
+**Ask before paying for a sample:**
+1. Exact chip model?
+2. Can the bootloader be unlocked, and can we flash our own unsigned boot image?
+3. Do we get the full kernel source and device tree for this exact phone?
+4. Does USB-C output video (DisplayPort Alt Mode)?
+5. Schematics or a pin list, under NDA if needed?
+6. Price for 1–2 samples?
+
+D12's "no ODM for now" stands unless one passes.
+
 ## Projects to learn from
 
 - [Raspberry Pi CM5 phone](https://hackaday.com/2026/01/27/pi-compute-module-powers-fully-open-smartphone): off-the-shelf parts around one custom carrier board, same idea as ours

@@ -23,6 +23,7 @@ D5: phone functions run through standard Linux daemons, **independent of the UI*
 > [!question] Open
 > **Decided (D19):** whichever is best supported for our modem and stack.
 > ModemManager or oFono? Phosh's stack leans on ModemManager, but CLAUDE.md names oFono `phonesim` for emulation. Possibly use phonesim for early tests and ModemManager for real hardware. #verify what phosh-on-QEMU setups use.
+> **Update 2026-12-22:** ModemManager tested in the lab (experiment 08) and works for calls, SMS and network. Known limit: when several SMS arrive in one burst it can miss some until the modem restarts (seen on the AT path only #verify on real modems).
 
 ## Base distro
 **Arch-based** (D13): Arch Linux ARM + our own device repo. Debian arm64 (what MNT ships) and Alpine (postmarketOS) stay as references to borrow packaging from.

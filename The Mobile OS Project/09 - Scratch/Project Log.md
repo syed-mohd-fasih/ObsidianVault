@@ -136,3 +136,21 @@ Finish 04's loose ends (light), then pick the next light tests. Heavy work (QEMU
 ### Next
 Proposed light tests: see the chat on 2026-12-21. Waiting for a pick.
 
+
+## 2026-12-22: four light tests, and where a device could come from
+
+### What happened
+- **Binder (06):** already in the laptop's kernels. Waydroid needs no custom kernel here.
+- **Modem (08):** real ModemManager against a fake modem, 27 of 27 checks pass.
+- **Footprint (10):** our shell uses about 3x Phosh's memory; both are near idle. D26 stands.
+- **SHIFT patches (04):** cleaned up to four small ones with an opt-in setting. Tested on two screens with hotplug, no crashes. Email draft updated.
+- **App split dropped for now** (my decision): both screens list all apps.
+- **Device research:** [[Existing Device Options]] (Fairphone 5 is the best existing phone) and [[Sourcing the Device]] (boards with our chip family, own carrier board, ODMs).
+
+### Open
+- Drag between screens: keep or block? (D21)
+- First purchase: Tachyon board instead of the MNT module? (proposal in [[Sourcing the Device]])
+- Upstream Plasma Mobile kept KWin at ~19–27% CPU while idle, ours didn't. Cause unknown.
+
+### Next
+Heavy tests when the laptop is free: Arch Linux ARM in QEMU (05), Waydroid (07).

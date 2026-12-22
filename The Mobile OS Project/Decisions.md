@@ -22,6 +22,7 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
   - Plasma already creates shell containments per screen.
   - SHIFT supplies a finished desktop. The fork-and-upstream path (D18) is open: a draft email to SHIFT's author exists.
 - **Cost / risk:** KWin + Plasma are heavier than phoc + Phosh, which works against D25 (phone-first power). Re-check once power can be measured.
+- **Measured 2026-12-22** (lab experiment 10, laptop, no apps open): our stack uses about 550–650 MB against Phosh's ~200 MB, and both are near idle once settled. Affordable with 8 GB, so D26 stands. Real battery use still needs the phone chip.
 - **Replaces:** D6's "wlroots/phoc fork" as the build path. D6's *goal* (one compositor, per-output policy) stands. **phoc fork = fallback** if KWin proves too heavy.
 
 ---
@@ -48,6 +49,7 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
   - Details later. See [[Device Modes]].
 - **Why:** Desktop apps on a 6" touch screen are often unusable. An explicit move is predictable.
 - **Note:** this revives the earlier idea of "application filtering by environment" ([[Five Year Roadmap]] stage 4).
+- **Update 2026-12-22 (my decision):** the phone/desktop app split is **dropped for now**. Both shells list all apps. The rest of D21 stands.
 
 ### D22. Modem, Wi-Fi and Bluetooth must be properly supported, no compromises
 - **Decision:** Cellular, Wi-Fi and Bluetooth are **must-haves with solid mainline support**. Bluetooth audio is first-class (primary audio use). Part support outranks form factor (M.2 vs daughterboard vs soldered) when choosing.
