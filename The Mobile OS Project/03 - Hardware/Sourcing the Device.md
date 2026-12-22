@@ -1,0 +1,85 @@
+---
+title: Sourcing the Device
+type: research
+status: active
+---
+
+# Sourcing the Device
+
+How and where to get the custom device. Checked 2026-12-22. Prices are snapshots. #verify before buying
+
+> [!note] Research, not a decision
+> Nothing here changes D3/D12 (MNT socket), D7 (emulate first) or D23 (parts just-in-time). The two proposals at the bottom need a decision.
+
+## Nobody sells it: it gets assembled in stages
+
+Think of it as a web app: rent a standard server first, get the software right, then build custom infrastructure.
+
+1. **Bench phone:** a ready-made board with the same chip, plus a screen and battery on wires. No PCB design.
+2. **Own carrier board:** drawn in KiCad, made and assembled by a PCB factory. The chip comes on a finished module.
+3. **Phone:** a smaller second carrier in a 3D-printed, later machined, case.
+
+## Stage 1: boards with our chip family
+
+All three have a device file in mainline Linux.
+
+| Board | RAM | Modem | Monitor over USB-C (mainline) | Price seen |
+|---|---|---|---|---|
+| **Particle Tachyon** (QCM6490) | 4 or 8 GB | **Yes, 5G/LTE built in** | **On** | $299–399 |
+| **Thundercomm Rubik Pi 3** (QCS6490) | 8 GB | No | **On** | $179 |
+| **Radxa Dragon Q6A** (QCS6490) | 4–16 GB | No | Not on | About $83–184 (8 GB) |
+| *MNT Quasar module* (QCS6490) | 8 GB | No | On FPC, needs Mainboard 2.0 | €749 + €199 board, 4–6 months |
+
+**Tachyon is the closest thing to a phone on a board.** Its datasheet lists a 4-lane DSI screen connector, a LiPo battery connector with a charger, DisplayPort 1.4 over USB-C, Wi-Fi and analog audio. 85 × 56 × 18.5 mm, so it's a bench board, not a phone part.
+
+- **Pick the region carefully:** `TACH8ROW` for outside North America (the `NA` models use other bands). Particle's ROW country list is mostly Europe plus India, Japan, South Korea, Australia, New Zealand and South Africa. **No Middle East countries are listed.** Unlisted doesn't prove it won't work, but check local bands and carrier rules first.
+- The modem is enabled in mainline, but **voice calls aren't confirmed**. Particle sells it for data. #verify
+- The mainline file doesn't enable the internal screen, Wi-Fi or audio yet, so those need work. #verify
+
+## Stage 2: the chip on our own board
+
+| Option | Size | Notes |
+|---|---|---|
+| **Thundercomm TurboX C6490P** | **39 × 33 × 2.75 mm** | The module inside MNT's Quasar. DSI + USB 3.1 with DP. Soldered down (LGA). Pin-compatible with the faster C8550. Single-unit price and minimum order unknown #verify |
+| MNT Quasar | SO-DIMM, about 67.6 mm wide #verify | Swappable, open KiCad files, but thick and wide for a phone |
+
+The size answers part of [[Compute Module#Fit risk]]: the bare module fits a phone easily. MNT's version is the tight one.
+
+**The C6490P is soldered**, so on its own it breaks "swappable compute module". A fix is our own small daughterboard: the module plus a thin board-to-board connector, like MNT's adapter but phone-sized. That revisits D3/D12.
+
+**Neither has a cellular modem** (QCS = no modem). The modem stays a separate part, as planned.
+
+## Where the rest comes from
+
+| Part | Where |
+|---|---|
+| PCB making and assembly | JLCPCB, PCBWay |
+| Chips and connectors | Mouser, DigiKey, LCSC |
+| Modem | Quectel EG25-G (used in the PinePhone), through distributors |
+| Screen | Panel sellers, or phone spare parts with an existing Linux driver |
+| Battery | Finished packs with a protection circuit. Never bare cells |
+| Case | 3D print first, machined later |
+
+No reliable quote exists for the carrier until there is a design. A dense board can take several revisions, so budget for more than one.
+
+## Projects to learn from
+
+- [Raspberry Pi CM5 phone](https://hackaday.com/2026/01/27/pi-compute-module-powers-fully-open-smartphone): off-the-shelf parts around one custom carrier board, same idea as ours
+- [PulsePhone](https://www.pcbway.com/project/sponsor/PulsePhone_ea2dc2c7.html): one student, KiCad + JLCPCB, moving the compute module to a swappable board
+- [Librem 5 dev kit](https://www.kicad.org/made-with-kicad/librem-5-dev-kit/): a real phone's development board, in KiCad
+
+## Proposals, need a decision
+
+1. **First purchase (roadmap step 5): a Tachyon instead of the Quasar.** Cheaper, available sooner, and it has a modem. Rubik Pi 3 if the modem can wait.
+2. **Compute module: C6490P on our own swappable daughterboard instead of the MNT SO-DIMM socket.** Decide after the FreeCAD layout (step 3) shows whether the MNT module fits.
+
+## Sources
+
+- Mainline device files: [Tachyon](https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/qcm6490-particle-tachyon.dts), [Rubik Pi 3](https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/qcs6490-thundercomm-rubikpi3.dts), [Dragon Q6A](https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts)
+- [Tachyon datasheet](https://docs.particle.io/assets/pdfs/datasheets/tachyon-datasheet.pdf), [price](https://liliputing.com/particle-tachyon-5g-single-board-pc-now-available-for-299/)
+- [Rubik Pi 3 price](https://www.hackster.io/news/thundercomm-s-rubik-pi-3-edge-ai-board-developed-with-qualcomm-goes-on-sale-for-179-529c9a8384c2)
+- [Dragon Q6A](https://www.cnx-software.com/2025/10/27/radxa-dragon-q6a-a-qualcomm-qcs6490-edge-ai-sbc-with-gbe-wifi-6-three-camera-connectors/)
+- [MNT Quasar](https://shop.mntre.com/products/mnt-quasar-6490-processor-module), [MNT November 2026 lead times](https://mntre.com/media/reform_md/2026-11-30-november-update.html)
+- [TurboX C6490P](https://www.thundercomm.com/product/c6490p-som)
+
+Related: [[Compute Module]] · [[Paper Spec]] · [[Device Spec]] · [[Existing Device Options]] · [[Roadmap]]
