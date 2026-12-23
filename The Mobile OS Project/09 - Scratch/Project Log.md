@@ -197,3 +197,10 @@ Fix the first two, then Waydroid (07). Light task: the device search under D29.
 
 ### Next
 Fold the click fix into the SHIFT patch before sending the email. Waydroid (07). Device search under D29.
+
+## 2026-12-23: prebuilt device search (D29)
+
+- **Recommended: Fairphone 5**, with the **OnePlus 9 Pro** as runner-up. Not decided, nothing bought (D28).
+- Fairphone 5: same chip family as my own device, calls now work, has an installer. Monitor output still needs a recent user report.
+- OnePlus 9 Pro: has an Arch Linux ARM port and proven monitor output, but the port is weeks old.
+- The TANYANG X1 is ruled out for this: USB 2.0 and no Linux port. Details: [[Existing Device Options]].

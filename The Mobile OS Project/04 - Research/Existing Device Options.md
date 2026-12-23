@@ -13,6 +13,57 @@ Which device could I buy to test this OS on real hardware before my own exists? 
 >
 > D1 stands: the roadmap is my own device, not ports ([[Decisions]]). This looks at **one** existing device as a test bench. Nothing here is a plan to buy (D7).
 
+## Shortlist for the prebuilt port (D29, researched 2026-12-23)
+
+**Rule:** it must run *our* shell (KWin), using community work that already exists, with open or closed parts. Must be easy to buy. Everything below comes from the projects' own pages and user reports, not from our tests.
+
+| | **Fairphone 5** (recommended) | **OnePlus 9 Pro** (runner-up) | OnePlus 7T Pro |
+|---|---|---|---|
+| Chip | QCM6490, same family as our own device | Snapdragon 888, faster | Snapdragon 855+ |
+| Kernel support | In mainline, plus an active community kernel | About 160 extra patches on Linux 7.3 | Extra patches on Linux 6.16 |
+| Who maintains it | Several developers; Nura names it a candidate for its top support tier | Mostly one person per project, started Nov 2026 | One person, since July 2026 |
+| Ready-made install | **Yes, web installer** (Nura) | No, manual steps the author never replayed from scratch | Release with notes |
+| Plasma Mobile | Available through Nura, not checked on this phone #verify | Tested | Tested |
+| **Monitor over USB-C** | On in mainline; developer reported it working in 2023. **No recent user report found** #verify | **Works at 1080p with a USB-C to HDMI adapter**; docks are unreliable | Works at 2560x1440@60, no sound |
+| Calls | Work, new and still a bit rough. No Bluetooth calls in the standard version | VoLTE works for two testers | Not tested with a SIM |
+| Sleep / battery | One user gets 1.5–2 days; some sleep bugs | About 1.5 days standby (estimate) | Partial |
+| Waydroid | Works, camera doesn't | Works with Google Play | Not listed |
+| Arch Linux | One developer runs Arch on it #verify where the packages are | **Arch Linux ARM port exists** | No |
+| Used price seen | About €490–530 (EU shops) | About $280–400 (US shops) | Not checked |
+
+### Recommendation
+**Fairphone 5.** Work on it carries over to our own device (same chip family), it has the broadest support, and it has a real installer. It's discontinued since January 2026, so buy used or refurbished.
+
+**OnePlus 9 Pro** if price or Arch matters most. It has the best *proven* monitor output, but the port is young, depends on one or two people, and was tested on very few phones. Buy model LE2123 (global) and avoid the T-Mobile LE2127 unless the seller proves the bootloader is unlocked #verify.
+
+### Ruled out
+- **TANYANG X1:** USB 2.0 on its spec sheet, so almost certainly no monitor output, and no Linux port found for it.
+- **POCO X6 Pro** (same chip as the X1): Android ROMs only, no Linux port found.
+- **OnePlus 6/6T:** well supported and cheap, but USB 2, so no monitor.
+- **Ubuntu Touch / Halium ports** (Android drivers): KDE dropped Halium in 2020, so our KWin shell doesn't run on them.
+- **SHIFT6mq:** gained USB-C monitor output in 2026, but it's an older chip (SDM845) and hard to find. Worth watching.
+
+### Check before buying
+- [ ] Someone with a Fairphone 5 confirms a monitor works on a current Nura or mainline kernel. Ask in the Nura chat.
+- [ ] Network bands and VoLTE with my carrier.
+- [ ] The seller confirms the bootloader can be unlocked.
+- [ ] **Never run `qbootctl` on a Fairphone 5:** it can brick the phone.
+
+### Useful finds
+- **postmarketOS is now called Nura.**
+- A OnePlus 9 Pro project listed "no per-output windowing" as a missing feature for external monitors on 2026-12-20 (since closed). That is exactly what our shell does.
+
+### Sources
+- Fairphone 5: [daily-use report](https://catwithcode.moe/Blog/2026.11.05_PostmarkedOS_FP5_Daily_Driver/PostmarkedOS_FP5_Daily_Driver.html), [Nura on call audio](https://nura.eco/blog/2026/10/11/Nura-update-2026-09/), [BengalOS port](https://github.com/isyourbrainfoss/bengalos-fp5), [mainline device file](https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts), [monitor working, 2023](https://fosstodon.org/@z3ntu/111132695265417281), [Arch user](https://linmob.net/weekly-update-41-2026/)
+- OnePlus 9 Pro: [Arch port](https://github.com/LuCiLuna/oneplus9pro-arch), [postmarketOS port](https://github.com/ket0x4/oneplus9-postmarketos), [Omnipha kernel](https://github.com/omnipha/linux-qualcomm-sm8350), [per-output issue](https://github.com/omnipha/linux-qualcomm-sm8350/issues/178)
+- OnePlus 7T Pro: [port](https://github.com/Sr-0w/hotdog-linux-bringup)
+- [KDE drops Halium](https://plasma-mobile.org/2020/12/14/plasma-mobile-technical-debt/), [phone comparison, Oct 2026](https://computingforgeeks.com/best-linux-phone/)
+- Prices: [Fairphone, Back Market](https://www.backmarket.ie/en-ie/p/fairphone-5), [refurbed](https://www.refurbed.de/en-de/p/fairphone-5/), [OnePlus, SellCell](https://www.sellcell.com/buy/phones/refurbished-oneplus-9-pro/), [Back Market](https://www.backmarket.com/en-us/p/oneplus-oneplus-9-pro-256-gb-morning-mist-fully-unlocked-gsm-cdma/8c80f73a-180c-480e-9905-f44b12aa02df)
+
+---
+
+*Below: the first, mainline-only search from 2026-12-22.*
+
 ## What it needs
 
 1. **Mainline Linux**, no vendor kernel.
