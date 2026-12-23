@@ -19,7 +19,7 @@ Develop compositor code **natively on the laptop**. wlroots compositors can run 
 - **Fake modem:** oFono `phonesim` simulates a modem so call/SMS UI can be tested without hardware.
   - **Update 2026-12-22** (lab experiment 08): replaced by our own small fake modem driving the real **ModemManager**, which Plasma Mobile uses. Network, SMS and calls pass 27 of 27 checks. No oFono needed.
 - Purpose: prove the distro, services and compositor on arm64, not speed.
-- **Update 2026-12-23** (lab experiment 05): Arch Linux ARM boots here with **two screens at different resolutions** (`max_outputs=2` confirmed). KWin, Plasma Mobile and Waydroid are packaged for ARM, and the kernel has binder. Our shell isn't installed on it yet.
+- **Update 2026-12-23** (lab experiment 05): Arch Linux ARM boots here with **two screens at different resolutions** (`max_outputs=2` confirmed). KWin, Plasma Mobile and Waydroid are packaged for ARM, and the kernel has binder. **Our two-screen shell runs on it** and passes the 03/04 checks: [[ARM Virtual Device Results]].
 
 ### Stage C: Renode (board-level)
 Renode emulates *specific* boards and peripherals from a description file. Once [[Paper Spec]] picks parts, a Renode description that matches it tests boot, device tree and drivers closer to the real thing. #verify Renode's coverage of the candidate SoCs. It's strongest for microcontrollers, so application-class SoC support may be limited.

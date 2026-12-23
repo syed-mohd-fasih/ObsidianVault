@@ -165,3 +165,21 @@ Heavy tests when the laptop is free: Arch Linux ARM in QEMU (05), Waydroid (07).
 
 ### Next
 Install Plasma Mobile and our SHIFT patches in the VM, then repeat the 03/04 checks on ARM. Widen the device search in [[Existing Device Options]] to phones with community ports (D29).
+
+## 2026-12-23: our shell runs on ARM (experiment 05, second pass)
+
+### What happened
+- Installed Plasma Mobile in the ARM virtual device, cross-compiled SHIFT with our four patches on the laptop, and repeated the 03/04 checks. **All pass**, including two unplug/replug cycles and a real mouse drag (D27). No crashes.
+- Full report with a screenshot: [[ARM Virtual Device Results]].
+
+### What broke
+- The first start stayed black: the session didn't pass its settings to systemd. Fixed.
+- Several test failures were mistakes in the test, not the shell (key held too long, wrong drag position, clicking before the slow VM caught up). Fixed.
+
+### Still open
+- Holding the move shortcut bounces the window.
+- The monitor is the active screen until the phone is touched.
+- The monitor returned at a different resolution after a replug.
+
+### Next
+Fix the first two, then Waydroid (07). Light task: the device search under D29.

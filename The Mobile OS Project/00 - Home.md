@@ -32,7 +32,7 @@ A phone whose core is a **desktop-class Linux machine**, with the mobile UI as a
 - Plan: [[Emulation Plan]] · [[Development Environment]] · [[Learning Map]] · [[First Experiments]]
 - Questions: [[Open Questions]] · [[Research Principles]]
 - History: [[Project Evolution]] · [[Superseded Ideas]] · `99 - Archive/`
-- Reference: [[Reuse Map]] · [[Glossary]] · [[Research Index]] · [[Existing Project References]] · [[Existing Device Options]]
+- Reference: [[Reuse Map]] · [[Glossary]] · [[Research Index]] · [[Existing Project References]] · [[Existing Device Options]] · [[ARM Virtual Device Results]]
 - Log: [[Project Log]]
 
 ## Honest limits
