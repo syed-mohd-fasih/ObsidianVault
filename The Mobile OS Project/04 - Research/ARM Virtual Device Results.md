@@ -28,7 +28,7 @@ The test uses real (virtual) key presses and mouse movements.
 | Check | Result |
 |---|---|
 | Phone bars on the phone, dock and top bar on the monitor, at once | ✅ |
-| New app opens on the phone in phone style (after touching the phone) | ✅ |
+| Phone is the active screen at startup; a new app opens there in phone style | ✅ |
 | Shortcut moves an app to the monitor and back; its style follows | ✅ |
 | Phone app and desktop app at the same time | ✅ |
 | The monitor's dock lists only the monitor's apps | ✅ (seen in screenshots) |
@@ -37,12 +37,14 @@ The test uses real (virtual) key presses and mouse movements.
 | Drag a window from the monitor to the phone (D27) | ✅ |
 | No crashes, same shell process throughout | ✅ |
 
-**How it was tested:** every check passed, but not all in one run. Unplug/replug passed in three runs. The drag passed in a step-by-step trace and in the last run, which skipped unplugging. The crash check's final version hasn't been run: in the last run it failed because it noted the process ID before the shell had started, so I confirmed "no crashes, one process" from the VM's logs instead, then fixed the check.
+**How it was tested:** all 16 checks passed in one run (2026-12-23, after the fixes below), with two unplug/replug cycles.
 
-## Problems found in our shell (to fix)
-1. **Holding the move shortcut bounces the window.** Holding Meta+Shift+M repeats it, so the window goes over and straight back. The script should ignore repeats.
-2. **The monitor is the active screen at startup.** The dock's window takes focus, so until you touch the phone, new apps open on the monitor. Our script's "phone first" step runs too early.
-3. **After a replug, the monitor came back at 1024x768** instead of the 1280x720 set before. Cause not checked yet. It may be the virtual monitor, not us.
+## Problems found in our shell, now fixed
+1. **After a replug, apps on the monitor couldn't be clicked.** SHIFT's dock and top bar are one window covering the whole monitor, and it lets clicks through except on the bars. Our patch rebuilds that window on a replug, but the new one never got its clickable area, so it swallowed every click. **This was a bug in our own SHIFT patch** ("keep the desktop windows on their home screen's output"), so the fix belongs in it before it goes to SHIFT's author. The first report blamed the failed drags on test timing; that was wrong.
+2. **Holding the move shortcut bounced the window.** One press now moves it once.
+3. **The monitor was the active screen at startup**, so apps opened there. The phone is now active at startup and after a replug.
+
+**Not our bug:** after a simulated replug, the monitor comes back at 1024x768. The virtual graphics driver stops sending the monitor's identity (EDID), so KWin treats it as unknown. Lesson for the "Desktop or Mobile?" chooser (D6): a monitor without an EDID can't be remembered.
 
 ## Setup lessons
 - **Session environment:** the session must hand its settings to systemd. Without that, a Plasma background service (`kactivitymanagerd`) crashes and the shell stays black.
@@ -72,9 +74,7 @@ MEM=3G CPUS=4 ./run.sh --headless     # start the virtual device
 It takes about 13 GB of disk, all in `work/`. **Don't run `./build.sh` casually:** it resets the VM and wipes the installed shell.
 
 ## Next
-1. Fix problems 1 and 2 (small, in the window script).
-2. Look into problem 3.
-3. Waydroid (07).
-4. Search for a prebuilt device with community work (D29), see [[Existing Device Options]].
+1. Waydroid (07).
+2. Search for a prebuilt device with community work (D29), see [[Existing Device Options]].
 
 Related: [[Per-Output Compositor]] · [[Emulation Plan]] · [[Project Log]] · [[Decisions]]

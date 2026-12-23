@@ -183,3 +183,17 @@ Install Plasma Mobile and our SHIFT patches in the VM, then repeat the 03/04 che
 
 ### Next
 Fix the first two, then Waydroid (07). Light task: the device search under D29.
+
+## 2026-12-23: shell bugs fixed, all checks pass on ARM
+
+### What happened
+- Fixed the two known script problems: a held shortcut moves the window once, and the phone is the active screen at startup.
+- Found and fixed a bigger one: **after a monitor replug, apps on the monitor couldn't be clicked.** It was in our own SHIFT patch.
+- All 16 checks now pass in one run. Details: [[ARM Virtual Device Results]].
+
+### What I learned
+- The nested tests never clicked an app after a replug, so they missed it. A repeated "flaky" failure was a real bug.
+- The wrong monitor size after a replug comes from the virtual driver, not from us.
+
+### Next
+Fold the click fix into the SHIFT patch before sending the email. Waydroid (07). Device search under D29.
