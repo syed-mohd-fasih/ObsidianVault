@@ -13,11 +13,41 @@ Which device could I buy to test this OS on real hardware before my own exists? 
 >
 > D1 stands: the roadmap is my own device, not ports ([[Decisions]]). This looks at **one** existing device as a test bench. Nothing here is a plan to buy (D7).
 
+## What our OS can run on, ignoring price (2026-12-23, second pass)
+
+> **This replaces the recommendation in the shortlist below.** The first pass missed the OnePlus 8 Pro and Galaxy S21 FE ports. First choice is now the **OnePlus 8 Pro**.
+
+**Hard requirements:** unlockable bootloader, a mainline-type kernel, open graphics (Mesa) so KWin runs, and monitor output over USB-C. Calls, sleep and Waydroid matter for daily use, not for a first demo. In practice that means Qualcomm Snapdragon phones.
+
+Status is what each project reports. We have tested none of them.
+
+| Device | Monitor | Calls | Plasma Mobile | Ready image | Main catch |
+|---|---|---|---|---|---|
+| **OnePlus 8 Pro** (IN2023) | Yes, with sound | Yes, VoLTE | Tested | **Yes** | Slow charging; one main developer; based on Alpine, not Arch |
+| **Galaxy S21 FE** (SM-G990B2 only) | Yes, desktop panel on the monitor | **No modem** | **Yes, on Arch** | **Yes** | No sleep, no cameras |
+| **OnePlus 9 Pro** | Yes, docks unreliable | Yes, VoLTE | Tested | No | Manual install |
+| **Fairphone 5** | In mainline, no recent report #verify | Yes | Through Nura #verify | **Yes** | Monitor unconfirmed |
+| **RedMagic 11 Pro** | Yes, with sound | Yes | Not listed, uses its own shell on Fedora | No | Very new, one developer |
+| OnePlus 7 Pro | Yes | Untested | Yes; a separate Arch kit exists | Partly #verify | Phone side unfinished |
+| OnePlus 7T Pro | Yes, no sound | Untested | Yes | Yes | Bluetooth broken |
+| LG G8x | Yes, dock tested | Partial, no VoLTE | #verify | #verify | Calls unfinished |
+| Galaxy S22 (SM-S901E) | Yes | Untested | Yes | #verify | Phone side unfinished |
+
+**Not possible for now:** Surface Duo 2 (great otherwise, but monitor output isn't enabled yet), Xiaomi Mi 10 and OnePlus 6/6T (USB 2.0), and phones that only have Android ROMs.
+
+**Two ways to use this**
+- **One phone for everything:** OnePlus 8 Pro.
+- **Fastest first demo of our shell:** Galaxy S21 FE. It already runs Arch, KWin and Plasma Mobile with a desktop on the monitor. It can't make calls.
+
+**Work left on our side:** build our patched KWin and SHIFT shell for the phone's system. The OnePlus 8 Pro image is Alpine-based, so we either build for Alpine or put Arch on top of its kernel (#verify, untested).
+
+**Sources:** [OnePlus 8 Pro](https://github.com/darknagel/oneplus-instantnoodlep-nura-unofficial) ([monitor notes](https://github.com/darknagel/oneplus-instantnoodlep-nura-unofficial/blob/HEAD/docs/displayport.md)), [Galaxy S21 FE](https://github.com/RaikaShinohara/alarm-r9qb2), [RedMagic 11 Pro](https://github.com/Reixo0/nx809j-mainline), [OnePlus 7 Pro](https://github.com/emilyastranova/guacamole_nura) ([Arch kit](https://github.com/jboptical/guacamole-linux-kit)), [LG G8x](https://github.com/gauravsuman007/nura-g8x), [Galaxy S22](https://github.com/Felipe00100/S22-SM-S901E-Linux-), [Surface Duo 2](https://github.com/Andy1210/OpenDuo), [Mi 10](https://github.com/miercolesvd/mi10-arch-linux)
+
 ## Shortlist for the prebuilt port (D29, researched 2026-12-23)
 
 **Rule:** it must run *our* shell (KWin), using community work that already exists, with open or closed parts. Must be easy to buy. Everything below comes from the projects' own pages and user reports, not from our tests.
 
-| | **Fairphone 5** (recommended) | **OnePlus 9 Pro** (runner-up) | OnePlus 7T Pro |
+| | **Fairphone 5** (first pick at the time) | **OnePlus 9 Pro** (runner-up) | OnePlus 7T Pro |
 |---|---|---|---|
 | Chip | QCM6490, same family as our own device | Snapdragon 888, faster | Snapdragon 855+ |
 | Kernel support | In mainline, plus an active community kernel | About 160 extra patches on Linux 7.3 | Extra patches on Linux 6.16 |
@@ -31,7 +61,7 @@ Which device could I buy to test this OS on real hardware before my own exists? 
 | Arch Linux | One developer runs Arch on it #verify where the packages are | **Arch Linux ARM port exists** | No |
 | Used price seen | About €490–530 (EU shops) | About $280–400 (US shops) | Not checked |
 
-### Recommendation
+### Recommendation (first pass, replaced above)
 **Fairphone 5.** Work on it carries over to our own device (same chip family), it has the broadest support, and it has a real installer. It's discontinued since January 2026, so buy used or refurbished.
 
 **OnePlus 9 Pro** if price or Arch matters most. It has the best *proven* monitor output, but the port is young, depends on one or two people, and was tested on very few phones. Buy model LE2123 (global) and avoid the T-Mobile LE2127 unless the seller proves the bootloader is unlocked #verify.

@@ -204,3 +204,4 @@ Fold the click fix into the SHIFT patch before sending the email. Waydroid (07).
 - Fairphone 5: same chip family as my own device, calls now work, has an installer. Monitor output still needs a recent user report.
 - OnePlus 9 Pro: has an Arch Linux ARM port and proven monitor output, but the port is weeks old.
 - The TANYANG X1 is ruled out for this: USB 2.0 and no Linux port. Details: [[Existing Device Options]].
+- **Second pass, same day:** the first pick changed to the **OnePlus 8 Pro** (calls, monitor and a ready image all reported working). The Galaxy S21 FE is the quickest demo: Arch and Plasma Mobile already run on it, but no calls.
