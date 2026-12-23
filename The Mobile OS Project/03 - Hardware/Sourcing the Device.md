@@ -114,6 +114,9 @@ D12's "no ODM for now" stands unless one passes.
 - [PulsePhone](https://www.pcbway.com/project/sponsor/PulsePhone_ea2dc2c7.html): one student, KiCad + JLCPCB, moving the compute module to a swappable board
 - [Librem 5 dev kit](https://www.kicad.org/made-with-kicad/librem-5-dev-kit/): a real phone's development board, in KiCad
 
+> [!note] Update 2026-12-23 — see [[Decisions]]
+> No purchases yet (D28), so proposal 1 is on hold. An ODM phone no longer needs mainline, but it needs existing community work (D29). For the TANYANG X1, the community work found so far is for Xiaomi's phone with the same chip, not for the X1 itself.
+
 ## Proposals, need a decision
 
 1. **First purchase (roadmap step 5): a Tachyon instead of the Quasar.** Cheaper, available sooner, and it has a modem. Rubik Pi 3 if the modem can wait.

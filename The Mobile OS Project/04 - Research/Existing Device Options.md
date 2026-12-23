@@ -9,6 +9,8 @@ status: active
 Which device could I buy to test this OS on real hardware before my own exists? Checked 2026-12-22.
 
 > [!note] Research, not a decision
+> **Update 2026-12-23 (D29):** porting to one prebuilt device is now a goal. It needs existing community work, not mainline support, so the mainline-only scan below is too narrow and should be widened. No purchase yet (D28).
+>
 > D1 stands: the roadmap is my own device, not ports ([[Decisions]]). This looks at **one** existing device as a test bench. Nothing here is a plan to buy (D7).
 
 ## What it needs

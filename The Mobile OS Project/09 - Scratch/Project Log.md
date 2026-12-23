@@ -154,3 +154,14 @@ Proposed light tests: see the chat on 2026-12-21. Waiting for a pick.
 
 ### Next
 Heavy tests when the laptop is free: Arch Linux ARM in QEMU (05), Waydroid (07).
+
+## 2026-12-23: decisions, and experiment 05 boots
+
+### What happened
+- **Decisions:** dragging between screens stays (D27), no purchases yet (D28), and the OS should also run on at least one prebuilt device that the community has already done some work on (D29). My own device still stands.
+- **Experiment 05, first pass:** Arch Linux ARM runs in QEMU with a phone screen and a monitor, each at its own resolution, showing different parts of one test picture. 9 of 9 checks pass. Boots in about a minute.
+- KWin and Plasma Mobile for ARM are the same version as on the laptop (6.8.4). Binder is in the kernel, so Waydroid (07) needs no custom kernel. `sched_ext` isn't, so 09 will need one.
+- Gotcha: in a window, QEMU reports the window's size as the screen size, so the shell has to set the phone's size itself.
+
+### Next
+Install Plasma Mobile and our SHIFT patches in the VM, then repeat the 03/04 checks on ARM. Widen the device search in [[Existing Device Options]] to phones with community ports (D29).

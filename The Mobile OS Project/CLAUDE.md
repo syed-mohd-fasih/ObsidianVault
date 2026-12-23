@@ -15,7 +15,7 @@ A phone whose core is a **desktop-class Linux machine**. The mobile UI is just a
 
 ## Locked decisions (as of 2026-12-20)
 
-1. **My own device, not ports.** No trying to support every phone on the market. One hardware definition: one kernel config, one device tree.
+1. **My own device, not ports.** No trying to support every phone on the market. One hardware definition: one kernel config, one device tree. **Exception (D29):** also port to at least one prebuilt device the community has already done some work on; mainline isn't required there.
 2. **Service-swappable, not hot-swappable.** Power off, a few screws and connectors, swap the part. Not Project Ara. Swappable parts:
    - Compute module (SoC + RAM): the main upgrade path, Framework-mainboard style
    - Modem: small daughterboard (FPC/board-to-board, screwed down) preferred over a full M.2 card for space; M.2 still an option to evaluate
@@ -32,7 +32,7 @@ A phone whose core is a **desktop-class Linux machine**. The mobile UI is just a
    - Hardware: virtual chassis in FreeCAD using real STEP models of parts; KiCad later for boards.
    - Then real hardware in this order: one compute module on a dev setup → custom carrier board.
 8. **Android apps supported, in a container.** Waydroid as the starting point, on our own kernel (binder enabled); Android is never the base system. First versions crude. Requires a GPU with a mainline Mesa driver for hardware rendering.
-9. **Phone first.** Android-like aggressive power management by default; full performance only when docked or explicitly toggled. The phone screen runs phone-suitable apps; moving an app between screens is an explicit action. One shared input seat.
+9. **Phone first.** Android-like aggressive power management by default; full performance only when docked or explicitly toggled. The phone screen runs phone-suitable apps; apps move between screens by shortcut or by dragging (D27). One shared input seat.
 10. **Wireless is non-negotiable.** Modem, Wi-Fi and Bluetooth (main audio path) must have solid mainline support.
 
 ## Honest limits to keep in view

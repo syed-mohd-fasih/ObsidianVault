@@ -20,7 +20,7 @@ The device is **a phone first** (D25). Desktop power and desktop apps are unlock
 ## App suitability (D21)
 - The phone screen shows phone-suitable apps by default. Terminals, IDEs and large desktop apps live on the desktop screen.
 - **Reuse idea:** Phosh already filters its app grid with a `.desktop` file key (`X-Purism-FormFactor`) that marks apps as mobile-friendly. #verify current key name. That's a ready-made way to tag apps.
-- Moving an app between screens is an **explicit action** ("Move to other screen"), not drag and drop.
+- Apps move between screens with the "Move to other screen" action or by dragging (D27, amends D21).
 
 > [!question] Later
 > - Can the user still force a desktop app onto the phone screen (an override)?

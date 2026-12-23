@@ -13,6 +13,28 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 
 ---
 
+## 2026-12-23: Glue first, and one prebuilt device
+
+### D27. Dragging windows between screens stays (amends D21)
+- **Decision:** Windows can be dragged between the phone screen and the monitor, alongside the "Move to other screen" shortcut.
+- **Why:** This stage is glue, not polish: get the pieces to stick together before welding them in.
+- **Replaces:** The "not drag and drop" part of D21.
+
+### D28. No purchases yet
+- **Decision:** Buy nothing for now: no Tachyon, no Quasar, no ODM sample. **Building my own device still stands** (D1).
+- **Why:** The choice to build my own came partly from excitement and partly from frustration at how hard porting is. The goal holds, but it shouldn't rush a purchase.
+- **Replaces:** Nothing. Puts the first-purchase proposal in [[Sourcing the Device]] on hold.
+
+### D29. Port to at least one prebuilt device (amends D1)
+- **Decision:** Get this OS running on **at least one** prebuilt device, as well as building my own. An ODM phone is still wanted, but the device can change, for example to a Fairphone or OnePlus.
+- **The condition:** the community must already have done *some* work on that device. No building drivers, ports or glue from scratch. Mainline support is **not** required, and neither is fully open source.
+- **Why:** To see it run on real hardware. My own device will be easier in one way, since I'll know what sits where, but it's much further off.
+- **Limits:** this is for the prebuilt device only. My own device keeps mainline and no vendor kernel (D5, D12, D14).
+- **Replaces:** "No ports" in D1, for this one case. Also D12's ODM rejection, if an ODM phone meets the condition.
+- **Open:** which device. See [[Existing Device Options]].
+
+---
+
 ## 2026-12-21: First lab results
 
 ### D26. Compositor base: KWin + Plasma Mobile/SHIFT (resolves D16, applies D18)
@@ -50,6 +72,7 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 - **Why:** Desktop apps on a 6" touch screen are often unusable. An explicit move is predictable.
 - **Note:** this revives the earlier idea of "application filtering by environment" ([[Five Year Roadmap]] stage 4).
 - **Update 2026-12-22 (my decision):** the phone/desktop app split is **dropped for now**. Both shells list all apps. The rest of D21 stands.
+- **Update 2026-12-23:** dragging between screens is allowed (D27).
 
 ### D22. Modem, Wi-Fi and Bluetooth must be properly supported, no compromises
 - **Decision:** Cellular, Wi-Fi and Bluetooth are **must-haves with solid mainline support**. Bluetooth audio is first-class (primary audio use). Part support outranks form factor (M.2 vs daughterboard vs soldered) when choosing.
