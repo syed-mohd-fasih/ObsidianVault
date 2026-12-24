@@ -97,6 +97,8 @@ An ODM sells finished phones that you can brand. Two were checked, from their ow
 
 **Kept open (mine, 2026-12-24):** not for the X1, but as a possible maker of a custom device later. Best fit is probably parts and assembly for my own board (screen, battery, case), not a fully custom phone: a new board means engineering fees, and they would likely work from the chip maker's Android package. Still to find out: do they design their own boards, what do engineering and small prototype runs cost, and do they sell parts separately? #verify
 
+**What to ask a manufacturer for:** [[Ideal Device Spec]], with a part that can be sent as is.
+
 ### Support for the TANYANG's chip outside mainline
 The Dimensity 8300 (MT6897) is also in the POCO X6 Pro / Redmi K70E ("duchamp"), which helps:
 - **Kernel source:** Xiaomi published it for that phone ([branch `bsp-duchamp-u-oss`](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/bsp-duchamp-u-oss)).
