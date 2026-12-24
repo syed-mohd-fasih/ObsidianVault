@@ -24,7 +24,7 @@ The device is **a phone first** (D25). Desktop power and desktop apps are unlock
 
 > [!question] Later
 > - Can the user still force a desktop app onto the phone screen (an override)?
-> - What happens to a desktop-only app when you undock: suspend it, keep it in the background, or move it anyway?
+> - ~~What happens to a desktop-only app when you undock?~~ It moves to the phone and keeps running (D30).
 > - Is the performance toggle a quick setting, automatic on charger, or both?
 
 ## Power side (D25)

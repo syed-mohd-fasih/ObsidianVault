@@ -205,3 +205,20 @@ Fold the click fix into the SHIFT patch before sending the email. Waydroid (07).
 - OnePlus 9 Pro: has an Arch Linux ARM port and proven monitor output, but the port is weeks old.
 - The TANYANG X1 is ruled out for this: USB 2.0 and no Linux port. Details: [[Existing Device Options]].
 - **Second pass, same day:** the first pick changed to the **OnePlus 8 Pro** (calls, monitor and a ready image all reported working). The Galaxy S21 FE is the quickest demo: Arch and Plasma Mobile already run on it, but no calls.
+
+## 2026-12-24: "Desktop or Phone?" question per monitor (unfinished)
+
+### What happened
+- Built the question from D6/D9. A new monitor asks on both screens. Landscape suggests Desktop, portrait suggests Phone, and my choice wins and is remembered per monitor. A "Screen Mode" quick setting is written but not tested.
+- **Works in tests:** the question, the suggestion, a real click on Phone, the open app changing style, asking again, "Not now".
+- **Bug in SHIFT, fixed:** the home screen wasn't restored after a restart. Held over four restarts.
+- **Second SHIFT bug, fix not built or tested:** its bars call `maximize()`, which Plasma 6.8 removed. Probably why the monitor's first phone bars come out sideways.
+- TYGEEK answered: the X1 has no video output. See [[Sourcing the Device]].
+- Waydroid is installed in the virtual device but never started. microG is downloaded.
+- Decided: unplugging moves every app to the phone (D30). I'll keep looking for an affordable phone; until then, work continues in the virtual device.
+
+### Next
+1. Rebuild SHIFT with the bar fix (branch `lab/screen-mode-chooser`), then `deploy.sh`.
+2. Run `chooser-test.py` (remembering, rotation and restart parts haven't run yet), then the 16 checks in `shell-test.py`.
+3. Commit the lab and SHIFT once they pass. Put the home screen fix on its own branch, `lab/fix-homescreen-restore`: the SHIFT email draft already names it.
+4. Then Waydroid (07).

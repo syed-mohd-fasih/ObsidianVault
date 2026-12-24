@@ -13,6 +13,15 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 
 ---
 
+## 2026-12-24: Unplugging
+
+### D30. Unplugging the monitor moves every app to the phone
+- **Decision:** When the monitor is unplugged, all its apps move to the phone screen and keep running, including desktop-only ones like an IDE. Nothing is closed, paused or hidden.
+- **Why:** Simple and predictable, and nothing gets lost. It's also what the shell already does.
+- **Replaces:** The open question in [[Device Modes]] about desktop-only apps when undocking. D21 still decides what the phone shows by default.
+
+---
+
 ## 2026-12-23: Glue first, and one prebuilt device
 
 ### D27. Dragging windows between screens stays (amends D21)

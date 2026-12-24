@@ -89,6 +89,14 @@ An ODM sells finished phones that you can brand. Two were checked, from their ow
 
 **Preference (mine, 2026-12-22):** TYGEEK first, with a ready-made phone, mainly the **TANYANG X1**. HiGS LAB is the backup. Message drafts for both are ready to send (kept outside the vault).
 
+**TYGEEK's answer (2026-12-24, by email):**
+- **The X1 can't output video.** USB 2.0, no DisplayPort Alt Mode, confirmed. That rules it out for us, because docking is the core idea.
+- They don't know yet if another model has USB 3 with DisplayPort.
+- Their engineers still have to check: bootloader unlocking, kernel source, drivers, recovery tools, Kuwait bands and VoLTE.
+- They asked if video output is an absolute requirement. **Not answered yet.**
+
+**Kept open (mine, 2026-12-24):** not for the X1, but as a possible maker of a custom device later. Best fit is probably parts and assembly for my own board (screen, battery, case), not a fully custom phone: a new board means engineering fees, and they would likely work from the chip maker's Android package. Still to find out: do they design their own boards, what do engineering and small prototype runs cost, and do they sell parts separately? #verify
+
 ### Support for the TANYANG's chip outside mainline
 The Dimensity 8300 (MT6897) is also in the POCO X6 Pro / Redmi K70E ("duchamp"), which helps:
 - **Kernel source:** Xiaomi published it for that phone ([branch `bsp-duchamp-u-oss`](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/bsp-duchamp-u-oss)).

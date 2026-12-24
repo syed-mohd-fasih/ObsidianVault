@@ -4,6 +4,21 @@
 
 # Original Vision
 
+## Where it came from (my words, 2026-12-24)
+
+> - "My POCO M3 ded, wut do i do?"
+> - "Why different OSes for the same device -> ah, different builds, devices made differently -> if same device why different hardware??"
+> - "tsk why cant be mobile devices be the same as desktops/laptops?"
+> - "why is every vendor making a custom device + custom software? what if i dont wanna choose theirs? like me switching windows and linux on desktop"
+> - "im too lazy to open my laptop, i wish i could do it from my phone"
+> - "oh! project ARA was a thing!?" · "huh, postmarketos.. interesting" · "o0o0oh samsung DeX, kewl"
+> - "Idea... what if a smoosh together all the above?"
+
+**Who it's for, in order:**
+1. **Me.** I'm the only user until the OS and device are polished enough that there are close to no everyday roadblocks.
+2. **Shown online** as a project.
+3. **Maybe others:** if the community picks it up, have a batch made and sell it at a small markup. Not a goal yet, and it brings certification, warranty and returns.
+
 ## The original problem
 
 The idea began with a simple question:
