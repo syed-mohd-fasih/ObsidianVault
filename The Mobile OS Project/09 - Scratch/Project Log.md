@@ -247,6 +247,10 @@ Worked directly on the laptop with `09-fenrir-look/try.sh`, no virtual device. W
 - **Bars:** every screen keeps its own top bar and bottom bar. Maximised apps stop between the top bar and the dock.
 - **Look, from the design (D31):** two wallpapers (upright and wide), fonts, top bar, floating dock, start menu, quick settings and terminal colours.
 - **Dock:** an open pinned app shows once, with a line under it. Pin and remove from the start menu's right-click menu. Dragging to the dock stays phone-only, on purpose.
+- **Icons:** the design's line icons in the bars, dock and quick settings. Apps keep their own icons.
+- **Corners:** a quick settings tile that is on has its top left corner cut at 45°. First control to get it.
+- **Left-edge menu:** now has a small visible handle and opens only there, not along the whole edge.
+- **Lock screen:** big clock on both. The phone has "swipe up" and a number pad, the desktop a password field.
 - KDE apps were blue instead of violet because the platform theme name has to be lowercase `kde`.
 
 ### What I learned
@@ -257,3 +261,9 @@ Worked directly on the laptop with `09-fenrir-look/try.sh`, no virtual device. W
 ### Not checked yet
 - The fix for the crash on replug, and tonight's changes in the virtual device.
 - The replug test, the chooser test and the 16 older checks.
+- The left-edge menu when open, and unlocking with the new number pad.
+
+### Next
+1. Build tonight's changes for the virtual device, then run the replug test, the chooser test and the 16 checks.
+2. Everything is committed locally as work in progress. Split the home screen fix onto `lab/fix-homescreen-restore`, then update the SHIFT email draft.
+3. Look: a simple boot screen, then the small leftovers (the "Dynamic Tiling" tile says On when it's off).
