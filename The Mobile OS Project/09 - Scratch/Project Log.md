@@ -266,4 +266,10 @@ Worked directly on the laptop with `09-fenrir-look/try.sh`, no virtual device. W
 ### Next
 1. Build tonight's changes for the virtual device, then run the replug test, the chooser test and the 16 checks.
 2. Everything is committed locally as work in progress. Split the home screen fix onto `lab/fix-homescreen-restore`, then update the SHIFT email draft.
-3. Look: a simple boot screen, then the small leftovers (the "Dynamic Tiling" tile says On when it's off).
+3. **Bug: unlocking takes two tries.** Enter, or the enter button on screen, has to be pressed twice. Possible cause, not checked: the password is sent before the login check is ready for it.
+4. **Review and clean up the code**, so a small change is quick:
+   - Each setting in one place. Colours and sizes are partly in `Fenrir.qml`, partly spread over the shell and the lab scripts.
+   - See changes to the look without a full rebuild and restart.
+   - One command to build, install and restart, so no step gets forgotten.
+   - Fix the one-screen assumptions everywhere at once, not one bug at a time.
+5. Look: a simple boot screen, then the small leftovers (the "Dynamic Tiling" tile says On when it's off).
