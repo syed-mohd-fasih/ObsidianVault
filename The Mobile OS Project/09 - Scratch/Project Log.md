@@ -237,3 +237,23 @@ Fold the click fix into the SHIFT patch before sending the email. Waydroid (07).
 1. Fix the crash and the missing bars, rebuild, then run the replug test, the chooser test and the 16 checks.
 2. Commit the lab and SHIFT once they pass.
 3. Go on with the look, one piece at a time. See [[Interface Design]].
+
+## 2026-12-26 (night): the shell starts to look like FenrirOS
+
+Worked directly on the laptop with `09-fenrir-look/try.sh`, no virtual device. WL-0 is the phone, WL-1 the desktop.
+
+### What happened
+- **Each screen now minds its own business.** Closing the phone's app drawer used to open the desktop's start menu, and the desktop's top bar opened the phone's quick settings. Home button, start menu, quick settings and bars now stay on their own screen.
+- **Bars:** every screen keeps its own top bar and bottom bar. Maximised apps stop between the top bar and the dock.
+- **Look, from the design (D31):** two wallpapers (upright and wide), fonts, top bar, floating dock, start menu, quick settings and terminal colours.
+- **Dock:** an open pinned app shows once, with a line under it. Pin and remove from the start menu's right-click menu. Dragging to the dock stays phone-only, on purpose.
+- KDE apps were blue instead of violet because the platform theme name has to be lowercase `kde`.
+
+### What I learned
+- **SHIFT assumes one screen in many places.** In QML, `Screen.name` inside something that isn't visible (a `Connections` or a shortcut) gives the *main* screen, not the one it sits on. Ask the visible root item instead: `root.Screen.name`.
+- Windows declared inside a panel or home screen open on the main screen unless they're bound to another one.
+- Closing the test windows left helper programs running. The start script now stops them.
+
+### Not checked yet
+- The fix for the crash on replug, and tonight's changes in the virtual device.
+- The replug test, the chooser test and the 16 older checks.
