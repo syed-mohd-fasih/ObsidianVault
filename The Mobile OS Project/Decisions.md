@@ -13,6 +13,15 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 
 ---
 
+## 2026-12-25: The design
+
+### D31. The FenrirOS design is the visual target, applied step by step
+- **Decision:** The look comes from my [FenrirOS mockup](https://claude.ai/artifact/NM4PeKZBfTah5ZnHV4LP4L), one piece at a time. Small corners and 45° cuts are done one control at a time, and so are icons. The boot screen stays simple for now.
+- **Our own decisions win** where the mockup differs on windows, workspaces and control: unplugging moves apps to the phone (D30) instead of parking them, one session runs across both screens, and input stays as it is.
+- **Why:** Functional first. What fits where is in [[Interface Design]].
+
+---
+
 ## 2026-12-24: Unplugging
 
 ### D30. Unplugging the monitor moves every app to the phone

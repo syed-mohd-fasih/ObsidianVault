@@ -222,3 +222,18 @@ Fold the click fix into the SHIFT patch before sending the email. Waydroid (07).
 2. Run `chooser-test.py` (remembering, rotation and restart parts haven't run yet), then the 16 checks in `shell-test.py`.
 3. Commit the lab and SHIFT once they pass. Put the home screen fix on its own branch, `lab/fix-homescreen-restore`: the SHIFT email draft already names it.
 4. Then Waydroid (07).
+
+## 2026-12-25 and 26: Crash on replug, and the first FenrirOS look
+
+### What happened
+- **Fixed, seen working:** the phone's bottom buttons were cut off whenever desktop mode was on for any screen.
+- **Not fixed: replugging a monitor set to Phone can crash the shell.** The top bar sets its height and position again while its screen is gone, and saving that crashes. My first fix (waiting for the screen) didn't help. Next fix: the bars skip that step when they have no screen.
+- **Also open:** after a replug, the monitor's phone bars don't come back.
+- The 16 older checks haven't been run on this build. Nothing in the lab or SHIFT is committed.
+- **First FenrirOS look** (D31): colours, wallpaper and fonts. It's in the lab, `09-fenrir-look`, and runs directly on the laptop with `./try.sh`, much faster than the virtual device.
+- In a window, the virtual device's phone screen takes the window's size. Fix: `kscreen-doctor output.Virtual-1.addCustomMode.540.900.60000.full`, then pick mode 536x900.
+
+### Next
+1. Fix the crash and the missing bars, rebuild, then run the replug test, the chooser test and the 16 checks.
+2. Commit the lab and SHIFT once they pass.
+3. Go on with the look, one piece at a time. See [[Interface Design]].
