@@ -338,3 +338,25 @@ Lab commits `e15b539` to `c35a204`. Ten groups of checks, all passing in about a
 2. SHIFT: build the three fixes and try the replug crash on the laptop.
 3. Decide: Quickshell or SHIFT as the main direction.
 4. Needs a phone: mobile data, calls, texts, automatic rotation.
+
+### Late afternoon: Android apps run, and the phone gets a back gesture
+Lab commits `e848ab4` to `900e77d`. Eleven groups of checks, all passing.
+
+- **Android apps work inside our shell** (Waydroid on the laptop, lab `07-waydroid`). Each app fills the phone screen and has its own name, icon and card. Android notifications reach our shell. Tested with F-Droid, installed from an APK. Details: [[Android Apps]].
+- **Back gesture:** swipe in from either side of the phone, for every app and for the shell's own panels. Many desktop apps ignore "back".
+- **The two wolf wallpapers are back**, upright and wide, also on the lock screen. I noticed they were missing.
+- **Tried by hand:** unlocking with my real password works, and so does the brightness slider.
+- **Trails behind a dragged app:** seen by me, not reproduced in tests. The whole screen now redraws while an app moves, which is a guess.
+- **No more wallet prompts** in the test window.
+- **Quickshell code cleaned up**, same behaviour.
+- **SHIFT cleanup** on its own branch, `lab/cleanup`: no more "Desktop or Phone?" prompt (D32), one check instead of 69 copies, leftovers removed. **Not built or run.** The branch also has this morning's three fixes.
+- Experiments 02 to 04 now have the lock screen protection too, not run yet.
+
+### Todo
+1. **Android on both screens:** full screen on the phone and floating on the monitor. Waydroid has one setting for all of Android.
+2. **Keyboard in Android apps:** they open Android's own. Ours needs a bridge.
+3. **Idea, later:** a setting for which apps the phone lists: only Android apps, phone-friendly apps, or everything (fits D21).
+4. SHIFT: build `lab/cleanup` and try the replug crash on the laptop. No date.
+5. Decide: Quickshell or SHIFT as the main direction.
+6. Find a device to run this on: [[Existing Device Options]].
+7. I create the GitHub repos for the lab and the SHIFT fork.
