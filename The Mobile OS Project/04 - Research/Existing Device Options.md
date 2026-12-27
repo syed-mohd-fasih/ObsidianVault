@@ -25,10 +25,27 @@ Which device could I buy to test this OS on real hardware before my own exists? 
 | OnePlus 8 Pro | [Amazon.ae, listed as IN2023](https://www.amazon.ae/OnePlus-Ultramarine-IN2023-Amazon-Exclusive/dp/B0876LF87F) | Used, about 807 AED (67 KD) | Stock and shipping to Kuwait #verify |
 | | [OpenSooq Kuwait](https://kw.opensooq.com/en/mobile-phones-tablets/mobile-phones/oneplus/oneplus-8-pro) | One at 80 KD, 256 GB green | May be gone, model unknown #verify |
 | | [FoneZone UAE](https://www.fonezone.ae/products/oneplus-8-pro-128gb-8gb-ram-onyx-black) | 1,209 AED (100 KD), in stock | [Lists delivery only within the UAE](https://www.fonezone.ae/policies/shipping-policy), model not stated |
+| | [OLX Pakistan](https://www.olx.com.pk/mobile-phones_c1453/q-oneplus-8-pro-non-pta), through a friend | Non-PTA, 12/256 GB: mostly Rs 40,000–60,000 (about 44–66 KD) | Private sellers, model unknown |
+| | [Starcity, Pakistan](https://starcity.pk/product/one-plus-8-pro-256gb-storage-12gb-ram/) | PTA approved, used: about Rs 88,000 (96 KD) | Model and stock #verify |
+| Fairphone 5 | eBay, used, 8/256 GB: [one](https://www.ebay.com/itm/820379610317), [another](https://www.ebay.com/itm/820515980603) | $436 and $490 (134 and 150 KD) | Stock and shipping to Kuwait #verify. Sold out at Back Market and refurbed (I checked), Fairphone's own shop and Revendo |
 | Radxa Dragon Q6A (open board) | [Radxa](https://radxa.com/products/dragon/q6a/) | [From $59.50](https://x.com/RadxaComputer/status/1982783046425157818) at launch (18 KD), 4 GB | No modem. HDMI for the monitor; no phone-sized touchscreen proven to work yet |
 | Particle Tachyon (board, 5G) | [Particle](https://store.particle.io/products/tachyon-5g-single-board-computer-high-capacity-9300mah-li-ion-battery) | $424 with battery (130 KD) | Needs a screen |
 
 **OnePlus 8 Pro:** the [port](https://github.com/darknagel/oneplus-instantnoodlep-nura-unofficial) is tested on the IN2023 only. Ask the seller for a photo of the model number and proof that the bootloader unlocks. Its images up to v2026.11.10 overcharge the battery: use v2026.11.15 or newer.
+
+**Best route now: Pakistan.** A friend can bring or send one. Non-PTA phones are cheaper because Pakistani networks block them, which doesn't matter in Kuwait. Ads far below Rs 40,000 are suspicious.
+
+**Not this one:** a [Daraz listing](https://www.daraz.pk/products/8-8gb-128gb-i434672502-s2088087301.html) at Rs 60,000 is the plain OnePlus **8**, not the 8 Pro.
+
+**Check before paying:**
+- [ ] **Settings > About phone** says **IN2023**. IN2020 is China, IN2021 India, IN2025 North America: not tested with the port.
+- [ ] **OEM unlocking** in Developer options can be switched on.
+- [ ] Google and OnePlus accounts are signed out.
+- [ ] The IMEI from `*#06#` matches the box, was never changed ("patched"), and isn't reported stolen.
+- [ ] No green tint or lines on the screen. Touch, charging, SIM and cameras work.
+- [ ] If possible, a monitor works through a USB-C to HDMI adapter.
+
+**Fairphone 5:** discontinued, and two to three times the price of a OnePlus from Pakistan. Still no recent report of a monitor working on it.
 
 ### My POCO M3 (free, phone side only)
 - **State:** it worked, but after turning off it wouldn't start until the battery ran flat. Reflashing global MIUI through the test points helped only some of the time. Put away since, still to be found.
@@ -37,7 +54,8 @@ Which device could I buy to test this OS on real hardware before my own exists? 
 - **No monitor:** the chip has no video output over USB-C.
 - **Estimate for our shell on its screen with touch:** one long day or two evenings, with 15 to 40 restarts. Only holds if it restarts reliably.
 - [ ] Find it, charge it, see if it starts. Don't reflash yet.
-- [ ] Check whether the bootloader is unlocked, and copy off anything worth keeping.
+- [x] Bootloader: already unlocked, after a week of waiting back then.
+- [ ] Copy off anything worth keeping.
 - [ ] Turn it off and on five times. If that fails, get a repair price for the power chip first.
 
 ## What our OS can run on, ignoring price (2026-12-23, second pass)
