@@ -273,3 +273,34 @@ Worked directly on the laptop with `09-fenrir-look/try.sh`, no virtual device. W
    - One command to build, install and restart, so no step gets forgotten.
    - Fix the one-screen assumptions everywhere at once, not one bug at a time.
 5. Look: a simple boot screen, then the small leftovers (the "Dynamic Tiling" tile says On when it's off).
+
+## 2026-12-27: Replug still fails in SHIFT, and our own shell with Quickshell works
+
+### Virtual device, build with last night's changes
+- **Replug test failed:** one crash caused all 9 failures. The monitor came back without its top bar and dock, then the shell crashed. It happened in Phone and Desktop mode.
+- Desktop/phone prompt: 21 of 22. The one failure was probably a slow start.
+- Older checks: 12 passed, 5 failed, all from the replug problem.
+
+### Three SHIFT fixes, written but not built or tested
+- **Crash guard:** it remembered that a panel has a screen and never noticed when the screen went away. Now it checks each time. This may not be the whole cause.
+- **Missing bars:** we counted saved bars, not visible ones. Hidden bars are now made again.
+- **Double enter:** the first enter was dropped while the password system was still starting. Now it waits and sends the password by itself.
+
+### Trial: our own shell (lab, `11-quickshell`)
+- **Why:** code we understand, full control over the look, and no fighting with SHIFT and KDE updates. KWin keeps managing the windows.
+- **It works.** Phone: home screen, app drawer, quick settings, swipes, recent apps. Desktop: top bar, dock, start menu. New monitors ask "Desktop or Phone?" and the answer is remembered.
+- **Replug: 8 rounds and 4 very quick ones, no crash.** The same kind of test breaks SHIFT.
+- About 1,100 lines. The shell uses 155 MB (183 with a monitor), SHIFT's 314 (351). Ours does less so far, and the two weren't measured in exactly the same way.
+- Saving a file updates the running shell. All checks take about half a minute, against about 40 minutes in the virtual device.
+- KWin gives us the window list through KDE's own module. It doesn't offer Quickshell's lock screen or window previews.
+- **Not decided yet:** SHIFT stays an option (D26 unchanged).
+
+### Not checked yet
+- A real cable, a real touchscreen, and ARM.
+- The on-screen keyboard runs but doesn't appear when a text field is tapped.
+
+### Next
+1. Quickshell: on-screen keyboard, smoother animations, then the lock screen.
+2. SHIFT: build the three fixes and run the replug check on the laptop first.
+3. Decide: Quickshell or SHIFT as the main direction.
+4. On hold until the SHIFT fixes pass: splitting off the home screen fix, and the SHIFT email draft.
