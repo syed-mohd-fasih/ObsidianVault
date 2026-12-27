@@ -13,6 +13,33 @@ Which device could I buy to test this OS on real hardware before my own exists? 
 >
 > D1 stands: the roadmap is my own device, not ports ([[Decisions]]). This looks at **one** existing device as a test bench. Nothing here is a plan to buy (D7).
 
+## Where to get one (2026-12-27)
+
+> [!note] Research, no purchase (D28)
+> Prices are from search results and shop pages, not confirmed with sellers. KD amounts are rounded.
+
+**Order I'd try:** my own POCO M3 if it restarts reliably, then a borrowed or cheap iPhone XR once its graphics are confirmed. For phone plus monitor: a used **OnePlus 8 Pro (IN2023)**.
+
+| Device | Where | Price | Catch |
+|---|---|---|---|
+| OnePlus 8 Pro | [Amazon.ae, listed as IN2023](https://www.amazon.ae/OnePlus-Ultramarine-IN2023-Amazon-Exclusive/dp/B0876LF87F) | Used, about 807 AED (67 KD) | Stock and shipping to Kuwait #verify |
+| | [OpenSooq Kuwait](https://kw.opensooq.com/en/mobile-phones-tablets/mobile-phones/oneplus/oneplus-8-pro) | One at 80 KD, 256 GB green | May be gone, model unknown #verify |
+| | [FoneZone UAE](https://www.fonezone.ae/products/oneplus-8-pro-128gb-8gb-ram-onyx-black) | 1,209 AED (100 KD), in stock | [Lists delivery only within the UAE](https://www.fonezone.ae/policies/shipping-policy), model not stated |
+| Radxa Dragon Q6A (open board) | [Radxa](https://radxa.com/products/dragon/q6a/) | [From $59.50](https://x.com/RadxaComputer/status/1982783046425157818) at launch (18 KD), 4 GB | No modem. HDMI for the monitor; no phone-sized touchscreen proven to work yet |
+| Particle Tachyon (board, 5G) | [Particle](https://store.particle.io/products/tachyon-5g-single-board-computer-high-capacity-9300mah-li-ion-battery) | $424 with battery (130 KD) | Needs a screen |
+
+**OnePlus 8 Pro:** the [port](https://github.com/darknagel/oneplus-instantnoodlep-nura-unofficial) is tested on the IN2023 only. Ask the seller for a photo of the model number and proof that the bootloader unlocks. Its images up to v2026.11.10 overcharge the battery: use v2026.11.15 or newer.
+
+### My POCO M3 (free, phone side only)
+- **State:** it worked, but after turning off it wouldn't start until the battery ran flat. Reflashing global MIUI through the test points helped only some of the time. Put away since, still to be found.
+- **Known fault ("deadboot").** Cause not established: some blame a MIUI update, others fixed it by [replacing the power chip](https://xdaforums.com/t/poco-m3-does-not-turn-on-anymore-solution-fix.4429771/). [Unplugging the battery](https://xdaforums.com/t/guide-poco-m3-deadboot-temporary-fix.4529273/) is the usual workaround. If it's the hardware, Linux won't fix it.
+- **Existing work:** a [Linux server on the POCO M3](https://github.com/hellosifat-dev/poco-m3-linux-server) (one phone, no touch), and its sister, the Redmi 9T, with [screen, touch and graphics working](https://github.com/HJD-Dev365/lime-mainline). There, sound is unfinished and calls aren't started.
+- **No monitor:** the chip has no video output over USB-C.
+- **Estimate for our shell on its screen with touch:** one long day or two evenings, with 15 to 40 restarts. Only holds if it restarts reliably.
+- [ ] Find it, charge it, see if it starts. Don't reflash yet.
+- [ ] Check whether the bootloader is unlocked, and copy off anything worth keeping.
+- [ ] Turn it off and on five times. If that fails, get a repair price for the power chip first.
+
 ## What our OS can run on, ignoring price (2026-12-23, second pass)
 
 > **This replaces the recommendation in the shortlist below.** The first pass missed the OnePlus 8 Pro and Galaxy S21 FE ports. First choice is now the **OnePlus 8 Pro**.
@@ -55,7 +82,7 @@ Status is what each project reports. We have tested none of them.
 | | iPhone XR |
 |---|---|
 | Graphics, touch, Wi-Fi, sound, camera, charging, sleep | [Listed as working](https://orchardlinux.org/devices/iphone-xr/), one listed tester (the maintainer) |
-| Mobile data | [Works](https://github.com/OrchardLinux/orchard/pull/866), with an extra tool |
+| Mobile data | [Reported earlier](https://github.com/OrchardLinux/orchard/pull/866) with an extra tool, but the technical notes list it as missing #verify |
 | Calls | [Not yet](https://github.com/OrchardLinux/packages/pull/135) |
 | Bluetooth audio | Not yet (a must-have for our own device, D22) |
 | USB accessories | [Very new](https://github.com/OrchardLinux/orchard/pull/1048), merged 25 Dec 2026. USB stick and sound tested |
@@ -69,7 +96,14 @@ Status is what each project reports. We have tested none of them.
 
 **Verdict:** a cheap test bench for our **phone side** on real touch and ARM, with a possible monitor demo. Not a replacement for the phones above, which have real video output over USB-C.
 
-**Check before ever buying:** a monitor report on an XR, whether KWin runs on its graphics driver, and which board is needed to start it.
+**Second look, 27 Dec, evening**
+- **Graphics unclear:** the device page lists the GPU as working, the project's [technical notes](https://github.com/OrchardLinux/orchard/blob/main/docs/bring-up/n841.md) list it as missing. Without it our shell would be very slow.
+- **Mobile data on the XR** is an [untested setup](https://github.com/OrchardLinux/packages/pull/135) added on 25 Dec. The tests so far were on an iPhone 8 Plus. No calls.
+- A Linux computer is enough. The technical notes also use a "usbliter8" board; its price, and whether every start needs it, aren't stated.
+- iOS stays, in less space. KWin isn't mentioned on any page I read.
+- Idea: borrow an old XR before buying. It must be signed out of iCloud.
+
+**Check before ever buying:** working graphics, a monitor report on an XR, whether KWin runs on its graphics driver, and which board is needed to start it.
 
 ## Shortlist for the prebuilt port (D29, researched 2026-12-23)
 
@@ -163,7 +197,7 @@ Limits:
 | **Sony Xperia 1 III / 5 III** | SM8350 | Hardware has it (kernel patch notes say "DP out"), **not on** in mainline | Would need our own patch. Modem, audio and camera state #verify |
 | Nothing Phone (1), Motorola Edge 30, Xiaomi 11 Lite 5G NE, Xiaomi 12 Lite | SM7325, same family | **No**, USB 2 only | Good for kernel and power work, not docking |
 | OnePlus 6 | SDM845 | **No**, USB 2 only | Well supported otherwise |
-| POCO M3 | SM6115 | **No**, chip has no DisplayPort output | Ruled out |
+| POCO M3 | SM6115 | **No**, chip has no DisplayPort output | Ruled out for docking. I own one, so it may still serve for the phone side, see above |
 
 ### Gaming handhelds (no modem)
 
