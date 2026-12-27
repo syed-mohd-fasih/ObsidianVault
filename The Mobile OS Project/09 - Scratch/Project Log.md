@@ -310,3 +310,31 @@ Worked directly on the laptop with `09-fenrir-look/try.sh`, no virtual device. W
 - **One test failed once:** the swipe that opens quick settings, while all tests ran at the same time. It then passed four times in a row on its own. Probably load, not proven.
 - **Inputs per screen:** touch and the on-screen keyboard belong to the phone, mouse and keyboard to the desktop. Typing still goes to one place at a time, as decided in D20. The on-screen keyboard doesn't open on a tap yet.
 - **Interest from my lead engineer**, who is planning an Android launcher and suggested looking at iPhones. Findings: [[Existing Device Options]]. Noted only, no purchase.
+
+### Afternoon: the Quickshell shell becomes usable
+Lab commits `e15b539` to `c35a204`. Ten groups of checks, all passing in about a minute, in an invisible session.
+
+- **On-screen keyboard:** opens when a finger taps a text field on the phone, not when the mouse clicks on the monitor. `./run.sh --phone` lets the mouse count as a finger.
+- **Motion:** apps open from their icon, follow the finger, and close back into it.
+- **Live previews** in the phone's recent apps, and above the desktop dock when the mouse rests on an icon. This corrects this morning's note: KWin does offer them, through KDE's own modules.
+- **Lock screen:** our own design on both screens, run by KDE's lock program, so KDE still checks the password. PIN pad on the phone, password field on the desktop. The double enter is fixed here.
+- **Notifications:** one stack per app, kept until dismissed, with buttons and replies. They don't survive a restart of the shell.
+- **On the lock screen, only the app's name and how many** (my choice). The lock screen never receives the text.
+- **Brightness** slider, and a **rotation** tile with sideways layouts for every phone screen.
+
+### Two mistakes in the tests, both fixed
+- **Lock test:** it marked my real session as locked, though the screen never locked. Test sessions no longer reach the system's login service.
+- **Quick settings test:** stray taps turned off the laptop's real Wi-Fi and set Performance mode. Those switches now do nothing in tests, and each full run checks that the laptop's settings didn't change.
+- The older experiments (01 to 05, 08 to 10) don't have the lock protection yet. Don't use the lock screen in those windows.
+
+### Not checked yet
+- Unlocking with a real password, and the brightness slider on a real screen.
+- How smooth it feels with a finger, and what the live previews cost on a phone.
+- Replies with a real chat app.
+- Still open from this morning: a real cable, a real touchscreen, and ARM.
+
+### Next
+1. Clean up the Quickshell code.
+2. SHIFT: build the three fixes and try the replug crash on the laptop.
+3. Decide: Quickshell or SHIFT as the main direction.
+4. Needs a phone: mobile data, calls, texts, automatic rotation.
