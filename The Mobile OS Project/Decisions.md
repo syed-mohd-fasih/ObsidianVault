@@ -13,6 +13,15 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 
 ---
 
+## 2026-12-27: No more prompt
+
+### D32. An external screen is always a desktop (amends D6 and D9)
+- **Decision:** The built-in screen is the phone. Every external screen gets the desktop shell, wide or tall, whatever its orientation. The "Desktop or Mobile?" prompt is gone, and so is the remembered answer per monitor.
+- **Why:** Nobody connects a phone screen as an external monitor. The prompt asked a question with only one sensible answer, and a misclick was remembered.
+- **Replaces:** The display chooser in D6 and all of D9. The rest of D6 stands: one compositor, both shells at once.
+
+---
+
 ## 2026-12-25: The design
 
 ### D31. The FenrirOS design is the visual target, applied step by step
@@ -195,6 +204,8 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 - **Replaces:** The "Android / Linux / other OS" framing in [[Android Positioning]].
 
 ### D6. One compositor, per-output policy
+> **Partly superseded by D32 (2026-12-27):** no prompt and no remembered answer. External screens are always desktops.
+
 - **Decision:** One wlroots compositor (C) with mobile rules on the built-in panel (reusing Phosh components) and full desktop window management on external outputs, both running at once. A new external output asks "Desktop or Mobile?", and the answer is remembered per EDID. See [[Per-Output Compositor]].
 - **Why:** Restarting into a second compositor on dock kills the session. A single global mode can't handle "phone screen *and* monitor" at the same time.
 - **Replaces:** Swapping between mobile and desktop compositors on dock (web chats); the single global MOBILE/DESKTOP state in [[Convergence Model]] and [[Convergence Engine]].
@@ -215,6 +226,8 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 - **Replaces:** Open questions "Android application compatibility?" and "Waydroid or another approach?" in [[Open Questions]].
 
 ### D9. Capability detection refines the display chooser
+> **Superseded by D32 (2026-12-27):** there is no chooser any more.
+
 - **Decision:** The original "capability communication" idea stays as a **refinement** of D6. The compositor reads capabilities (display size, keyboard, pointer, external power) to **suggest** the default answer for the "Desktop or Mobile?" chooser. The user's choice per EDID always wins.
 - **Why:** Keeps the best idea from the earlier vision (no hardcoded "monitor = desktop"), and the per-output model keeps it from becoming a global mode switch.
 - **Replaces:** Refines "desktop mode as a purely emergent state" in [[Original Vision]] and [[Convergence Engine]].

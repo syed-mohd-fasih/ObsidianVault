@@ -26,7 +26,7 @@ A phone whose core is a **desktop-class Linux machine**. The mobile UI is just a
 3. **Compute modules on an existing standard.** Don't invent a module standard. Primary reference: MNT Research's open processor-module ecosystem (MNT Reform / Pocket Reform). My original contribution is the **phone-shaped carrier board + case**, ideally adapted from MNT's open design files.
 4. **Physical envelope.** Huawei Nova 11i footprint as the *preferred* reference (not locked; trade-offs judged case by case): **164.6 × 75.6 mm**, corners rounded as needed. Thickness target **~10–11 mm**, accepted as the cost of a swappable compute module (8.6 mm original is too thin for a module stack). Battery sits beside the board stack, not under it.
 5. **Software.** Mainline desktop Linux, no Android underneath. Telephony, Wi-Fi, cameras via standard daemons (ModemManager/oFono, NetworkManager, libcamera), independent of the UI. Android apps run only as a guest in a container (see 8).
-6. **Compositor.** One Wayland compositor (wlroots, C) with **per-output policy**: mobile shell rules on the built-in panel (reuse Phosh components), full desktop window management on external displays, both running concurrently. Hard problems: moving a live window between outputs, input-seat routing. Display chooser: new external output asks "Desktop or Mobile?", remembers per EDID; built-in panel defaults to mobile. Capability detection (screen size, keyboard, pointer, power) only *suggests* the chooser's default; the user's per-EDID choice wins.
+6. **Compositor.** One Wayland compositor (wlroots, C) with **per-output policy**: mobile shell rules on the built-in panel (reuse Phosh components), full desktop window management on external displays, both running concurrently. Hard problems: moving a live window between outputs, input-seat routing. The built-in panel is always the phone; every external screen is always a desktop, wide or tall, with no prompt (D32).
 7. **Emulate before spending.**
    - Software: QEMU (aarch64 `virt`, multi-head virtio-gpu, oFono `phonesim` for a fake modem) → Renode with a board description matching my spec.
    - Hardware: virtual chassis in FreeCAD using real STEP models of parts; KiCad later for boards.
@@ -51,7 +51,7 @@ A phone whose core is a **desktop-class Linux machine**. The mobile UI is just a
 - WSL2 + external SSD dev environment: obsolete, laptop now runs EndeavourOS (Arch-based, KDE).
 - Starting with postmarketOS/Plasma Mobile contributions: still useful for learning and credibility, no longer the main path.
 - Software-first, modular hardware as a later layer: replaced by the roadmap below (hardware and software in parallel).
-- One global mobile/desktop mode decided by capabilities: replaced by per-output policy; capabilities now only suggest the chooser default.
+- One global mobile/desktop mode decided by capabilities: replaced by per-output policy (D6). The "Desktop or Mobile?" chooser is gone too (D32).
 
 When a note describes one of these as current, add a callout at the top:
 `> [!warning] Superseded (2026-12-20) — see [[Decisions]]` and a one-line reason. Don't rewrite the body.

@@ -85,8 +85,8 @@ potential full OS distribution
 | Mobile shell (Phosh parts)  |  Desktop shell / panel     |
 +---------------------------------------------------------+
 | Per-Output Compositor (wlroots, C, phoc fork)           |
-|   per-output policy + display chooser (EDID memory)     |
-|   capability detection -> chooser default (D9)          |
+|   per-output policy: built-in = phone,                  |
+|   external = desktop, always (D32)                      |
 +---------------------------------------------------------+
 | System services: ModemManager/oFono, NetworkManager,    |
 | libcamera, PipeWire, udev, logind, UPower, iio-sensors  |

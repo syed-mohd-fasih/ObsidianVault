@@ -304,3 +304,9 @@ Worked directly on the laptop with `09-fenrir-look/try.sh`, no virtual device. W
 2. SHIFT: build the three fixes and run the replug check on the laptop first.
 3. Decide: Quickshell or SHIFT as the main direction.
 4. On hold until the SHIFT fixes pass: splitting off the home screen fix, and the SHIFT email draft.
+
+### Later: no more prompt, inputs per screen, and iPhones
+- **The "Desktop or Mobile?" prompt is gone** (D32). External screens are always desktops, wide or tall. Done in the Quickshell shell and tested with a tall 800×1280 monitor. SHIFT still has the prompt.
+- **One test failed once:** the swipe that opens quick settings, while all tests ran at the same time. It then passed four times in a row on its own. Probably load, not proven.
+- **Inputs per screen:** touch and the on-screen keyboard belong to the phone, mouse and keyboard to the desktop. Typing still goes to one place at a time, as decided in D20. The on-screen keyboard doesn't open on a tap yet.
+- **Interest from my lead engineer**, who is planning an Android launcher and suggested looking at iPhones. Findings: [[Existing Device Options]]. Noted only, no purchase.

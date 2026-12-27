@@ -43,6 +43,34 @@ Status is what each project reports. We have tested none of them.
 
 **Sources:** [OnePlus 8 Pro](https://github.com/darknagel/oneplus-instantnoodlep-nura-unofficial) ([monitor notes](https://github.com/darknagel/oneplus-instantnoodlep-nura-unofficial/blob/HEAD/docs/displayport.md)), [Galaxy S21 FE](https://github.com/RaikaShinohara/alarm-r9qb2), [RedMagic 11 Pro](https://github.com/Reixo0/nx809j-mainline), [OnePlus 7 Pro](https://github.com/emilyastranova/guacamole_nura) ([Arch kit](https://github.com/jboptical/guacamole-linux-kit)), [LG G8x](https://github.com/gauravsuman007/nura-g8x), [Galaxy S22](https://github.com/Felipe00100/S22-SM-S901E-Linux-), [Surface Duo 2](https://github.com/Andy1210/OpenDuo), [Mi 10](https://github.com/miercolesvd/mi10-arch-linux)
 
+## iPhone XR with Orchard Linux (2026-12-27)
+
+> [!note] Noted only
+> No purchase planned (D28). Nothing here is tested by us; it all comes from the project's own pages and reports.
+
+[Orchard Linux](https://orchardlinux.org/) puts Linux on iPhones and iPads with A5 to A13 chips, next to iOS. **Omarchy A** is the same project's ready-made desktop, built on Arch Linux ARM. Orchard is the base and installer, and also offers plain Arch, Debian, Fedora and Alpine.
+
+**Why it's interesting:** used iPhone XRs go for about 30–40 KD in Kuwait (my own check, battery likely worn).
+
+| | iPhone XR |
+|---|---|
+| Graphics, touch, Wi-Fi, sound, camera, charging, sleep | [Listed as working](https://orchardlinux.org/devices/iphone-xr/), one listed tester (the maintainer) |
+| Mobile data | [Works](https://github.com/OrchardLinux/orchard/pull/866), with an extra tool |
+| Calls | [Not yet](https://github.com/OrchardLinux/packages/pull/135) |
+| Bluetooth audio | Not yet (a must-have for our own device, D22) |
+| USB accessories | [Very new](https://github.com/OrchardLinux/orchard/pull/1048), merged 25 Dec 2026. USB stick and sound tested |
+| Monitor | **Nobody has reported it on an XR.** Done on an iPad mini 5 with the same chip, see below |
+| Starting Linux | Needs a computer every time. The iPad mini 5 also needed a small USB board ("usbliter8"); the XR probably does too #verify |
+
+**Monitor: the adapter matters**
+- **Apple's Lightning to HDMI adapter: works in iOS, not expected in Linux.** It's a [small computer](https://theapplewiki.com/wiki/Haywire): the phone loads software onto it, then sends compressed video. I found no Linux driver.
+- **Possible route:** Lightning to USB camera adapter + **DisplayLink** dock. One person got [1080p on an iPad mini 5](https://github.com/OrchardLinux/orchard/issues/1021) this way. It was experimental, sometimes failed after a cold start, and used DisplayLink's closed software.
+- Lightning on these reports runs at USB 2.0 speed (about 30 MB/s), and DisplayLink compresses the picture on the processor. Fine for a demo, not for fast video or games.
+
+**Verdict:** a cheap test bench for our **phone side** on real touch and ARM, with a possible monitor demo. Not a replacement for the phones above, which have real video output over USB-C.
+
+**Check before ever buying:** a monitor report on an XR, whether KWin runs on its graphics driver, and which board is needed to start it.
+
 ## Shortlist for the prebuilt port (D29, researched 2026-12-23)
 
 **Rule:** it must run *our* shell (KWin), using community work that already exists, with open or closed parts. Must be easy to buy. Everything below comes from the projects' own pages and user reports, not from our tests.

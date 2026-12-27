@@ -1,6 +1,6 @@
 > [!note] Partly superseded (2026-12-20) — see [[Decisions]]
 > - Experiments 1–4, 8 and 9: **still good** learning steps (now run on EndeavourOS and nested/QEMU, see [[Emulation Plan]]).
-> - Experiments 5–7 and 10 (one global MOBILE/DESKTOP state): **reframed**. Do them **per output**, both at once (D6). A capability struct feeds the chooser default (D9).
+> - Experiments 5–7 and 10 (one global MOBILE/DESKTOP state): **reframed**. Do them **per output**, both at once (D6). No chooser: external screens are always desktops (D32).
 
 # First Experiments
 

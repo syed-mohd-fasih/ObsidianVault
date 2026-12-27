@@ -23,6 +23,6 @@ How much of the [FenrirOS mockup](https://claude.ai/artifact/NM4PeKZBfTah5ZnHV4L
 | All-in-one System settings page | Has to be built | New |
 | Look inside apps | Partly: KDE apps take colours and fonts, others won't match | |
 
-**Missing from the pages I checked:** the "Desktop or Phone?" question, the full app list, the on-screen keyboard, calls, and the light theme.
+**Missing from the pages I checked:** the full app list, the on-screen keyboard, calls, and the light theme.
 
 **Try it:** `./try.sh` in the lab's `09-fenrir-look` runs it directly on the laptop.

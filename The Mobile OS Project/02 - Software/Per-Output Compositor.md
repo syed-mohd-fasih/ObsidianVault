@@ -18,7 +18,7 @@ The current design (D6, refined by D9). Earlier thinking lives in [[Compositor a
           +-----------------+-----------------+
           |                                   |
    Built-in panel                      External display
-   policy = MOBILE (default)           policy = DESKTOP or MOBILE (chooser)
+   policy = MOBILE (always)            policy = DESKTOP (always)
    Phosh-style shell                   full desktop window management
    fullscreen apps, gestures           overlapping windows, panel, workspaces
           |                                   |
@@ -27,11 +27,10 @@ The current design (D6, refined by D9). Earlier thinking lives in [[Compositor a
 
 The difference from the old model: the old model had one global state, *the system* was in MOBILE or DESKTOP mode. Now each display has its own state, so the phone screen can stay a phone while the monitor is a desktop.
 
-## Display chooser (D6 + D9)
-1. A new external output appears. Read its **EDID**, the small data block every monitor sends describing itself (maker, model, serial, resolutions).
-2. If this EDID was seen before, apply the remembered policy.
-3. If not, ask **"Desktop or Mobile?"**. The default suggestion comes from capabilities (D9), for example "large display + keyboard + pointer attached → suggest Desktop."
-4. Remember the answer per EDID. The built-in panel defaults to Mobile.
+## Which screen gets which shell (D32)
+- **Built-in panel:** always the phone.
+- **Any external screen:** always a desktop, wide or tall.
+- No prompt and nothing remembered per monitor. This replaced the "Desktop or Mobile?" chooser (D6, D9).
 
 ## Hard problems (named in CLAUDE.md)
 - **Moving a live window between outputs.** A window on a mobile output is fullscreen and touch-sized. Moving it to a desktop output means a new size, a new scale and possibly a different DPI, with no app restart. Same in reverse on **unplug**: windows on the external display must land somewhere sensible on the phone (the old [[Convergence Engine]] unplug flow is still the right checklist).

@@ -1,6 +1,6 @@
 > [!note] Partly superseded (2026-12-20) — see [[Decisions]]
 > - A global context evaluation that switches the whole system: **replaced** by per-output policy (D6).
-> - Capability detection: **kept** as the source of the chooser's default suggestion (D9).
+> - Capability detection: **dropped** with the chooser: external screens are always desktops (D32).
 > - The unplug flow (restore internal display, reorganise windows): **still relevant**. Moving a live window between outputs is one of the named hard problems in [[Per-Output Compositor]].
 
 # Convergence Engine
