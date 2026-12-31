@@ -388,6 +388,10 @@ Lab commits `421ab1f` to `f3a8554`, and `8e9c940`.
 - **KDE's recorder can hang when stopping on a busy device.** Asking it to stop a second time saves the video.
 - **Not checked yet:** airplane mode with real radios, and sound in recordings.
 
+- **Three more from the comparison:** progress of copies with pause and cancel, search for files, settings and sums, and moving dock icons by dragging.
+- **Boot and login in our look, for this laptop:** built in `09-fenrir-look/boot`, not installed yet. The login manager is Plasma Login Manager, not SDDM. The second HUAWEI logo is the firmware's picture, still in graphics memory when Plymouth stops.
+- **To check after installing:** the order of screens at a real start.
+
 ### Next
 1. Live with the theme and note what looks wrong or is missing.
 2. The next items from the comparison.
