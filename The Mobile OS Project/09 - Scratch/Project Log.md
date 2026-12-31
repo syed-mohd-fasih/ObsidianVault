@@ -383,8 +383,13 @@ Lab commits `421ab1f` to `f3a8554`, and `8e9c940`.
 - **Open:** in one VM run, a quick swipe up to go home did nothing. It worked 5 out of 5 times after that. Cause unknown.
 - **KDE theme:** the FenrirOS look now runs on my own laptop, to learn which icons and functions we need. It should also carry over to SHIFT or Plasma Mobile if we ever go back #verify.
 
+- **Theme, first round of use:** own folder and file icons, the wolf on the launcher, and new tray icons (bell, USB stick, brightness, firewall, weather). Folder previews are off in Dolphin: cleaner, so our Files app stays without them too.
+- **Five features from the comparison are in our shell:** system tray, calendar, airplane mode, keep awake and screen recording.
+- **KDE's recorder can hang when stopping on a busy device.** Asking it to stop a second time saves the video.
+- **Not checked yet:** airplane mode with real radios, and sound in recordings.
+
 ### Next
 1. Live with the theme and note what looks wrong or is missing.
-2. From the comparison: system tray, calendar, airplane mode, keep awake, screen recording.
+2. The next items from the comparison.
 3. Later: new Wi-Fi networks and Bluetooth pairing, our keyboard in Android apps, matching Android's look.
 4. I create the GitHub repos.

@@ -14,7 +14,7 @@ What SHIFT and Plasma Mobile have on 2026-12-31 that our Quickshell shell doesn'
 |---|---|---|
 | Mobile network | Signal strength, mobile data tile, automatic operator settings (APN), SIM step in the setup | Medium, needs a modem |
 | Calls and texts | Separate KDE apps: Plasma Dialer and Spacebar | Could run in our shell as they are #verify |
-| Airplane mode, hotspot, flashlight | One tile each | Small, hotspot is medium |
+| ~~Airplane mode~~ (done 2026-12-31), hotspot, flashlight | One tile each | Small, hotspot is medium |
 | Vibration | A plugin, with settings | Small, needs a device |
 | Automatic rotation | Turns with the sensor. Ours only has a button | Small, needs a device |
 | Double tap to wake | A setting | Depends on the device |
@@ -27,8 +27,8 @@ What SHIFT and Plasma Mobile have on 2026-12-31 that our Quickshell shell doesn'
 | Widgets on the home screen | Place, move and set up KDE widgets | Large |
 | Search beyond apps | KRunner: files, settings, sums | Medium |
 | Buttons instead of gestures | A choice between the two | Small |
-| Screen recording | A tile | Small |
-| Keep awake | A tile ("Caffeine") | Small |
+| ~~Screen recording~~ (done 2026-12-31) | A tile | Small |
+| ~~Keep awake~~ (done 2026-12-31) | A tile ("Caffeine") | Small |
 | Volume per app and per output | A full volume panel. Ours is one slider | Medium |
 | Progress in notifications | File copies and downloads | Medium |
 | Android settings | Install an APK, per-app settings, Play Protect registration | Medium |
@@ -38,10 +38,10 @@ What SHIFT and Plasma Mobile have on 2026-12-31 that our Quickshell shell doesn'
 
 | Missing in ours | What they have | Size for us |
 |---|---|---|
-| System tray | Icons of background apps | Small, Quickshell has it built in |
+| ~~System tray~~ (done 2026-12-31) | Icons of background apps | Small, Quickshell has it built in |
 | Tiling | Automatic tiling and snap layouts | Large. KWin's own edge snapping needs no work |
 | Virtual desktops and overview | Shown in the dock | Medium, KWin does the hard part |
-| Calendar | Under the clock | Small |
+| ~~Calendar~~ (done 2026-12-31) | Under the clock | Small |
 | Dock: reorder by dragging, middle-click closes | Both | Small |
 | Panels that hide themselves | A tile | Small |
 | Gaming mode | A full-screen launcher for a gamepad | Not planned |
@@ -60,6 +60,6 @@ What SHIFT and Plasma Mobile have on 2026-12-31 that our Quickshell shell doesn'
 - **Starts from a copy of the files.** Nothing to compile except one tiny helper.
 
 ## Suggested order
-1. Small and possible now: system tray, calendar, airplane mode, keep awake, screen recording.
+1. ~~Small and possible now: system tray, calendar, airplane mode, keep awake, screen recording.~~ Done 2026-12-31.
 2. With a phone: vibration, rotation, flashlight, mobile network, calls.
 3. Later: widgets, wider search, tiling, first start, light theme.
