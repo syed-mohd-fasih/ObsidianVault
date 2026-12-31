@@ -6,6 +6,9 @@ status: draft
 
 # Interface Design
 
+> [!note] Partly superseded (2026-12-31): see D33 in [[Decisions]]
+> The shell is now our own, in Quickshell. The "Where in SHIFT" column no longer applies. The design itself does.
+
 How much of the [FenrirOS mockup](https://claude.ai/artifact/NM4PeKZBfTah5ZnHV4LP4L) our shell (SHIFT, on Plasma) can do. Checked 2026-12-25 by reading the design (all but the wordmark page) and the shell's code. **Started:** colours, fonts and wallpaper, in the lab's `09-fenrir-look`. Rules: D31 in [[Decisions]].
 
 | Part | Possible? | Where in SHIFT |

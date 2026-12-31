@@ -13,6 +13,17 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 
 ---
 
+## 2026-12-31: Our own shell
+
+### D33. The shell is our own, in Quickshell, instead of SHIFT (amends D26, settles D18)
+- **Decision:** Our Quickshell shell is the main direction, for the phone and the desktop. KWin stays the compositor.
+- **Why:** It was easier to move forward with.
+- **May be revisited.** The SHIFT branches stay as they are, but get no more work: the `lab/cleanup` build and its replug test are dropped.
+- **The price:** features SHIFT and Plasma Mobile have that we must build ourselves: [[SHIFT and Plasma Mobile Compared]].
+- **Replaces:** "Plasma Mobile as the phone shell and SHIFT's pieces for the desktop side" in D26, and the fork-and-upstream path in D18. The KWin half of D26 stands.
+
+---
+
 ## 2026-12-27: No more prompt
 
 ### D32. An external screen is always a desktop (amends D6 and D9)
@@ -65,6 +76,8 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 ## 2026-12-21: First lab results
 
 ### D26. Compositor base: KWin + Plasma Mobile/SHIFT (resolves D16, applies D18)
+> **Partly superseded by D33 (2026-12-31):** the shell is our own, in Quickshell. KWin stays.
+
 - **Decision:** Build per-output convergence on **KWin**, with Plasma Mobile as the phone shell and SHIFT's pieces (dock, drawer, tiling, envmanager) for the desktop side. First step: a KWin script that picks phone or desktop window policy **per output** instead of from the global flag.
 - **Why:** Lab experiments 01–02 showed Phosh, Plasma Mobile and SHIFT all use one global docked switch, so none solves the problem and the question became which base is cheapest to make per-output.
   - KWin's window policy is in JS/QML scripts (`convergentwindows`, about 200 lines), so the prototype is a script, not a C fork.
@@ -79,6 +92,8 @@ Earlier (ChatGPT-era, undated) decisions are kept frozen in [[Early Decisions]].
 ## 2026-12-20: Open-decision sweep
 
 ### D18. Compositor stack: test SHIFT, then fork-and-upstream or keep the original (refines D16)
+> **Settled by D33 (2026-12-31):** our own shell, no SHIFT fork.
+
 - **Decision:** If testing shows SHIFT helps, fork its repo, build per-output behaviour on it, and **send it back upstream as a PR** when ready. If it doesn't help, keep D6 (wlroots/C/phoc fork).
 - **Why:** Reuse a shared vision instead of competing with it. Upstreaming keeps us off a lonely fork.
 - **Note:** contacting SHIFT's author is planned, but not yet. You'll email him yourself.

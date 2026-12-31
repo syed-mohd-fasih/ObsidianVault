@@ -360,3 +360,31 @@ Lab commits `e848ab4` to `900e77d`. Eleven groups of checks, all passing.
 5. Decide: Quickshell or SHIFT as the main direction.
 6. Find a device to run this on: [[Existing Device Options]].
 7. I create the GitHub repos for the lab and the SHIFT fork.
+
+---
+
+## 2026-12-28 and 29: closer to Android, five apps, and one system for movement
+Lab commits `421ab1f` to `f3a8554`, and `8e9c940`.
+
+- **Phone shell:** quick settings in two steps with movable tiles, home pages and folders, swiping between apps, power menu, screenshots, Wi-Fi and Bluetooth lists, media controls.
+- **Five apps of our own:** Clock, Calculator, Notes, Files and Settings. 41 to 58 MB each, nothing used when idle.
+- **All movement is in one place** (`shell/motion`). Components no longer animate themselves, and KWin only fades windows. This fixed the shrinking bars, apps stuck at the wrong size, and cards in recent apps that didn't open.
+- **Known limit:** alarms can't wake a sleeping device yet.
+
+---
+
+## 2026-12-31: Quickshell chosen, running on ARM, and a KDE theme
+
+- **Decided:** our own shell instead of SHIFT (D33). What that costs us: [[SHIFT and Plasma Mobile Compared]].
+- **Our shell runs in the ARM virtual device**, phone and monitor. Putting it there takes about 10 seconds, against 15 minutes to build SHIFT. Touch, apps, recent apps, moving to the monitor, unplugging and the lock screen work there.
+- **Lock screen bug found and fixed:** a password entered right after locking could leave it on "Checking…". KDE asks for the password just before it listens, and our answer came too early. The test had the same wrong assumption, so it's corrected too.
+- **Less work when idle:** the home screen redrew itself 90 times in 15 seconds, now 7.
+- **Laptop tests:** all 352 checks pass.
+- **Open:** in one VM run, a quick swipe up to go home did nothing. It worked 5 out of 5 times after that. Cause unknown.
+- **KDE theme:** the FenrirOS look now runs on my own laptop, to learn which icons and functions we need. It should also carry over to SHIFT or Plasma Mobile if we ever go back #verify.
+
+### Next
+1. Live with the theme and note what looks wrong or is missing.
+2. From the comparison: system tray, calendar, airplane mode, keep awake, screen recording.
+3. Later: new Wi-Fi networks and Bluetooth pairing, our keyboard in Android apps, matching Android's look.
+4. I create the GitHub repos.
