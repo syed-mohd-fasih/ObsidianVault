@@ -48,15 +48,49 @@ Which device could I buy to test this OS on real hardware before my own exists? 
 **Fairphone 5:** discontinued, and two to three times the price of a OnePlus from Pakistan. Still no recent report of a monitor working on it.
 
 ### My POCO M3 (free, phone side only)
-- **State:** it worked, but after turning off it wouldn't start until the battery ran flat. Reflashing global MIUI through the test points helped only some of the time. Put away since, still to be found.
+- **State:** it worked, but after turning off it wouldn't start until the battery ran flat. Reflashing global MIUI through the test points helped only some of the time. Put away for 3 to 4 months, found 2027-01-01: it doesn't start with the battery in. Last time it worked, it had been left on the charger with a black screen for a long while, then started.
 - **Known fault ("deadboot").** Cause not established: some blame a MIUI update, others fixed it by [replacing the power chip](https://xdaforums.com/t/poco-m3-does-not-turn-on-anymore-solution-fix.4429771/). [Unplugging the battery](https://xdaforums.com/t/guide-poco-m3-deadboot-temporary-fix.4529273/) is the usual workaround. If it's the hardware, Linux won't fix it.
 - **Existing work:** a [Linux server on the POCO M3](https://github.com/hellosifat-dev/poco-m3-linux-server) (one phone, no touch), and its sister, the Redmi 9T, with [screen, touch and graphics working](https://github.com/HJD-Dev365/lime-mainline). There, sound is unfinished and calls aren't started.
 - **No monitor:** the chip has no video output over USB-C.
 - **Estimate for our shell on its screen with touch:** one long day or two evenings, with 15 to 40 restarts. Only holds if it restarts reliably.
-- [ ] Find it, charge it, see if it starts. Don't reflash yet.
+- [ ] Find it, charge it, see if it starts. Don't reflash yet. *(Found 2027-01-01, charging.)*
 - [x] Bootloader: already unlocked, after a week of waiting back then.
 - [ ] Copy off anything worth keeping.
 - [ ] Turn it off and on five times. If that fails, get a repair price for the power chip first.
+- [ ] Still dead after a long charge: have a shop measure the battery and try a known-good one, before any board repair.
+- [ ] Put a copy of the backup on another drive.
+
+#### Revival attempt, 2027-01-01
+**Not fixed yet.** Best guess: the battery went deeply flat in storage, possibly on top of the old fault. Not measured, I have no multimeter.
+
+| Test | Battery in | Battery out |
+|---|---|---|
+| Plugged in | Nothing on screen or USB | Low battery symbol at first. Later a restart loop, on the laptop and on the wall charger |
+| EDL through the test point | Works | Works |
+| Restart from EDL | Nothing | Vibrates, screen lights briefly, loops |
+| Volume Down for fastboot | Nothing seen | Still loops |
+
+- **Why that points to power:** the phone shows more life without its battery than with it. The loop itself proves little, since a charger alone may not carry the bursts of power a start needs.
+- **Software looks intact, not proven:** storage reads without errors, and the bootloader files match their backup copies. It runs an old MIUI (Android 10, October 2020 patch).
+- **Nothing was flashed or erased.** Flashing won't charge a battery or fix a power chip, so it waits.
+
+**Getting into EDL** (Qualcomm's emergency mode, which works even when the phone won't start):
+1. Unplug USB. Battery out is safest.
+2. Bridge the two small pads at the bottom left of the board, below the lowest camera ([photo](https://miuirom.org/updates/edl-point), copy saved with the files below).
+3. Plug in USB while holding them, and let go after about 10 seconds. The screen stays black.
+4. `lsusb` shows `05c6:9008`.
+
+**Tool:** `edl` (AUR `edl-git`) on Linux, no Windows or MiFlash needed. The loader inside the official ROM works, with no Xiaomi account.
+
+```bash
+edl printgpt --memory=ufs --lun=0 --loader=prog_firehose_ddr.elf   # read-only check
+edl reset --loader=prog_firehose_ddr.elf                           # restart the phone
+```
+
+**Files**, in `~/Downloads/poco-m3/`:
+- `backup/`: IMEI, radio and calibration data, and the boot files. Only useful for this phone. Private, keep it out of git.
+- `rom/`: global MIUI 14.0.2 (Android 12), checksum verified. For the global model, M2010J19CG: check the label before flashing.
+- Never run `flash_all_lock`: it relocks the bootloader.
 
 ## What our OS can run on, ignoring price (2026-12-23, second pass)
 
